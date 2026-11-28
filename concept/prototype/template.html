@@ -2,272 +2,370 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
 <style>
-/* Layout concept: one game window. The hero walks along the street (camera follows), enters a door, plays the shift inside, then the result appears below. Artwork comes from the supplied reference; everything that moves or counts is live. */
-:root {
-  --bg: #c3d3f3; --ink: #1b2447; --bar: #1f2a52; --bar-ink: #f1f4ff; --card: #f4f2ea; --card-ink: #1b2447;
-  --btn: #58a8f5; --btn-ink: #0f1a3d; --accent: #e0405f; --good: #1f7a4d; --muted: #4a5a8c; --track: #c6d0ea; --focus: #e0405f;
-  --font: "Space Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg: #0e1530; --ink: #e6ecff; --bar: #070b1d; --bar-ink: #e6ecff; --muted: #9fb0e0; --track: #b9c4e4; --focus: #ff8aa3; color-scheme: dark; }
-}
-:root[data-theme="dark"] { --bg: #0e1530; --ink: #e6ecff; --bar: #070b1d; --bar-ink: #e6ecff; --muted: #9fb0e0; --track: #b9c4e4; --focus: #ff8aa3; color-scheme: dark; }
-
-body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.45;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 40px; }
-.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+/* One game screen on a canvas. Everything is clicked inside the picture: walk, enter a shop, sort files, continue. */
+:root { --bg: #c3d3f3; --ink: #1b2447; --frame: #1f2a52; --muted: #4a5a8c; --font: "Space Mono", ui-monospace, Menlo, Consolas, monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0e1530; --ink: #e6ecff; --frame: #070b1d; --muted: #9fb0e0; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0e1530; --ink: #e6ecff; --frame: #070b1d; --muted: #9fb0e0; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 32px; }
+.wrap { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .top { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .top b { color: var(--ink); }
-
-.game { border: 3px solid var(--bar); border-radius: 12px; overflow: hidden; background: var(--bar); position: relative; touch-action: manipulation; }
-.bar { display: flex; justify-content: space-between; align-items: center; background: var(--bar); color: var(--bar-ink); padding: 8px 14px; font-weight: 700; font-size: 20px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
-.view { position: relative; overflow: hidden; background: var(--bar); cursor: pointer; user-select: none; -webkit-user-select: none; }
-.layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
-.layer > img.bg { position: absolute; left: 0; top: 0; display: block; max-width: none; }
-.hero { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; image-rendering: auto; }
-.shadow { position: absolute; width: 70px; height: 12px; border-radius: 50%; background: rgba(15,26,61,.28); pointer-events: none; }
-.arrow { position: absolute; width: 26px; text-align: center; font-size: 24px; line-height: 1; color: var(--accent); font-weight: 700; text-shadow: 0 2px 0 rgba(255,255,255,.85); animation: bob 1s ease-in-out infinite; pointer-events: none; }
-@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
-.fade { position: absolute; inset: 0; background: #070b1d; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
-.fade.on { opacity: 1; pointer-events: auto; }
-.vtext { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #f1f4ff; text-align: center; padding: 16px; pointer-events: none; }
-.vtext b { font-size: clamp(18px, 5vw, 26px); }
-.vtext span { font-size: 13px; opacity: .8; }
-.vbtn { position: absolute; right: 10px; bottom: 10px; }
-.vbtn.tl { left: 10px; top: 10px; right: auto; bottom: auto; }
-.prompt { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); white-space: nowrap; pointer-events: none; }
-
-.label { background: var(--card); color: var(--card-ink); border: 3px solid var(--bar); border-radius: 12px; padding: 6px 12px; line-height: 1.25; text-align: center; font-weight: 700; }
-.sort { font: inherit; font-size: 22px; font-weight: 700; line-height: 1.2; width: 432px; height: 64px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; position: absolute; left: 243px; top: 204px; border-width: 4px; border-radius: 14px; }
-.seg { display: flex; gap: 4px; margin-top: 6px; }
-.seg i { flex: 1; height: 10px; background: var(--track); border: 2px solid var(--bar); border-radius: 3px; }
-.seg i.on { background: var(--btn); }
-
-.btn { font: inherit; font-weight: 700; background: var(--btn); color: var(--btn-ink); border: 3px solid var(--bar); border-radius: 10px; padding: 9px 16px; cursor: pointer; letter-spacing: .02em; }
-.btn:hover { filter: brightness(1.06); } .btn:active { transform: translateY(1px); }
-.btn:focus-visible, .sort:focus-visible, .pad button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.btn.ghost { background: var(--card); }
-.btn:disabled { opacity: .45; cursor: default; }
-.pad { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 10px; }
-.pad button { font: inherit; font-weight: 700; font-size: 22px; padding: 14px 0; border: 3px solid var(--bar); border-radius: 12px; background: var(--card); color: var(--card-ink); cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
-.pad button:active, .pad button.held { background: var(--btn); }
-.pad button.go { background: var(--btn); color: var(--btn-ink); font-size: 16px; }
-.pad button:disabled { opacity: .4; cursor: default; }
-.help { font-size: 13px; color: var(--muted); min-height: 2.6em; margin: 0; }
-
-.result { background: var(--card); color: var(--card-ink); border: 3px solid var(--bar); border-radius: 12px; overflow: hidden; scroll-margin-top: 12px; animation: rise .35s ease-out; }
-@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.result .body { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-.result h2 { margin: 0; font-size: clamp(22px, 7vw, 30px); line-height: 1.15; }
-.result p { margin: 0; }
-.opts { display: flex; flex-direction: column; gap: 8px; }
-.opt { display: grid; grid-template-columns: 96px 1fr; gap: 4px 10px; align-items: center; font-size: 13px; }
-.opt .n { font-weight: 700; font-variant-numeric: tabular-nums; }
-.opt .track { background: var(--track); border: 2px solid var(--bar); border-radius: 4px; height: 20px; overflow: hidden; }
-.opt .fill { height: 100%; background: #8aa3d6; }
-.opt.chosen .fill { background: var(--good); } .opt.best .fill { background: var(--accent); }
-.opt .tag { grid-column: 2; font-size: 11px; color: var(--muted); margin-top: -2px; }
-.opt.best .tag { color: var(--accent); font-weight: 700; } .opt.chosen .tag { color: var(--good); font-weight: 700; }
-.note { font-size: 13px; color: var(--muted); }
-.book { border: 2px dashed var(--bar); border-radius: 8px; padding: 10px 12px; background: rgba(255,255,255,.5); }
-.book b { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-.foot { font-size: 12px; color: var(--muted); border-top: 1px solid var(--muted); padding-top: 12px; margin: 0; }
-@media (prefers-reduced-motion: reduce) { .arrow { animation: none; } .fade { transition: none; } .result { animation: none; } }
+canvas { display: block; width: 100%; border: 3px solid var(--frame); border-radius: 12px; background: var(--frame); touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+canvas:focus-visible { outline: 3px solid #e0405f; outline-offset: 3px; }
+.foot { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.5; }
 </style>
 
 <main class="wrap">
   <div class="top"><b>Economics game</b><span>Adventure 1 · prototype</span></div>
-  <section class="game" id="game" aria-label="Game window">
-    <div class="bar"><span>DAY 01</span><span id="money">£0</span></div>
-    <div class="view" id="view"><div class="layer" id="layer"></div><div class="fade" id="fade"></div><div id="overlay"></div></div>
-  </section>
-  <div class="pad" id="pad">
-    <button type="button" id="bl" aria-label="Walk left">◀</button>
-    <button type="button" id="br" aria-label="Walk right">▶</button>
-    <button type="button" id="go" class="go" disabled>ENTER</button>
-  </div>
-  <p class="help" id="help" aria-live="polite"></p>
-  <div id="after"></div>
-  <p class="foot">Prototype. Artwork and hero come from the supplied visual reference. Walking, doors, the sorting task, money and the result run live. Only the OFFICE has an interior; the café and the shop are abstract for now. The definition is a working text, not yet checked against a textbook.</p>
+  <canvas id="c" tabindex="0" aria-label="Game. Tap the street to walk, tap a shop to go in."></canvas>
+  <p class="foot">Tap the street to walk, tap a shop to go in. Keyboard: arrows to walk, Enter to go in. Background art comes from the visual reference; the hero is redrawn as pixel art. Only the office has an interior so far.</p>
 </main>
 
 <script>
-const IMG = { p1: "__P1__", street: "__STREET__", p3: "__P3__", p4: "__P4__", p5: "__P5__", hero: "__HERO__" };
-const OPTS = { cafe: { name: "CAFÉ", pay: 20, x: 112 }, office: { name: "OFFICE", pay: 40, x: 325 }, shop: { name: "SHOP", pay: 30, x: 532 } };
-const MAXPAY = 40, SORTS = 5, STREET = { w: 748, h: 296, feet: 287, left: 42, right: 706 }, HERO = { w: 79, h: 137 };
+(() => {
+const SRC = { street: "__STREET__", p3: "__P3__", p4: "__P4__", sheet: "__SHEET__" };
+const FR = { front: 0, blink: 1, walk: 2, side: 10, back: 11, backL: 12, backR: 13 };   // sprite sheet, 20x34 art px per frame
+const FW = 20, FH = 34, PX = 4;                                                          // 1 art pixel = 4 world px
+const ST = { w: 748, h: 296, feet: 288, minX: 44, maxX: 706 };
+const SHOPS = {
+  cafe:   { name: "CAFÉ",   pay: 20, x: 116, door: [84, 182, 148, 264],  hit: [30, 60, 202, 262],  front: [32, 150, 200, 266] },
+  office: { name: "OFFICE", pay: 40, x: 324, door: [292, 165, 356, 262], hit: [244, 60, 406, 262], front: [248, 150, 400, 266] },
+  shop:   { name: "SHOP",   pay: 30, x: 481, door: [462, 168, 500, 264], hit: [458, 60, 600, 262], front: [460, 150, 596, 266] },
+};
+const SHEETS = [[310, 162, 375, 188], [390, 162, 455, 188], [478, 162, 537, 188], [150, 142, 228, 186], [150, 142, 228, 186]];
+const OUT_TRAY = [722, 150];
+const C = { navy: "#1f2a52", cream: "#f4f2ea", ink: "#1b2447", pink: "#e0405f", blue: "#58a8f5", gold: "#ffcc33", desk: "#8f7c82", dark: "#070b1d" };
+const FONT = '"Space Mono", ui-monospace, Menlo, monospace';
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const $ = (id) => document.getElementById(id);
-const view = $("view"), layer = $("layer"), fade = $("fade"), overlay = $("overlay"), help = $("help"), goBtn = $("go");
 
-let scene = null;             // { name, w, h, mode, focus }
-let hx = 60, dir = 1, moving = false, target = null, pendingDoor = null, locked = true, t0 = performance.now();
-let cam = { x: 300 }, held = 0, chosen = null, money = 0;
-let Wv = 0, Hv = 0, S = 1, heroEl = null, shadowEl = null;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const img = {}; let ready = 0;
+for (const k in SRC) { img[k] = new Image(); img[k].onload = () => { if (++ready === 4) boot(); }; img[k].src = SRC[k]; }
 
-function setMoney(v, animate) {
-  const el = $("money");
-  if (!animate || calm) { money = v; el.textContent = "£" + v; return; }
-  const from = money, step = Math.max(1, Math.round(Math.abs(v - from) / 16));
-  let cur = from; const id = setInterval(() => { cur = cur < v ? Math.min(v, cur + step) : Math.max(v, cur - step); el.textContent = "£" + cur; if (cur === v) { clearInterval(id); money = v; } }, 35);
-}
-const wait = (ms) => new Promise((r) => setTimeout(r, calm ? Math.min(ms, 30) : ms));
-async function cut(fn) { fade.classList.add("on"); await wait(380); fn(); await wait(60); fade.classList.remove("on"); }
+// ---------------------------------------------------------------- state
+let cssW = 0, hudH = 38, areaH = 0, S = 1, dpr = 1;
+let scene = "street";                  // street | office | done | work
+let money = 0, shownMoney = 0;
+let hero, camX = 0, input = "lock", chosen = null, hover = null;
+let doorOpen = {}, shutter = {}, closedSet = new Set(), bubble = null, arrows = false;
+let sorted = 0, flying = [], removed = new Set(), particles = [], coins = [], iris = null, result = null, tapHint = null, workClock = null;
+const tweens = []; const keys = new Set();
+const now = () => performance.now();
+const ease = (t) => 1 - Math.pow(1 - t, 3), easeIn = (t) => t * t;
+function tween(ms, fn) { if (calm) ms = Math.min(ms, 60); return new Promise((res) => tweens.push({ t0: now(), ms, fn, res })); }
+const sleep = (ms) => tween(ms, () => {});
 
-function metrics() {
-  Wv = view.clientWidth; Hv = Math.max(210, Math.min(440, Math.round(Wv * 0.62))); view.style.height = Hv + "px";
-}
-function applyCamera(focus) {
-  if (!scene) return;
-  const { w, h, mode } = scene;
-  S = mode === "street" ? Math.max(Hv / h, Wv / w) : mode === "contain" ? Math.min(Wv / w, Hv / h) : Math.max(Wv / w, Hv / h);
-  const cw = w * S, ch = h * S;
-  let tx = cw <= Wv ? (Wv - cw) / 2 : Math.min(0, Math.max(Wv - cw, Wv / 2 - focus * S));
-  let ty = ch <= Hv ? (Hv - ch) / 2 : (mode === "street" ? Hv - ch : (Hv - ch) / 2);
-  layer.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${S.toFixed(4)})`;
-}
-function load(name, src, w, h, mode, focus) {
-  scene = { name, w, h, mode, focus };
-  layer.style.width = w + "px"; layer.style.height = h + "px";
-  layer.innerHTML = `<img class="bg" src="${src}" width="${w}" height="${h}" alt="">`;
-  overlay.innerHTML = ""; heroEl = shadowEl = null;
-  metrics(); applyCamera(focus);
-}
+function resetHero() { hero = { x: -60, dir: 1, mode: "idle", alpha: 1, scale: 1, dy: 0, dist: 0, target: null, then: null, lastStep: -1 }; }
 
-// ---------- scenes
-function sceneIntro() {
-  locked = true; setPad(false); setMoney(0); layer.style.filter = "";
-  load("intro", IMG.p1, 918, 361, "contain", 459);
-  overlay.innerHTML = `<button class="btn vbtn" id="start" type="button">Start →</button>`;
-  $("start").addEventListener("click", () => cut(() => sceneStreet(false)), { once: true });
-  help.textContent = "One hour before your meeting. Press Start.";
+// ---------------------------------------------------------------- layout
+function layout() {
+  cssW = cv.clientWidth; dpr = Math.min(3, window.devicePixelRatio || 1);
+  const raw = Math.max(230, Math.min(520, cssW * 0.62)) / ST.h;
+  S = Math.max(0.75, Math.floor(raw * 4) / 4);
+  if (ST.w * S < cssW) S = cssW / ST.w;
+  areaH = Math.round(ST.h * S);
+  const cssH = hudH + areaH; cv.style.height = cssH + "px";
+  cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr);
 }
-function sceneStreet(dim) {
-  load("street", IMG.street, STREET.w, STREET.h, "street", hx); cam.x = hx;
-  Object.keys(OPTS).forEach((k) => { const a = document.createElement("div"); a.className = "arrow"; a.id = "ar-" + k; a.textContent = "▼"; a.style.left = OPTS[k].x - 13 + "px"; a.style.top = "52px"; layer.appendChild(a); });
-  shadowEl = document.createElement("div"); shadowEl.className = "shadow"; layer.appendChild(shadowEl);
-  heroEl = document.createElement("img"); heroEl.className = "hero"; heroEl.src = IMG.hero; heroEl.alt = "The hero"; heroEl.width = HERO.w; heroEl.height = HERO.h; layer.appendChild(heroEl);
-  if (dim) { layer.style.filter = "saturate(.55) brightness(.8)"; layer.querySelectorAll(".arrow").forEach((a) => a.remove()); } else layer.style.filter = "";
-  locked = !!dim; setPad(!dim);
-  help.textContent = dim ? "" : "Walk to a shop and press ENTER. You can only do one.";
-}
-function setPad(on) { $("bl").disabled = $("br").disabled = !on; if (!on) { goBtn.disabled = true; goBtn.textContent = "ENTER"; } }
-
-function nearDoor() { for (const k in OPTS) if (Math.abs(hx - OPTS[k].x) < 46) return k; return null; }
-function updatePrompt() {
-  const k = scene && scene.name === "street" && !locked ? nearDoor() : null;
-  goBtn.disabled = !k; goBtn.textContent = k ? `ENTER ${OPTS[k].name} (£${OPTS[k].pay})` : "ENTER";
-  const has = overlay.querySelector(".prompt");
-  if (k && !has) { const p = document.createElement("div"); p.className = "label prompt"; p.textContent = `▲ ${OPTS[k].name} £${OPTS[k].pay}`; overlay.appendChild(p); }
-  else if (k && has) has.textContent = `▲ ${OPTS[k].name} £${OPTS[k].pay}`;
-  else if (!k && has) has.remove();
-  return k;
-}
-
-async function enter(k) {
-  if (locked || !k) return; locked = true; setPad(false); chosen = k; moving = false; target = null; pendingDoor = null; held = 0;
-  overlay.innerHTML = ""; help.textContent = "";
-  if (k === "office") await cut(officeScene);
-  else await cut(() => abstractShift(k));
-}
-function officeScene() {
-  load("office", IMG.p3, 918, 268, "cover", 459);
-  const btn = document.createElement("button"); btn.type = "button"; btn.className = "label sort";
-  btn.innerHTML = `<span>Tap to sort the files</span><div class="seg">${"<i></i>".repeat(SORTS)}</div>`;
-  layer.appendChild(btn);
-  const segs = [...btn.querySelectorAll("i")]; let n = 0;
-  btn.addEventListener("click", (e) => {
-    e.stopPropagation(); if (n >= SORTS) return; segs[n].classList.add("on"); n++;
-    btn.firstChild.textContent = n < SORTS ? `Sorting ${n}/${SORTS}` : "All sorted";
-    if (n === SORTS) { btn.disabled = true; setTimeout(() => cut(officeDone), calm ? 0 : 500); }
-  });
-  help.textContent = "You work at the OFFICE. Tap the tray to sort the files.";
-}
-function officeDone() {
-  load("done", IMG.p4, 918, 221, "cover", 520);
-  setTimeout(() => setMoney(OPTS.office.pay, true), 350);
-  overlay.innerHTML = `<button class="btn vbtn tl" id="cont" type="button">Continue →</button>`;
-  $("cont").addEventListener("click", () => cut(sceneEnd), { once: true });
-  help.textContent = "Shift complete.";
-}
-function sceneEnd() {
-  load("end", IMG.p5, 918, 187, "cover", 300);
-  if (!calm) { const t = performance.now(); const pan = () => { const k = Math.min(1, (performance.now() - t) / 4200); scene.focus = 300 + 380 * (1 - Math.pow(1 - k, 2)); applyCamera(scene.focus); if (k < 1 && scene.name === "end") requestAnimationFrame(pan); }; pan(); }
-  help.textContent = "";
-  showResult(chosen);
-}
-async function abstractShift(k) {
-  const o = OPTS[k]; load("shift", IMG.street, STREET.w, STREET.h, "street", 374); layer.style.filter = "brightness(.35)";
-  overlay.innerHTML = `<div class="vtext"><b>Working at the ${o.name}…</b><span>(no interior artwork for this path yet)</span></div>`;
-  await wait(1500);
-  overlay.innerHTML = `<div class="vtext"><b>Shift complete</b><span>+£${o.pay}</span></div>`; setMoney(o.pay, true);
-  await wait(1700);
-  await cut(() => { overlay.innerHTML = ""; hx = o.x; sceneStreet(true); });
-  showResult(k);
-}
-
-// ---------- result card
-function showResult(k) {
-  const chosenO = OPTS[k];
-  const others = Object.entries(OPTS).filter(([x]) => x !== k).sort((a, b) => b[1].pay - a[1].pay);
-  const [bk, best] = others[0], sum = others.reduce((s, [, v]) => s + v.pay, 0), net = chosenO.pay - best.pay;
-  const rows = Object.entries(OPTS).map(([x, v]) => {
-    const cls = x === k ? "chosen" : x === bk ? "best" : "";
-    const tag = x === k ? `You did this: +£${v.pay}` : x === bk ? "Best one you gave up" : "Also skipped";
-    return `<div class="opt ${cls}"><span class="n">${v.name} £${v.pay}</span><div class="track"><div class="fill" style="width:${v.pay / MAXPAY * 100}%"></div></div><span class="tag">${tag}</span></div>`;
-  }).join("");
-  const r = document.createElement("div"); r.className = "result";
-  r.innerHTML = `<div class="body"><h2>Opportunity cost: £${best.pay}</h2><p>The value of your best forgone alternative.</p>
-    <div class="opts">${rows}</div>
-    <p class="note">You gave up ${others.map(([, v]) => v.name).join(" and ")} (£${sum} in all), but only the best one counts: ${best.name}, £${best.pay}. ${net >= 0 ? `Against it you came out £${net} ahead.` : `Against it you came out £${-net} behind.`}</p>
-    <div class="book"><b>Notebook · new entry</b>Opportunity cost is the value of the best alternative you give up when you choose.</div>
-    <div class="row"><span class="note">Try another choice and compare.</span><button class="btn" type="button" id="again">Play again</button></div></div>`;
-  $("after").innerHTML = ""; $("after").appendChild(r);
-  setTimeout(() => r.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "nearest" }), calm ? 0 : 400);
-  r.querySelector("#again").addEventListener("click", () => { $("after").innerHTML = ""; hx = 60; dir = 1; cut(sceneIntro); window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); });
-}
-
-// ---------- input
-const keys = new Set();
-addEventListener("keydown", (e) => {
-  const k = e.key;
-  if (["ArrowLeft", "a", "A"].includes(k)) { keys.add("L"); e.preventDefault(); }
-  else if (["ArrowRight", "d", "D"].includes(k)) { keys.add("R"); e.preventDefault(); }
-  else if (["ArrowUp", "e", "E"].includes(k) || (k === " " && document.activeElement === document.body)) { if (scene && scene.name === "street") { enter(nearDoor()); e.preventDefault(); } }
-});
-addEventListener("keyup", (e) => { if (["ArrowLeft", "a", "A"].includes(e.key)) keys.delete("L"); if (["ArrowRight", "d", "D"].includes(e.key)) keys.delete("R"); });
-function holdBtn(id, v) { const b = $(id); const on = (e) => { e.preventDefault(); held = v; target = null; pendingDoor = null; b.classList.add("held"); }; const off = () => { if (held === v) held = 0; b.classList.remove("held"); };
-  b.addEventListener("pointerdown", on); b.addEventListener("pointerup", off); b.addEventListener("pointerleave", off); b.addEventListener("pointercancel", off); }
-holdBtn("bl", -1); holdBtn("br", 1);
-goBtn.addEventListener("click", () => enter(nearDoor()));
-view.addEventListener("pointerdown", (e) => {
-  if (!scene || scene.name !== "street" || locked || e.target.closest("button")) return;
-  const r = view.getBoundingClientRect(); const tx = layer.style.transform.match(/translate\(([-\d.]+)px/); const off = tx ? parseFloat(tx[1]) : 0;
-  const wx = (e.clientX - r.left - off) / S; target = Math.max(STREET.left, Math.min(STREET.right, wx));
-  pendingDoor = Object.keys(OPTS).find((k) => Math.abs(wx - OPTS[k].x) < 60) || null; if (pendingDoor) target = OPTS[pendingDoor].x;
-});
-
-// ---------- loop
-let last = performance.now();
-function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (scene && scene.name === "street" && !locked) {
-    let v = held || (keys.has("R") ? 1 : 0) - (keys.has("L") ? 1 : 0);
-    if (v) { target = null; pendingDoor = null; }
-    else if (target != null) { const d = target - hx; if (Math.abs(d) < 3) { target = null; if (pendingDoor) { const k = pendingDoor; pendingDoor = null; hx = OPTS[k].x; enter(k); } } else v = Math.sign(d); }
-    moving = v !== 0; if (v) dir = v;
-    hx = Math.max(STREET.left, Math.min(STREET.right, hx + v * 190 * dt));
-    cam.x += (hx - cam.x) * Math.min(1, dt * 7); scene.focus = cam.x; applyCamera(cam.x);
-    updatePrompt();
+function view() {        // world -> screen transform for the current scene
+  if (scene === "street") { const vw = cssW / S; camX = Math.max(0, Math.min(ST.w - vw, camX)); return { s: S, ox: -camX * S, oy: hudH }; }
+  if (scene === "office" || scene === "done") {
+    const W = 918, H = scene === "office" ? 268 : 221, focus = scene === "office" ? 525 : 520;
+    const s = Math.max(cssW / W, areaH / H);
+    return { s, ox: Math.min(0, Math.max(cssW - W * s, cssW / 2 - focus * s)), oy: hudH + (areaH - H * s) / 2, W, H };
   }
-  if (heroEl && scene && scene.name === "street") {
-    const t = (now - t0) / 1000, bob = moving ? -Math.abs(Math.sin(t * 11)) * 6 : Math.sin(t * 2.2) * 0.8, tilt = moving ? Math.sin(t * 11) * 2.5 : 0;
-    heroEl.style.transform = `translate(${(hx - HERO.w / 2).toFixed(1)}px, ${(STREET.feet - HERO.h + bob).toFixed(1)}px) rotate(${tilt.toFixed(2)}deg) scaleX(${dir})`;
-    shadowEl.style.transform = `translate(${(hx - 35).toFixed(1)}px, ${STREET.feet - 8}px) scale(${moving ? 0.9 + Math.abs(Math.sin(t * 11)) * 0.1 : 1}, 1)`;
+  return { s: 1, ox: 0, oy: hudH };
+}
+const toScreen = (v, x, y) => [v.ox + x * v.s, v.oy + y * v.s];
+const toWorld = (v, x, y) => [(x - v.ox) / v.s, (y - v.oy) / v.s];
+
+// ---------------------------------------------------------------- drawing helpers
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function panel(x, y, w, h, r = 10, fill = C.cream) { rr(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.navy; ctx.stroke(); }
+function text(s, x, y, size, color = C.ink, weight = 700, align = "left") { ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = "middle"; ctx.fillText(s, x, y); }
+function wrapLines(s, size, maxW, weight = 400) { ctx.font = `${weight} ${size}px ${FONT}`; const out = []; let line = ""; for (const w of s.split(" ")) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; }
+
+function drawSprite(frame, x, feetY, opts = {}) {
+  const { flip = false, alpha = 1, scale = 1, dy = 0 } = opts;
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.imageSmoothingEnabled = false;
+  ctx.translate(x, feetY + dy); ctx.scale(flip ? -scale : scale, scale);
+  ctx.drawImage(img.sheet, frame * FW, 0, FW, FH, -FW * PX / 2, -FH * PX, FW * PX, FH * PX);
+  ctx.restore();
+}
+function shadow(x, y, w, a) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = "#14203f"; ctx.beginPath(); ctx.ellipse(x, y, w, w * 0.18, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+
+// ---------------------------------------------------------------- street
+function drawDoor(k) {
+  const o = doorOpen[k] || 0; if (o <= 0) return;
+  const [x0, y0, x1, y1] = SHOPS[k].door, w = x1 - x0, h = y1 - y0, half = w / 2;
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.clip();
+  const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, "#fff8dc"); g.addColorStop(1, "#ffc870");
+  ctx.fillStyle = g; ctx.fillRect(x0, y0, w, h);
+  ctx.globalAlpha = 0.35 * o; ctx.fillStyle = "#ffffff"; ctx.fillRect(x0 + half - 4, y0, 8, h);
+  ctx.globalAlpha = 1;
+  const off = o * (half + 2);
+  ctx.drawImage(img.street, x0, y0, half, h, x0 - off, y0, half, h);
+  ctx.drawImage(img.street, x0 + half, y0, half, h, x0 + half + off, y0, half, h);
+  ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = 0.55 * o;
+  const r = ctx.createRadialGradient(x0 + half, y1, 4, x0 + half, y1, 90); r.addColorStop(0, "#ffd98a"); r.addColorStop(1, "rgba(255,217,138,0)");
+  ctx.fillStyle = r; ctx.fillRect(x0 - 90, y1 - 90, w + 180, 130); ctx.restore();
+}
+function drawShutter(k) {
+  const p = shutter[k] || 0; if (p <= 0) return;
+  const [x0, y0, x1, y1] = SHOPS[k].front, h = (y1 - y0) * p;
+  ctx.save(); ctx.fillStyle = "#7f869c"; ctx.fillRect(x0, y0, x1 - x0, h);
+  ctx.fillStyle = "#666d84"; for (let y = y0 + 5; y < y0 + h - 2; y += 7) ctx.fillRect(x0, y, x1 - x0, 2);
+  ctx.fillStyle = "#3b4260"; ctx.fillRect(x0, y0 + h - 5, x1 - x0, 5);
+  ctx.strokeStyle = C.navy; ctx.lineWidth = 3; ctx.strokeRect(x0 + 1.5, y0 + 1.5, x1 - x0 - 3, h - 3);
+  if (p > 0.55) { const cx = (x0 + x1) / 2, cy = y0 + h * 0.55; ctx.globalAlpha = Math.min(1, (p - 0.55) * 3); panel(cx - 46, cy - 13, 92, 26, 5, "#dfe3ee"); text("CLOSED", cx, cy + 1, 15, "#3b4260", 700, "center"); }
+  ctx.restore();
+}
+function heroFrame() {
+  const h = hero, walkF = FR.walk + (Math.floor(h.dist / 7) % 8);
+  if (h.mode === "walk") return { f: walkF, flip: h.dir < 0 };
+  if (h.mode === "back") return { f: FR.back };
+  if (h.mode === "backwalk") return { f: Math.floor(now() / 140) % 2 ? FR.backL : FR.backR };
+  if (h.mode === "frontwalk") return { f: FR.front, bob: Math.floor(now() / 140) % 2 ? -PX : 0 };
+  const blink = (now() % 3400) < 130;
+  return { f: blink ? FR.blink : FR.front };
+}
+function drawStreet(v) {
+  ctx.save(); ctx.translate(v.ox, v.oy); ctx.scale(v.s, v.s);
+  ctx.imageSmoothingEnabled = true; ctx.drawImage(img.street, 0, 0);
+  for (const k in SHOPS) drawDoor(k);
+  for (const k in SHOPS) drawShutter(k);
+  if (hover && input === "free") { const [x0, y0, x1, y1] = SHOPS[hover].hit; ctx.save(); ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 4; ctx.setLineDash([10, 6]); rr(x0, y0 + 18, x1 - x0, y1 - y0 - 18, 10); ctx.stroke(); ctx.restore(); }
+  if (arrows) for (const k in SHOPS) { const { hit } = SHOPS[k], cx = (hit[0] + hit[2]) / 2, y = 62 + Math.sin(now() / 260 + hit[0]) * 4; ctx.fillStyle = C.pink; ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx - 10, y); ctx.lineTo(cx + 10, y); ctx.lineTo(cx, y + 13); ctx.closePath(); ctx.stroke(); ctx.fill(); }
+  for (const p of particles) { const t = (now() - p.t0) / p.ms; if (t >= 1) continue; ctx.globalAlpha = (1 - t) * 0.7; ctx.fillStyle = "#e9edf7"; ctx.beginPath(); ctx.arc(p.x + p.vx * t, p.y - 6 * t, p.r * (1 + t), 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
+  if (hero.alpha > 0) {
+    shadow(hero.x, ST.feet - 2, 26 * hero.scale, 0.28 * hero.alpha);
+    const fr = heroFrame();
+    drawSprite(fr.f, hero.x, ST.feet, { flip: fr.flip, alpha: hero.alpha, scale: hero.scale, dy: hero.dy + (fr.bob || 0) });
   }
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------- office
+function sheetPath(x0, y0, x1, y1) { const sk = 6; ctx.beginPath(); ctx.moveTo(x0 + sk, y0); ctx.lineTo(x1, y0); ctx.lineTo(x1 - sk, y1); ctx.lineTo(x0, y1); ctx.closePath(); }
+function drawOffice(v) {
+  ctx.save(); ctx.translate(v.ox, v.oy); ctx.scale(v.s, v.s); ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(img.p3, 0, 0);
+  ctx.fillStyle = C.desk; for (const i of removed) if (i < 3) { const [x0, y0, x1, y1] = SHEETS[i]; ctx.fillRect(x0 - 4, y0 - 4, x1 - x0 + 8, y1 - y0 + 8); }
+  if (sorted < 5 && input === "sort") { const [x0, y0, x1, y1] = SHEETS[sorted]; ctx.save(); ctx.strokeStyle = C.pink; ctx.lineWidth = 4; ctx.globalAlpha = 0.55 + 0.45 * Math.sin(now() / 180); rr(x0 - 8, y0 - 8, x1 - x0 + 16, y1 - y0 + 16, 8); ctx.stroke(); ctx.restore(); }
+  for (const f of flying) {
+    const t = Math.min(1, (now() - f.t0) / f.ms), e = ease(t);
+    const x = f.sx + (OUT_TRAY[0] - f.sx) * e, y = f.sy + (OUT_TRAY[1] - f.sy) * e - Math.sin(Math.PI * e) * 90;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(-0.5 * e); const sc = 1 - 0.35 * e; ctx.scale(sc, sc);
+    ctx.fillStyle = "#f3f5fb"; ctx.strokeStyle = C.navy; ctx.lineWidth = 3; sheetPath(-32, -13, 32, 13); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#aeb6c9"; for (let i = 0; i < 3; i++) ctx.fillRect(-18 + i, -6 + i * 5, 34, 2);
+    ctx.restore();
+  }
+  // task panel over the drawn label
+  panel(243, 200, 432, 68, 12, "#eef0f5");
+  text(sorted === 0 ? "Tap the papers" : sorted < 5 ? "Sort the files" : "All sorted!", 459, 220, 22, C.ink, 700, "center");
+  for (let i = 0; i < 5; i++) { rr(290 + i * 54, 240, 50, 18, 4); ctx.fillStyle = i < sorted ? "#8cc4f5" : "#2b3658"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.navy; ctx.stroke(); }
+  text(`${sorted}/5`, 600, 249, 20, C.ink, 700, "left");
+  ctx.restore();
+}
+function drawDone(v) { ctx.save(); ctx.translate(v.ox, v.oy); ctx.scale(v.s, v.s); ctx.imageSmoothingEnabled = true; ctx.drawImage(img.p4, 0, 0); ctx.restore(); }
+function drawWork() {
+  ctx.fillStyle = "#0d1430"; ctx.fillRect(0, hudH, cssW, areaH);
+  const cx = cssW / 2, cy = hudH + areaH * 0.42, r = Math.min(60, areaH * 0.22), t = workClock ? workClock.p : 0;
+  ctx.fillStyle = C.cream; ctx.strokeStyle = C.navy; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#8cc4f5"; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r - 6, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * t); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = C.navy; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx, cy); const a = -Math.PI / 2 + Math.PI * 2 * t * 12; ctx.lineTo(cx + Math.cos(a) * r * 0.7, cy + Math.sin(a) * r * 0.7); ctx.stroke();
+  text(workClock ? workClock.label : "", cx, cy + r + 26, Math.max(14, Math.min(20, cssW / 26)), "#f1f4ff", 700, "center");
+  if (workClock && workClock.sub) text(workClock.sub, cx, cy + r + 50, 12, "#9fb0e0", 400, "center");
+}
+
+// ---------------------------------------------------------------- HUD, bubbles, coins, iris, result
+function drawHud() {
+  ctx.fillStyle = C.navy; ctx.fillRect(0, 0, cssW, hudH);
+  text("DAY 01", 14, hudH / 2 + 1, 18, "#f1f4ff");
+  text("£" + Math.round(shownMoney), cssW - 14, hudH / 2 + 1, 18, "#f1f4ff", 700, "right");
+}
+function drawBubble() {
+  if (!bubble || scene !== "street") return;
+  const v = view(); const [hx, hy] = toScreen(v, hero.x, ST.feet - FH * PX);
+  const size = Math.max(12, Math.min(16, cssW / 30)); const lines = wrapLines(bubble.text, size, Math.min(260, cssW * 0.55), 700);
+  ctx.font = `700 ${size}px ${FONT}`; const w = Math.max(...lines.map((l) => ctx.measureText(l).width)) + 24, h = lines.length * size * 1.35 + 16;
+  let x = hx + 34 * v.s, y = hy + 20 * v.s; if (x + w > cssW - 6) x = hx - 34 * v.s - w; x = Math.max(6, x); y = Math.max(hudH + 6, y);
+  ctx.save(); ctx.globalAlpha = bubble.a;
+  panel(x, y, w, h, 10); const tx = x < hx ? x + w : x; ctx.fillStyle = C.cream; ctx.strokeStyle = C.navy; ctx.lineWidth = 3;
+  ctx.beginPath(); const dirx = x < hx ? 1 : -1; ctx.moveTo(tx - dirx * 2, y + h / 2 - 7); ctx.lineTo(tx + dirx * 12, y + h / 2 + 2); ctx.lineTo(tx - dirx * 2, y + h / 2 + 7); ctx.fill(); ctx.stroke();
+  lines.forEach((l, i) => text(l, x + 12, y + 8 + size * 0.7 + i * size * 1.35, size, C.ink, 700));
+  ctx.restore();
+}
+function drawCoins() {
+  for (const c of coins) {
+    const t = (now() - c.t0) / c.ms; if (t < 0 || t > 1) continue; const e = easeIn(t);
+    const x = c.sx + (c.tx - c.sx) * e + Math.sin(t * Math.PI) * c.wx, y = c.sy + (c.ty - c.sy) * e - Math.sin(t * Math.PI) * c.wy;
+    ctx.fillStyle = C.gold; ctx.strokeStyle = "#7a5200"; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y, 7 * Math.abs(Math.cos(t * 12)) + 2, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  }
+}
+function drawIris() {
+  if (!iris) return; const { x, y, r } = iris;
+  ctx.save(); ctx.fillStyle = C.dark; ctx.beginPath(); ctx.rect(0, 0, cssW, hudH + areaH); ctx.arc(x, y, Math.max(0, r), 0, Math.PI * 2, true); ctx.fill("evenodd"); ctx.restore();
+}
+function drawTapHint() {
+  if (!tapHint) return; const a = 0.6 + 0.4 * Math.sin(now() / 220);
+  ctx.save(); ctx.globalAlpha = a; const w = 190, h = 34, x = 10, y = hudH + 10; panel(x, y, w, h, 17, C.blue); text("Tap to continue →", x + w / 2, y + h / 2 + 1, 14, C.ink, 700, "center"); ctx.restore();
+}
+function drawResult() {
+  if (!result) return;
+  const pad = 12, w = Math.min(cssW - 16, 560), x = (cssW - w) / 2, title = Math.max(16, Math.min(24, cssW / 21));
+  const sub = Math.max(10, Math.min(13, cssW / 36)), bw = Math.min(150, w * 0.36), bh = 30;
+  const body = wrapLines(result.detail, 11, w - bw - pad * 3, 400).slice(0, 3);
+  const rowH = Math.max(bh, body.length * 15);
+  const h = pad + title * 1.25 + sub * 1.6 + rowH + pad;
+  const y = hudH + 6 - (1 - result.p) * (h + 30);
+  ctx.save(); panel(x, y, w, h, 12);
+  text(result.title, x + w / 2, y + pad + title * 0.55, title, C.ink, 700, "center");
+  text("The value of your best forgone alternative.", x + w / 2, y + pad + title * 1.25 + sub * 0.5, sub, C.ink, 400, "center");
+  const ry = y + pad + title * 1.25 + sub * 1.6;
+  body.forEach((l, i) => text(l, x + pad, ry + 8 + i * 15, 11, "#4a5a8c", 400, "left"));
+  const bx = x + w - bw - pad, by = ry + (rowH - bh) / 2;
+  panel(bx, by, bw, bh, 15, C.blue); text("Play again →", bx + bw / 2, by + bh / 2 + 1, Math.min(14, bw / 9.5), C.ink, 700, "center");
+  result.btn = [bx, by, bw, bh]; ctx.restore();
+}
+// ---------------------------------------------------------------- render loop
+let last = now();
+function frame() {
+  const t = now(), dt = Math.min(0.05, (t - last) / 1000); last = t;
+  for (let i = tweens.length - 1; i >= 0; i--) { const tw = tweens[i], p = Math.min(1, (t - tw.t0) / tw.ms); tw.fn(p); if (p >= 1) { tweens.splice(i, 1); tw.res(); } }
+  update(dt);
+  shownMoney += (money - shownMoney) * Math.min(1, dt * 6); if (Math.abs(money - shownMoney) < 0.5) shownMoney = money;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, cssW, hudH + areaH);
+  const v = view();
+  if (scene === "street") drawStreet(v); else if (scene === "office") drawOffice(v); else if (scene === "done") drawDone(v); else drawWork();
+  drawBubble(); drawHud(); drawCoins(); drawTapHint(); drawResult(); drawIris();
+  particles = particles.filter((p) => t - p.t0 < p.ms); coins = coins.filter((c) => t - c.t0 < c.ms);
   requestAnimationFrame(frame);
 }
-new ResizeObserver(() => { metrics(); if (scene) applyCamera(scene.focus); }).observe(view);
-sceneIntro();
-requestAnimationFrame(frame);
+function update(dt) {
+  if (scene !== "street") return;
+  let v = 0;
+  if (input === "free") { v = (keys.has("R") ? 1 : 0) - (keys.has("L") ? 1 : 0); if (v) { hero.target = null; hero.then = null; } }
+  if (!v && hero.target != null) { const d = hero.target - hero.x; if (Math.abs(d) < 2) { hero.x = hero.target; hero.target = null; const cb = hero.then; hero.then = null; if (cb) cb(); } else v = Math.sign(d); }
+  if (v) {
+    hero.mode = "walk"; hero.dir = v; const step = v * 128 * dt; hero.x += step; hero.dist += Math.abs(step);
+    if (input === "free") hero.x = Math.max(ST.minX, Math.min(ST.maxX, hero.x));
+    const ph = Math.floor(hero.dist / 7) % 8;
+    if ((ph === 0 || ph === 4) && ph !== hero.lastStep && !calm) particles.push({ x: hero.x - hero.dir * 10, y: ST.feet - 2, vx: -hero.dir * 8, r: 3, t0: now(), ms: 380 });
+    hero.lastStep = ph;
+  } else if (hero.mode === "walk") hero.mode = "idle";
+  const target = hero.x - cssW / S / 2; camX += (target - camX) * Math.min(1, dt * 5);
+}
+function walkTo(x) { return new Promise((res) => { hero.target = x; hero.then = res; }); }
+
+// ---------------------------------------------------------------- sequences
+async function irisTo(cx, cy, fn) {
+  const R = Math.hypot(cssW, hudH + areaH);
+  iris = { x: cx, y: cy, r: R }; await tween(520, (p) => { iris.r = R * (1 - easeIn(p)); });
+  fn(); await sleep(140);
+  const v = view(); const c = fn.center ? fn.center(v) : [cssW / 2, hudH + areaH / 2]; iris.x = c[0]; iris.y = c[1];
+  await tween(560, (p) => { iris.r = R * ease(p); }); iris = null;
+}
+async function intro() {
+  scene = "street"; resetHero(); camX = 0; input = "lock"; result = null; closedSet.clear(); shutter = {}; doorOpen = {}; sorted = 0; removed.clear(); money = 0; shownMoney = 0; chosen = null;
+  await walkTo(84); hero.mode = "idle";
+  bubble = { text: "One hour before my meeting.", a: 0 }; await tween(250, (p) => (bubble.a = p)); await sleep(1900);
+  await tween(200, (p) => (bubble.a = 1 - p));
+  bubble = { text: "One job fits. Tap a shop.", a: 0 }; await tween(250, (p) => (bubble.a = p));
+  arrows = true; input = "free";
+}
+async function enter(k) {
+  if (input !== "free") return; input = "lock"; chosen = k; arrows = false; hover = null;
+  if (bubble) { const b = bubble; tween(180, (p) => (b.a = 1 - p)).then(() => { if (bubble === b) bubble = null; }); }
+  await walkTo(SHOPS[k].x); hero.mode = "back"; await sleep(220);
+  await tween(420, (p) => (doorOpen[k] = ease(p)));
+  hero.mode = "backwalk";
+  await tween(700, (p) => { hero.dy = -26 * p; hero.scale = 1 - 0.18 * p; hero.alpha = p < 0.55 ? 1 : 1 - (p - 0.55) / 0.45; });
+  hero.alpha = 0; hero.mode = "idle";
+  await tween(300, (p) => (doorOpen[k] = 1 - ease(p)));
+  const v = view(), d = SHOPS[k].door, [sx, sy] = toScreen(v, (d[0] + d[2]) / 2, (d[1] + d[3]) / 2);
+  if (k === "office") { const go = () => { scene = "office"; sorted = 0; removed.clear(); flying = []; input = "sort"; }; await irisTo(sx, sy, go); }
+  else { const go = () => { scene = "work"; }; await irisTo(sx, sy, go); await work(k); }
+}
+async function sortOne() {
+  if (input !== "sort" || sorted >= 5) return;
+  const i = sorted; sorted++; const [x0, y0, x1, y1] = SHEETS[i];
+  if (i < 3) removed.add(i);
+  const f = { sx: (x0 + x1) / 2, sy: (y0 + y1) / 2, t0: now(), ms: calm ? 60 : 520 }; flying.push(f);
+  setTimeout(() => { flying = flying.filter((q) => q !== f); }, f.ms);
+  if (sorted === 5) {
+    input = "lock"; await sleep(800);
+    await irisTo(cssW / 2, hudH + areaH / 2, () => { scene = "done"; });
+    await payout(SHOPS.office.pay, view());
+  }
+}
+async function payout(pay, v) {
+  const [sx, sy] = scene === "done" ? toScreen(v, 640, 50) : [cssW / 2, hudH + areaH * 0.42];
+  const n = calm ? 1 : 12;
+  for (let i = 0; i < n; i++) coins.push({ sx, sy, tx: cssW - 40, ty: hudH / 2, wx: (Math.random() - 0.5) * 120, wy: 60 + Math.random() * 60, t0: now() + i * 70, ms: 700 });
+  input = "continue"; await sleep(450); money += pay; await sleep(600);
+  if (input === "continue") tapHint = true;
+}
+async function work(k) {
+  const o = SHOPS[k]; workClock = { p: 0, label: `Working at the ${o.name}…`, sub: "(no interior art for this shop yet)" };
+  await tween(2200, (p) => (workClock.p = p));
+  workClock.label = `Shift complete  +£${o.pay}`; await payout(o.pay, view());
+}
+async function leave() {
+  input = "lock"; tapHint = null; const k = chosen;
+  const v0 = view();
+  await irisTo(cssW / 2, hudH + areaH / 2, () => {
+    scene = "street"; hero.x = SHOPS[k].x; hero.alpha = 0; hero.scale = 0.82; hero.dy = -26; hero.mode = "frontwalk";
+    camX = hero.x - cssW / S / 2; doorOpen[k] = 1; for (const s in SHOPS) if (s !== k) closedSet.add(s);
+  });
+  await tween(650, (p) => { hero.alpha = Math.min(1, p * 2); hero.scale = 0.82 + 0.18 * ease(p); hero.dy = -26 * (1 - ease(p)); });
+  hero.mode = "idle"; hero.dy = 0; hero.scale = 1;
+  tween(300, (p) => (doorOpen[k] = 1 - ease(p)));
+  for (const s of closedSet) await tween(520, (p) => (shutter[s] = p < 0.85 ? ease(p / 0.85) : 1 - Math.sin((p - 0.85) / 0.15 * Math.PI) * 0.03));
+  const others = Object.entries(SHOPS).filter(([x]) => x !== k).sort((a, b) => b[1].pay - a[1].pay);
+  const best = others[0][1], sum = others.reduce((s, [, o]) => s + o.pay, 0), net = SHOPS[k].pay - best.pay;
+  result = { p: 0, title: `Opportunity cost: £${best.pay}`,
+    detail: `Chose ${SHOPS[k].name} £${SHOPS[k].pay}. Gave up ${best.name} £${best.pay}: only the best one counts, not £${sum}.` };
+  await tween(450, (p) => (result.p = ease(p)));
+  input = "result";
+}
+async function again() {
+  input = "lock"; const r = result;
+  await irisTo(cssW / 2, hudH + areaH / 2, () => { result = null; tapHint = null; workClock = null; intro(); });
+}
+
+// ---------------------------------------------------------------- input
+function local(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+function shopAt(wx, wy) { for (const k in SHOPS) { const [x0, y0, x1, y1] = SHOPS[k].hit; if (wx >= x0 && wx <= x1 && wy >= y0 && wy <= y1) return k; } return null; }
+cv.addEventListener("pointerdown", (e) => {
+  const [x, y] = local(e);
+  if (input === "result" && result && result.btn) { const [bx, by, bw, bh] = result.btn; if (x >= bx && x <= bx + bw && y >= by && y <= by + bh) again(); return; }
+  if (input === "continue") { leave(); return; }
+  if (input === "sort") { sortOne(); return; }
+  if (input !== "free" || scene !== "street" || y < hudH) return;
+  const [wx, wy] = toWorld(view(), x, y); const k = shopAt(wx, wy);
+  if (k) walkTo(SHOPS[k].x).then(() => enter(k));
+  else { hero.target = Math.max(ST.minX, Math.min(ST.maxX, wx)); hero.then = null; }
+});
+cv.addEventListener("pointermove", (e) => { if (input !== "free" || scene !== "street") { hover = null; return; } const [x, y] = local(e); const [wx, wy] = toWorld(view(), x, y); hover = y > hudH ? shopAt(wx, wy) : null; });
+cv.addEventListener("pointerleave", () => (hover = null));
+addEventListener("keydown", (e) => {
+  if (["ArrowLeft", "a", "A"].includes(e.key)) { keys.add("L"); if (document.activeElement === cv) e.preventDefault(); }
+  else if (["ArrowRight", "d", "D"].includes(e.key)) { keys.add("R"); if (document.activeElement === cv) e.preventDefault(); }
+  else if (["Enter", "ArrowUp", " "].includes(e.key) && document.activeElement === cv) {
+    e.preventDefault();
+    if (input === "free") { const k = Object.keys(SHOPS).find((s) => Math.abs(hero.x - SHOPS[s].x) < 50); if (k) enter(k); }
+    else if (input === "sort") sortOne(); else if (input === "continue") leave(); else if (input === "result") again();
+  }
+});
+addEventListener("keyup", (e) => { if (["ArrowLeft", "a", "A"].includes(e.key)) keys.delete("L"); if (["ArrowRight", "d", "D"].includes(e.key)) keys.delete("R"); });
+
+async function boot() {
+  try { await Promise.race([document.fonts.load(`700 16px "Space Mono"`), sleep(1500)]); } catch (e) {}
+  layout(); new ResizeObserver(() => layout()).observe(cv);
+  resetHero(); requestAnimationFrame(frame); intro();
+}
+})();
 </script>
