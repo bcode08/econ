@@ -1,7 +1,12 @@
-# Adventure 1: Opportunity Cost – visual concept (pracovní návrh v0.1)
+# Adventure 1: Opportunity Cost – visual concept (pracovní návrh v0.2)
 
 Vizuální koncept prvního dobrodružství pro ověření stylu a nálady. **Není to hratelný prototyp.**
-Obrázky jsou nakreslené kódem (`build_concept.py`, skill `drawing`), ne generované AI modelem. Znovu je vykreslíš příkazem:
+Obrázky jsou nakreslené kódem (`build_concept.py`, skill `drawing`), ne generované AI modelem.
+
+**Vizuální styl (v0.2, inspirace krillion.io):** modro-fialovo-růžová paleta (tmavé stíny do námořnické modři, světla do růžové a levandulové, azurová obrysová linka u HUD), plus písmo **VT323**, které Krillion používá. Zlaté jsou jen mince a sluníčka jako malý teplý akcent. Barvy hrdiny zůstávají podle briefu (hnědé vlasy, bílá košile, červená kravata). Paleta vzniká automatickým přemapováním původních teplých barev v kódu (`_remap`), proto lze celý styl změnit na jednom místě.
+Texty se kreslí vektorově přes zvětšený obrázek (stejně jako to dělá Krillion), ne po pixelech, protože VT323 je vektorový font a při 16 px se mu rozpadají písmena (M vypadalo jako N). Font je pod licencí SIL OFL (`fonts/`).
+
+Znovu je vykreslíš příkazem:
 
 ```bash
 python3 concept/build_concept.py
