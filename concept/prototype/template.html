@@ -1,0 +1,191 @@
+<title>Day 01 London</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout concept: a vertical comic feed. Each choice appends a panel; the HUD bar, taps and results are live HTML over the supplied artwork. */
+:root {
+  --bg: #c3d3f3; --ink: #1b2447; --bar: #1f2a52; --bar-ink: #f1f4ff; --card: #f4f2ea; --card-ink: #1b2447;
+  --btn: #58a8f5; --btn-ink: #0f1a3d; --accent: #e0405f; --good: #1f7a4d; --muted: #4a5a8c; --track: #c6d0ea; --focus: #e0405f;
+  --font: "Space Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0e1530; --ink: #e6ecff; --bar: #070b1d; --bar-ink: #e6ecff; --muted: #9fb0e0; --track: #b9c4e4; --focus: #ff8aa3; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0e1530; --ink: #e6ecff; --bar: #070b1d; --bar-ink: #e6ecff; --muted: #9fb0e0; --track: #b9c4e4; --focus: #ff8aa3; color-scheme: dark; }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 40px; }
+.wrap { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.top { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.top b { color: var(--ink); }
+
+.panel { border: 3px solid var(--bar); border-radius: 12px; overflow: hidden; background: var(--bar); scroll-margin-top: 12px; animation: rise .35s ease-out; }
+@keyframes rise { from { opacity: .0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.bar { display: flex; justify-content: space-between; align-items: center; background: var(--bar); color: var(--bar-ink); padding: 8px 14px; font-weight: 700; font-size: 20px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.stage { position: relative; line-height: 0; }
+.stage img { display: block; width: 100%; height: auto; max-width: 100%; }
+.stage.dim img { filter: saturate(.55) brightness(.78); }
+
+.hot { position: absolute; top: 14%; bottom: 0; border: 3px solid transparent; border-radius: 10px; background: transparent; cursor: pointer; font: inherit; color: inherit; padding: 0; }
+.hot span { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); background: var(--card); color: var(--card-ink); border: 2px solid var(--bar); border-radius: 8px; padding: 3px 8px; font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap; opacity: 0; }
+.hot:hover, .hot:focus-visible { border-color: var(--accent); background: rgba(255,255,255,.2); outline: none; }
+.hot:hover span, .hot:focus-visible span, .hot.picked span { opacity: 1; }
+.hot.picked { border-color: var(--accent); background: rgba(255,255,255,.22); }
+.hot:disabled:not(.picked) { cursor: default; opacity: .0; }
+.hot.pulse { animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { border-color: transparent; } 50% { border-color: rgba(224,64,95,.75); } }
+#h-cafe { left: 21%; width: 20%; } #h-office { left: 42%; width: 22%; } #h-shop { left: 67%; width: 20%; }
+
+.label { background: var(--card); color: var(--card-ink); border: 3px solid var(--bar); border-radius: 12px; padding: 8px 12px; line-height: 1.3; text-align: center; font-weight: 700; }
+.stage .overlay { position: absolute; left: 24%; width: 52%; bottom: 0; height: 30%; }
+.sort { font: inherit; font-size: clamp(10px, 3vw, 14px); line-height: 1.2; padding: 3px 6px; width: 100%; height: 100%; cursor: pointer; display: flex; flex-direction: column; justify-content: center; }
+.sort:focus-visible, .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.seg { display: flex; gap: 3px; margin-top: 4px; }
+.seg i { flex: 1; height: 7px; background: var(--track); border: 1px solid var(--bar); border-radius: 2px; }
+.seg i.on { background: var(--btn); }
+.paytag { position: absolute; right: 6%; top: 10%; font-size: clamp(20px, 6vw, 30px); padding: 4px 12px; line-height: 1.2; }
+.stage .caption { position: absolute; left: 50%; transform: translateX(-50%); bottom: 8%; width: 62%; }
+
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.hint { color: var(--ink); font-size: 14px; flex: 1 1 200px; min-width: 0; }
+.btn { font: inherit; font-weight: 700; background: var(--btn); color: var(--btn-ink); border: 3px solid var(--bar); border-radius: 10px; padding: 9px 16px; cursor: pointer; letter-spacing: .02em; }
+.btn:hover { filter: brightness(1.06); } .btn:active { transform: translateY(1px); }
+.btn.ghost { background: var(--card); }
+.chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.chips .btn { padding: 8px 4px; font-size: 13px; text-align: center; }
+.chips .btn small { display: block; font-weight: 400; }
+.chips .btn:disabled { opacity: .55; cursor: default; }
+
+.result { background: var(--card); color: var(--card-ink); border: 3px solid var(--bar); border-radius: 12px; overflow: hidden; animation: rise .35s ease-out; scroll-margin-top: 12px; }
+.result .bar { font-size: 16px; }
+.result .body { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.result h2 { margin: 0; font-size: clamp(22px, 7vw, 30px); line-height: 1.15; }
+.result p { margin: 0; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt { display: grid; grid-template-columns: 78px 1fr; gap: 6px 10px; align-items: center; font-size: 13px; }
+.opt .n { font-weight: 700; font-variant-numeric: tabular-nums; }
+.opt .track { background: var(--track); border: 2px solid var(--bar); border-radius: 4px; height: 20px; position: relative; overflow: hidden; }
+.opt .fill { height: 100%; background: #8aa3d6; }
+.opt.chosen .fill { background: var(--good); }
+.opt.best .fill { background: var(--accent); }
+.opt .tag { grid-column: 2; font-size: 11px; color: var(--muted); margin-top: -3px; }
+.opt.best .tag { color: var(--accent); font-weight: 700; }
+.opt.chosen .tag { color: var(--good); font-weight: 700; }
+.note { font-size: 13px; color: var(--muted); }
+.book { border: 2px dashed var(--bar); border-radius: 8px; padding: 10px 12px; background: rgba(255,255,255,.5); }
+.book b { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.foot { font-size: 12px; color: var(--muted); border-top: 1px solid var(--muted); padding-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .panel, .result { animation: none; } .hot.pulse { animation: none; } }
+</style>
+
+<main class="wrap">
+  <div class="top"><b>Economics game</b><span>Adventure 1 · prototype</span></div>
+  <div id="feed" class="wrap" aria-live="polite"></div>
+  <p class="foot">Prototype. Artwork supplied as the visual reference; only the OFFICE path has full artwork. The HUD, taps and results run live. The definition is a working text, not yet checked against a textbook.</p>
+</main>
+
+<script>
+const IMG = { p1: "__P1__", p2: "__P2__", p3: "__P3__", p4: "__P4__", p5: "__P5__" };
+const OPTS = { cafe: { name: "CAFÉ", pay: 20 }, office: { name: "OFFICE", pay: 40 }, shop: { name: "SHOP", pay: 30 } };
+const MAXPAY = 40, SORTS = 5;
+const feed = document.getElementById("feed");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function el(html, cls) { const d = document.createElement("div"); if (cls) d.className = cls; d.innerHTML = html; return d; }
+function bar(m) { return `<div class="bar"><span>DAY 01</span><span data-money>£${m}</span></div>`; }
+function show(node) { feed.appendChild(node); node.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); return node; }
+function countTo(node, to, from = 0) {
+  const t = node.querySelector("[data-money]"); if (!t) return;
+  if (calm) { t.textContent = "£" + to; return; }
+  let v = from; const step = Math.max(1, Math.round((to - from) / 16));
+  const id = setInterval(() => { v = Math.min(to, v + step); t.textContent = "£" + v; if (v >= to) clearInterval(id); }, 35);
+}
+function cont(label, fn) {
+  const row = el(`<button class="btn" type="button">${label} →</button>`, "row"); row.style.justifyContent = "flex-end";
+  row.firstChild.addEventListener("click", () => { row.remove(); fn(); }, { once: true });
+  feed.appendChild(row); return row;
+}
+
+function start() {
+  feed.innerHTML = "";
+  show(el(`${bar(0)}<div class="stage"><img src="${IMG.p1}" alt="London riverside. The hero says: One hour before my meeting."></div>`, "panel"));
+  cont("Continue", choose);
+}
+
+function choose() {
+  const p = show(el(`${bar(0)}<div class="stage">
+      <img src="${IMG.p2}" alt="A street with three shops: café £20, office £40, shop £30. One hour left.">
+      ${Object.keys(OPTS).map(k => `<button class="hot pulse" id="h-${k}" type="button" aria-label="Work at the ${OPTS[k].name}, £${OPTS[k].pay}"><span>${OPTS[k].name}</span></button>`).join("")}
+    </div>`, "panel"));
+  const ui = el(`<p class="hint">You have one hour. Tap a shop. You can only do one.</p>
+    <div class="chips">${Object.keys(OPTS).map(k => `<button class="btn" type="button" data-k="${k}">${OPTS[k].name}<small>£${OPTS[k].pay}</small></button>`).join("")}</div>`);
+  feed.appendChild(ui);
+  const pick = (k) => {
+    p.querySelectorAll(".hot").forEach(b => { b.disabled = true; b.classList.remove("pulse"); });
+    p.querySelector("#h-" + k).classList.add("picked");
+    ui.querySelectorAll("button").forEach(b => { b.disabled = true; });
+    ui.remove();
+    k === "office" ? office() : other(k);
+  };
+  p.querySelectorAll(".hot").forEach(b => b.addEventListener("click", () => pick(b.id.slice(2))));
+  ui.querySelectorAll("button").forEach(b => b.addEventListener("click", () => pick(b.dataset.k)));
+}
+
+function office() {
+  const p = show(el(`${bar(0)}<div class="stage">
+      <img src="${IMG.p3}" alt="Inside the office. The hero sorts files at a desk.">
+      <div class="overlay"><button class="label sort" type="button" id="sort"><span id="st">Tap to sort the files</span><div class="seg">${"<i></i>".repeat(SORTS)}</div></button></div>
+    </div>`, "panel"));
+  let n = 0; const sort = p.querySelector("#sort"), segs = [...p.querySelectorAll(".seg i")];
+  sort.addEventListener("click", () => {
+    if (n >= SORTS) return; segs[n].classList.add("on"); n++;
+    p.querySelector("#st").textContent = n < SORTS ? `Sorting ${n}/${SORTS}` : "All sorted";
+    if (n === SORTS) { sort.disabled = true; setTimeout(done, calm ? 0 : 600); }
+  });
+  function done() {
+    const q = show(el(`${bar(0)}<div class="stage">
+        <img src="${IMG.p4}" alt="Shift complete. The hero celebrates and earns £40.">
+      </div>`, "panel"));
+    setTimeout(() => countTo(q, 40), 350);
+    cont("Continue", () => result("office", true));
+  }
+}
+
+function other(k) {
+  const o = OPTS[k];
+  const q = show(el(`${bar(0)}<div class="stage dim">
+      <img src="${IMG.p2}" alt="The street, dimmed while you work at the ${o.name}.">
+      <div class="label caption">Shift complete<small style="display:block;font-weight:400;font-size:11px;color:var(--muted)">Artwork for this path is not drawn yet.</small></div>
+      <div class="label paytag">+£${o.pay}</div>
+    </div>`, "panel"));
+  setTimeout(() => countTo(q, o.pay), 350);
+  cont("Continue", () => result(k, false));
+}
+
+function result(k, art) {
+  const chosen = OPTS[k];
+  const others = Object.entries(OPTS).filter(([x]) => x !== k).sort((a, b) => b[1].pay - a[1].pay);
+  const [bk, best] = others[0];
+  const sum = others.reduce((s, [, v]) => s + v.pay, 0);
+  const net = chosen.pay - best.pay;
+  if (art) show(el(`${bar(chosen.pay)}<div class="stage"><img src="${IMG.p5}" alt="The street again. The café and the shop are closed, the office is open."></div>`, "panel"));
+  const rows = Object.entries(OPTS).map(([x, v]) => {
+    const cls = x === k ? "chosen" : x === bk ? "best" : "";
+    const tag = x === k ? `You did this: +£${v.pay}` : x === bk ? "Best one you gave up" : "Also skipped";
+    return `<div class="opt ${cls}"><span class="n">${v.name} £${v.pay}</span><div class="track"><div class="fill" style="width:${v.pay / MAXPAY * 100}%"></div></div><span class="tag">${tag}</span></div>`;
+  }).join("");
+  const r = el(`${art ? "" : bar(chosen.pay)}<div class="body">
+      <h2>Opportunity cost: £${best.pay}</h2>
+      <p>The value of your best forgone alternative.</p>
+      <div class="opts">${rows}</div>
+      <p class="note">You gave up ${others.map(([, v]) => v.name).join(" and ")} (£${sum} in all), but only the best one counts: ${best.name}, £${best.pay}.
+        ${net >= 0 ? `Against it you came out £${net} ahead.` : `Against it you came out £${-net} behind.`}</p>
+      <div class="book"><b>Notebook · new entry</b>Opportunity cost is the value of the best alternative you give up when you choose.</div>
+      <div class="row"><span class="note">Try another choice and compare.</span><button class="btn" type="button" id="again">Play again</button></div>
+    </div>`, "result");
+  show(r);
+  r.querySelector("#again").addEventListener("click", () => { start(); window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); });
+}
+
+start();
+</script>
