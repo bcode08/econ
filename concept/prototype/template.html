@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
 <style>
-/* Layout concept: a vertical comic feed. Each choice appends a panel; the HUD bar, taps and results are live HTML over the supplied artwork. */
+/* Layout concept: one game window. The hero walks along the street (camera follows), enters a door, plays the shift inside, then the result appears below. Artwork comes from the supplied reference; everything that moves or counts is live. */
 :root {
   --bg: #c3d3f3; --ink: #1b2447; --bar: #1f2a52; --bar-ink: #f1f4ff; --card: #f4f2ea; --card-ink: #1b2447;
   --btn: #58a8f5; --btn-ink: #0f1a3d; --accent: #e0405f; --good: #1f7a4d; --muted: #4a5a8c; --track: #c6d0ea; --focus: #e0405f;
@@ -15,177 +15,259 @@
 
 body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.45;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 40px; }
-.wrap { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .top { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .top b { color: var(--ink); }
 
-.panel { border: 3px solid var(--bar); border-radius: 12px; overflow: hidden; background: var(--bar); scroll-margin-top: 12px; animation: rise .35s ease-out; }
-@keyframes rise { from { opacity: .0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.game { border: 3px solid var(--bar); border-radius: 12px; overflow: hidden; background: var(--bar); position: relative; touch-action: manipulation; }
 .bar { display: flex; justify-content: space-between; align-items: center; background: var(--bar); color: var(--bar-ink); padding: 8px 14px; font-weight: 700; font-size: 20px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
-.stage { position: relative; line-height: 0; }
-.stage img { display: block; width: 100%; height: auto; max-width: 100%; }
-.stage.dim img { filter: saturate(.55) brightness(.78); }
+.view { position: relative; overflow: hidden; background: var(--bar); cursor: pointer; user-select: none; -webkit-user-select: none; }
+.layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.layer > img.bg { position: absolute; left: 0; top: 0; display: block; max-width: none; }
+.hero { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; image-rendering: auto; }
+.shadow { position: absolute; width: 70px; height: 12px; border-radius: 50%; background: rgba(15,26,61,.28); pointer-events: none; }
+.arrow { position: absolute; width: 26px; text-align: center; font-size: 24px; line-height: 1; color: var(--accent); font-weight: 700; text-shadow: 0 2px 0 rgba(255,255,255,.85); animation: bob 1s ease-in-out infinite; pointer-events: none; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+.fade { position: absolute; inset: 0; background: #070b1d; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.fade.on { opacity: 1; pointer-events: auto; }
+.vtext { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #f1f4ff; text-align: center; padding: 16px; pointer-events: none; }
+.vtext b { font-size: clamp(18px, 5vw, 26px); }
+.vtext span { font-size: 13px; opacity: .8; }
+.vbtn { position: absolute; right: 10px; bottom: 10px; }
+.vbtn.tl { left: 10px; top: 10px; right: auto; bottom: auto; }
+.prompt { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); white-space: nowrap; pointer-events: none; }
 
-.hot { position: absolute; top: 14%; bottom: 0; border: 3px solid transparent; border-radius: 10px; background: transparent; cursor: pointer; font: inherit; color: inherit; padding: 0; }
-.hot span { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); background: var(--card); color: var(--card-ink); border: 2px solid var(--bar); border-radius: 8px; padding: 3px 8px; font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap; opacity: 0; }
-.hot:hover, .hot:focus-visible { border-color: var(--accent); background: rgba(255,255,255,.2); outline: none; }
-.hot:hover span, .hot:focus-visible span, .hot.picked span { opacity: 1; }
-.hot.picked { border-color: var(--accent); background: rgba(255,255,255,.22); }
-.hot:disabled:not(.picked) { cursor: default; opacity: .0; }
-.hot.pulse { animation: pulse 1.6s ease-in-out infinite; }
-@keyframes pulse { 0%, 100% { border-color: transparent; } 50% { border-color: rgba(224,64,95,.75); } }
-#h-cafe { left: 21%; width: 20%; } #h-office { left: 42%; width: 22%; } #h-shop { left: 67%; width: 20%; }
-
-.label { background: var(--card); color: var(--card-ink); border: 3px solid var(--bar); border-radius: 12px; padding: 8px 12px; line-height: 1.3; text-align: center; font-weight: 700; }
-.stage .overlay { position: absolute; left: 24%; width: 52%; bottom: 0; height: 30%; }
-.sort { font: inherit; font-size: clamp(10px, 3vw, 14px); line-height: 1.2; padding: 3px 6px; width: 100%; height: 100%; cursor: pointer; display: flex; flex-direction: column; justify-content: center; }
-.sort:focus-visible, .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.seg { display: flex; gap: 3px; margin-top: 4px; }
-.seg i { flex: 1; height: 7px; background: var(--track); border: 1px solid var(--bar); border-radius: 2px; }
+.label { background: var(--card); color: var(--card-ink); border: 3px solid var(--bar); border-radius: 12px; padding: 6px 12px; line-height: 1.25; text-align: center; font-weight: 700; }
+.sort { font: inherit; font-size: 22px; font-weight: 700; line-height: 1.2; width: 432px; height: 64px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; position: absolute; left: 243px; top: 204px; border-width: 4px; border-radius: 14px; }
+.seg { display: flex; gap: 4px; margin-top: 6px; }
+.seg i { flex: 1; height: 10px; background: var(--track); border: 2px solid var(--bar); border-radius: 3px; }
 .seg i.on { background: var(--btn); }
-.paytag { position: absolute; right: 6%; top: 10%; font-size: clamp(20px, 6vw, 30px); padding: 4px 12px; line-height: 1.2; }
-.stage .caption { position: absolute; left: 50%; transform: translateX(-50%); bottom: 8%; width: 62%; }
 
-.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-.hint { color: var(--ink); font-size: 14px; flex: 1 1 200px; min-width: 0; }
 .btn { font: inherit; font-weight: 700; background: var(--btn); color: var(--btn-ink); border: 3px solid var(--bar); border-radius: 10px; padding: 9px 16px; cursor: pointer; letter-spacing: .02em; }
 .btn:hover { filter: brightness(1.06); } .btn:active { transform: translateY(1px); }
+.btn:focus-visible, .sort:focus-visible, .pad button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .btn.ghost { background: var(--card); }
-.chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.chips .btn { padding: 8px 4px; font-size: 13px; text-align: center; }
-.chips .btn small { display: block; font-weight: 400; }
-.chips .btn:disabled { opacity: .55; cursor: default; }
+.btn:disabled { opacity: .45; cursor: default; }
+.pad { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 10px; }
+.pad button { font: inherit; font-weight: 700; font-size: 22px; padding: 14px 0; border: 3px solid var(--bar); border-radius: 12px; background: var(--card); color: var(--card-ink); cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
+.pad button:active, .pad button.held { background: var(--btn); }
+.pad button.go { background: var(--btn); color: var(--btn-ink); font-size: 16px; }
+.pad button:disabled { opacity: .4; cursor: default; }
+.help { font-size: 13px; color: var(--muted); min-height: 2.6em; margin: 0; }
 
-.result { background: var(--card); color: var(--card-ink); border: 3px solid var(--bar); border-radius: 12px; overflow: hidden; animation: rise .35s ease-out; scroll-margin-top: 12px; }
-.result .bar { font-size: 16px; }
+.result { background: var(--card); color: var(--card-ink); border: 3px solid var(--bar); border-radius: 12px; overflow: hidden; scroll-margin-top: 12px; animation: rise .35s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .result .body { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
 .result h2 { margin: 0; font-size: clamp(22px, 7vw, 30px); line-height: 1.15; }
 .result p { margin: 0; }
 .opts { display: flex; flex-direction: column; gap: 8px; }
-.opt { display: grid; grid-template-columns: 78px 1fr; gap: 6px 10px; align-items: center; font-size: 13px; }
+.opt { display: grid; grid-template-columns: 96px 1fr; gap: 4px 10px; align-items: center; font-size: 13px; }
 .opt .n { font-weight: 700; font-variant-numeric: tabular-nums; }
-.opt .track { background: var(--track); border: 2px solid var(--bar); border-radius: 4px; height: 20px; position: relative; overflow: hidden; }
+.opt .track { background: var(--track); border: 2px solid var(--bar); border-radius: 4px; height: 20px; overflow: hidden; }
 .opt .fill { height: 100%; background: #8aa3d6; }
-.opt.chosen .fill { background: var(--good); }
-.opt.best .fill { background: var(--accent); }
-.opt .tag { grid-column: 2; font-size: 11px; color: var(--muted); margin-top: -3px; }
-.opt.best .tag { color: var(--accent); font-weight: 700; }
-.opt.chosen .tag { color: var(--good); font-weight: 700; }
+.opt.chosen .fill { background: var(--good); } .opt.best .fill { background: var(--accent); }
+.opt .tag { grid-column: 2; font-size: 11px; color: var(--muted); margin-top: -2px; }
+.opt.best .tag { color: var(--accent); font-weight: 700; } .opt.chosen .tag { color: var(--good); font-weight: 700; }
 .note { font-size: 13px; color: var(--muted); }
 .book { border: 2px dashed var(--bar); border-radius: 8px; padding: 10px 12px; background: rgba(255,255,255,.5); }
 .book b { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-.foot { font-size: 12px; color: var(--muted); border-top: 1px solid var(--muted); padding-top: 12px; }
-@media (prefers-reduced-motion: reduce) { .panel, .result { animation: none; } .hot.pulse { animation: none; } }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.foot { font-size: 12px; color: var(--muted); border-top: 1px solid var(--muted); padding-top: 12px; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .arrow { animation: none; } .fade { transition: none; } .result { animation: none; } }
 </style>
 
 <main class="wrap">
   <div class="top"><b>Economics game</b><span>Adventure 1 · prototype</span></div>
-  <div id="feed" class="wrap" aria-live="polite"></div>
-  <p class="foot">Prototype. Artwork supplied as the visual reference; only the OFFICE path has full artwork. The HUD, taps and results run live. The definition is a working text, not yet checked against a textbook.</p>
+  <section class="game" id="game" aria-label="Game window">
+    <div class="bar"><span>DAY 01</span><span id="money">£0</span></div>
+    <div class="view" id="view"><div class="layer" id="layer"></div><div class="fade" id="fade"></div><div id="overlay"></div></div>
+  </section>
+  <div class="pad" id="pad">
+    <button type="button" id="bl" aria-label="Walk left">◀</button>
+    <button type="button" id="br" aria-label="Walk right">▶</button>
+    <button type="button" id="go" class="go" disabled>ENTER</button>
+  </div>
+  <p class="help" id="help" aria-live="polite"></p>
+  <div id="after"></div>
+  <p class="foot">Prototype. Artwork and hero come from the supplied visual reference. Walking, doors, the sorting task, money and the result run live. Only the OFFICE has an interior; the café and the shop are abstract for now. The definition is a working text, not yet checked against a textbook.</p>
 </main>
 
 <script>
-const IMG = { p1: "__P1__", p2: "__P2__", p3: "__P3__", p4: "__P4__", p5: "__P5__" };
-const OPTS = { cafe: { name: "CAFÉ", pay: 20 }, office: { name: "OFFICE", pay: 40 }, shop: { name: "SHOP", pay: 30 } };
-const MAXPAY = 40, SORTS = 5;
-const feed = document.getElementById("feed");
+const IMG = { p1: "__P1__", street: "__STREET__", p3: "__P3__", p4: "__P4__", p5: "__P5__", hero: "__HERO__" };
+const OPTS = { cafe: { name: "CAFÉ", pay: 20, x: 112 }, office: { name: "OFFICE", pay: 40, x: 325 }, shop: { name: "SHOP", pay: 30, x: 532 } };
+const MAXPAY = 40, SORTS = 5, STREET = { w: 748, h: 296, feet: 287, left: 42, right: 706 }, HERO = { w: 79, h: 137 };
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (id) => document.getElementById(id);
+const view = $("view"), layer = $("layer"), fade = $("fade"), overlay = $("overlay"), help = $("help"), goBtn = $("go");
 
-function el(html, cls) { const d = document.createElement("div"); if (cls) d.className = cls; d.innerHTML = html; return d; }
-function bar(m) { return `<div class="bar"><span>DAY 01</span><span data-money>£${m}</span></div>`; }
-function show(node) { feed.appendChild(node); node.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); return node; }
-function countTo(node, to, from = 0) {
-  const t = node.querySelector("[data-money]"); if (!t) return;
-  if (calm) { t.textContent = "£" + to; return; }
-  let v = from; const step = Math.max(1, Math.round((to - from) / 16));
-  const id = setInterval(() => { v = Math.min(to, v + step); t.textContent = "£" + v; if (v >= to) clearInterval(id); }, 35);
-}
-function cont(label, fn) {
-  const row = el(`<button class="btn" type="button">${label} →</button>`, "row"); row.style.justifyContent = "flex-end";
-  row.firstChild.addEventListener("click", () => { row.remove(); fn(); }, { once: true });
-  feed.appendChild(row); return row;
-}
+let scene = null;             // { name, w, h, mode, focus }
+let hx = 60, dir = 1, moving = false, target = null, pendingDoor = null, locked = true, t0 = performance.now();
+let cam = { x: 300 }, held = 0, chosen = null, money = 0;
+let Wv = 0, Hv = 0, S = 1, heroEl = null, shadowEl = null;
 
-function start() {
-  feed.innerHTML = "";
-  show(el(`${bar(0)}<div class="stage"><img src="${IMG.p1}" alt="London riverside. The hero says: One hour before my meeting."></div>`, "panel"));
-  cont("Continue", choose);
+function setMoney(v, animate) {
+  const el = $("money");
+  if (!animate || calm) { money = v; el.textContent = "£" + v; return; }
+  const from = money, step = Math.max(1, Math.round(Math.abs(v - from) / 16));
+  let cur = from; const id = setInterval(() => { cur = cur < v ? Math.min(v, cur + step) : Math.max(v, cur - step); el.textContent = "£" + cur; if (cur === v) { clearInterval(id); money = v; } }, 35);
 }
+const wait = (ms) => new Promise((r) => setTimeout(r, calm ? Math.min(ms, 30) : ms));
+async function cut(fn) { fade.classList.add("on"); await wait(380); fn(); await wait(60); fade.classList.remove("on"); }
 
-function choose() {
-  const p = show(el(`${bar(0)}<div class="stage">
-      <img src="${IMG.p2}" alt="A street with three shops: café £20, office £40, shop £30. One hour left.">
-      ${Object.keys(OPTS).map(k => `<button class="hot pulse" id="h-${k}" type="button" aria-label="Work at the ${OPTS[k].name}, £${OPTS[k].pay}"><span>${OPTS[k].name}</span></button>`).join("")}
-    </div>`, "panel"));
-  const ui = el(`<p class="hint">You have one hour. Tap a shop. You can only do one.</p>
-    <div class="chips">${Object.keys(OPTS).map(k => `<button class="btn" type="button" data-k="${k}">${OPTS[k].name}<small>£${OPTS[k].pay}</small></button>`).join("")}</div>`);
-  feed.appendChild(ui);
-  const pick = (k) => {
-    p.querySelectorAll(".hot").forEach(b => { b.disabled = true; b.classList.remove("pulse"); });
-    p.querySelector("#h-" + k).classList.add("picked");
-    ui.querySelectorAll("button").forEach(b => { b.disabled = true; });
-    ui.remove();
-    k === "office" ? office() : other(k);
-  };
-  p.querySelectorAll(".hot").forEach(b => b.addEventListener("click", () => pick(b.id.slice(2))));
-  ui.querySelectorAll("button").forEach(b => b.addEventListener("click", () => pick(b.dataset.k)));
+function metrics() {
+  Wv = view.clientWidth; Hv = Math.max(210, Math.min(440, Math.round(Wv * 0.62))); view.style.height = Hv + "px";
+}
+function applyCamera(focus) {
+  if (!scene) return;
+  const { w, h, mode } = scene;
+  S = mode === "street" ? Math.max(Hv / h, Wv / w) : mode === "contain" ? Math.min(Wv / w, Hv / h) : Math.max(Wv / w, Hv / h);
+  const cw = w * S, ch = h * S;
+  let tx = cw <= Wv ? (Wv - cw) / 2 : Math.min(0, Math.max(Wv - cw, Wv / 2 - focus * S));
+  let ty = ch <= Hv ? (Hv - ch) / 2 : (mode === "street" ? Hv - ch : (Hv - ch) / 2);
+  layer.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${S.toFixed(4)})`;
+}
+function load(name, src, w, h, mode, focus) {
+  scene = { name, w, h, mode, focus };
+  layer.style.width = w + "px"; layer.style.height = h + "px";
+  layer.innerHTML = `<img class="bg" src="${src}" width="${w}" height="${h}" alt="">`;
+  overlay.innerHTML = ""; heroEl = shadowEl = null;
+  metrics(); applyCamera(focus);
 }
 
-function office() {
-  const p = show(el(`${bar(0)}<div class="stage">
-      <img src="${IMG.p3}" alt="Inside the office. The hero sorts files at a desk.">
-      <div class="overlay"><button class="label sort" type="button" id="sort"><span id="st">Tap to sort the files</span><div class="seg">${"<i></i>".repeat(SORTS)}</div></button></div>
-    </div>`, "panel"));
-  let n = 0; const sort = p.querySelector("#sort"), segs = [...p.querySelectorAll(".seg i")];
-  sort.addEventListener("click", () => {
-    if (n >= SORTS) return; segs[n].classList.add("on"); n++;
-    p.querySelector("#st").textContent = n < SORTS ? `Sorting ${n}/${SORTS}` : "All sorted";
-    if (n === SORTS) { sort.disabled = true; setTimeout(done, calm ? 0 : 600); }
+// ---------- scenes
+function sceneIntro() {
+  locked = true; setPad(false); setMoney(0); layer.style.filter = "";
+  load("intro", IMG.p1, 918, 361, "contain", 459);
+  overlay.innerHTML = `<button class="btn vbtn" id="start" type="button">Start →</button>`;
+  $("start").addEventListener("click", () => cut(() => sceneStreet(false)), { once: true });
+  help.textContent = "One hour before your meeting. Press Start.";
+}
+function sceneStreet(dim) {
+  load("street", IMG.street, STREET.w, STREET.h, "street", hx); cam.x = hx;
+  Object.keys(OPTS).forEach((k) => { const a = document.createElement("div"); a.className = "arrow"; a.id = "ar-" + k; a.textContent = "▼"; a.style.left = OPTS[k].x - 13 + "px"; a.style.top = "52px"; layer.appendChild(a); });
+  shadowEl = document.createElement("div"); shadowEl.className = "shadow"; layer.appendChild(shadowEl);
+  heroEl = document.createElement("img"); heroEl.className = "hero"; heroEl.src = IMG.hero; heroEl.alt = "The hero"; heroEl.width = HERO.w; heroEl.height = HERO.h; layer.appendChild(heroEl);
+  if (dim) { layer.style.filter = "saturate(.55) brightness(.8)"; layer.querySelectorAll(".arrow").forEach((a) => a.remove()); } else layer.style.filter = "";
+  locked = !!dim; setPad(!dim);
+  help.textContent = dim ? "" : "Walk to a shop and press ENTER. You can only do one.";
+}
+function setPad(on) { $("bl").disabled = $("br").disabled = !on; if (!on) { goBtn.disabled = true; goBtn.textContent = "ENTER"; } }
+
+function nearDoor() { for (const k in OPTS) if (Math.abs(hx - OPTS[k].x) < 46) return k; return null; }
+function updatePrompt() {
+  const k = scene && scene.name === "street" && !locked ? nearDoor() : null;
+  goBtn.disabled = !k; goBtn.textContent = k ? `ENTER ${OPTS[k].name} (£${OPTS[k].pay})` : "ENTER";
+  const has = overlay.querySelector(".prompt");
+  if (k && !has) { const p = document.createElement("div"); p.className = "label prompt"; p.textContent = `▲ ${OPTS[k].name} £${OPTS[k].pay}`; overlay.appendChild(p); }
+  else if (k && has) has.textContent = `▲ ${OPTS[k].name} £${OPTS[k].pay}`;
+  else if (!k && has) has.remove();
+  return k;
+}
+
+async function enter(k) {
+  if (locked || !k) return; locked = true; setPad(false); chosen = k; moving = false; target = null; pendingDoor = null; held = 0;
+  overlay.innerHTML = ""; help.textContent = "";
+  if (k === "office") await cut(officeScene);
+  else await cut(() => abstractShift(k));
+}
+function officeScene() {
+  load("office", IMG.p3, 918, 268, "cover", 459);
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "label sort";
+  btn.innerHTML = `<span>Tap to sort the files</span><div class="seg">${"<i></i>".repeat(SORTS)}</div>`;
+  layer.appendChild(btn);
+  const segs = [...btn.querySelectorAll("i")]; let n = 0;
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation(); if (n >= SORTS) return; segs[n].classList.add("on"); n++;
+    btn.firstChild.textContent = n < SORTS ? `Sorting ${n}/${SORTS}` : "All sorted";
+    if (n === SORTS) { btn.disabled = true; setTimeout(() => cut(officeDone), calm ? 0 : 500); }
   });
-  function done() {
-    const q = show(el(`${bar(0)}<div class="stage">
-        <img src="${IMG.p4}" alt="Shift complete. The hero celebrates and earns £40.">
-      </div>`, "panel"));
-    setTimeout(() => countTo(q, 40), 350);
-    cont("Continue", () => result("office", true));
-  }
+  help.textContent = "You work at the OFFICE. Tap the tray to sort the files.";
+}
+function officeDone() {
+  load("done", IMG.p4, 918, 221, "cover", 520);
+  setTimeout(() => setMoney(OPTS.office.pay, true), 350);
+  overlay.innerHTML = `<button class="btn vbtn tl" id="cont" type="button">Continue →</button>`;
+  $("cont").addEventListener("click", () => cut(sceneEnd), { once: true });
+  help.textContent = "Shift complete.";
+}
+function sceneEnd() {
+  load("end", IMG.p5, 918, 187, "cover", 300);
+  if (!calm) { const t = performance.now(); const pan = () => { const k = Math.min(1, (performance.now() - t) / 4200); scene.focus = 300 + 380 * (1 - Math.pow(1 - k, 2)); applyCamera(scene.focus); if (k < 1 && scene.name === "end") requestAnimationFrame(pan); }; pan(); }
+  help.textContent = "";
+  showResult(chosen);
+}
+async function abstractShift(k) {
+  const o = OPTS[k]; load("shift", IMG.street, STREET.w, STREET.h, "street", 374); layer.style.filter = "brightness(.35)";
+  overlay.innerHTML = `<div class="vtext"><b>Working at the ${o.name}…</b><span>(no interior artwork for this path yet)</span></div>`;
+  await wait(1500);
+  overlay.innerHTML = `<div class="vtext"><b>Shift complete</b><span>+£${o.pay}</span></div>`; setMoney(o.pay, true);
+  await wait(1700);
+  await cut(() => { overlay.innerHTML = ""; hx = o.x; sceneStreet(true); });
+  showResult(k);
 }
 
-function other(k) {
-  const o = OPTS[k];
-  const q = show(el(`${bar(0)}<div class="stage dim">
-      <img src="${IMG.p2}" alt="The street, dimmed while you work at the ${o.name}.">
-      <div class="label caption">Shift complete<small style="display:block;font-weight:400;font-size:11px;color:var(--muted)">Artwork for this path is not drawn yet.</small></div>
-      <div class="label paytag">+£${o.pay}</div>
-    </div>`, "panel"));
-  setTimeout(() => countTo(q, o.pay), 350);
-  cont("Continue", () => result(k, false));
-}
-
-function result(k, art) {
-  const chosen = OPTS[k];
+// ---------- result card
+function showResult(k) {
+  const chosenO = OPTS[k];
   const others = Object.entries(OPTS).filter(([x]) => x !== k).sort((a, b) => b[1].pay - a[1].pay);
-  const [bk, best] = others[0];
-  const sum = others.reduce((s, [, v]) => s + v.pay, 0);
-  const net = chosen.pay - best.pay;
-  if (art) show(el(`${bar(chosen.pay)}<div class="stage"><img src="${IMG.p5}" alt="The street again. The café and the shop are closed, the office is open."></div>`, "panel"));
+  const [bk, best] = others[0], sum = others.reduce((s, [, v]) => s + v.pay, 0), net = chosenO.pay - best.pay;
   const rows = Object.entries(OPTS).map(([x, v]) => {
     const cls = x === k ? "chosen" : x === bk ? "best" : "";
     const tag = x === k ? `You did this: +£${v.pay}` : x === bk ? "Best one you gave up" : "Also skipped";
     return `<div class="opt ${cls}"><span class="n">${v.name} £${v.pay}</span><div class="track"><div class="fill" style="width:${v.pay / MAXPAY * 100}%"></div></div><span class="tag">${tag}</span></div>`;
   }).join("");
-  const r = el(`${art ? "" : bar(chosen.pay)}<div class="body">
-      <h2>Opportunity cost: £${best.pay}</h2>
-      <p>The value of your best forgone alternative.</p>
-      <div class="opts">${rows}</div>
-      <p class="note">You gave up ${others.map(([, v]) => v.name).join(" and ")} (£${sum} in all), but only the best one counts: ${best.name}, £${best.pay}.
-        ${net >= 0 ? `Against it you came out £${net} ahead.` : `Against it you came out £${-net} behind.`}</p>
-      <div class="book"><b>Notebook · new entry</b>Opportunity cost is the value of the best alternative you give up when you choose.</div>
-      <div class="row"><span class="note">Try another choice and compare.</span><button class="btn" type="button" id="again">Play again</button></div>
-    </div>`, "result");
-  show(r);
-  r.querySelector("#again").addEventListener("click", () => { start(); window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); });
+  const r = document.createElement("div"); r.className = "result";
+  r.innerHTML = `<div class="body"><h2>Opportunity cost: £${best.pay}</h2><p>The value of your best forgone alternative.</p>
+    <div class="opts">${rows}</div>
+    <p class="note">You gave up ${others.map(([, v]) => v.name).join(" and ")} (£${sum} in all), but only the best one counts: ${best.name}, £${best.pay}. ${net >= 0 ? `Against it you came out £${net} ahead.` : `Against it you came out £${-net} behind.`}</p>
+    <div class="book"><b>Notebook · new entry</b>Opportunity cost is the value of the best alternative you give up when you choose.</div>
+    <div class="row"><span class="note">Try another choice and compare.</span><button class="btn" type="button" id="again">Play again</button></div></div>`;
+  $("after").innerHTML = ""; $("after").appendChild(r);
+  setTimeout(() => r.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "nearest" }), calm ? 0 : 400);
+  r.querySelector("#again").addEventListener("click", () => { $("after").innerHTML = ""; hx = 60; dir = 1; cut(sceneIntro); window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); });
 }
 
-start();
+// ---------- input
+const keys = new Set();
+addEventListener("keydown", (e) => {
+  const k = e.key;
+  if (["ArrowLeft", "a", "A"].includes(k)) { keys.add("L"); e.preventDefault(); }
+  else if (["ArrowRight", "d", "D"].includes(k)) { keys.add("R"); e.preventDefault(); }
+  else if (["ArrowUp", "e", "E"].includes(k) || (k === " " && document.activeElement === document.body)) { if (scene && scene.name === "street") { enter(nearDoor()); e.preventDefault(); } }
+});
+addEventListener("keyup", (e) => { if (["ArrowLeft", "a", "A"].includes(e.key)) keys.delete("L"); if (["ArrowRight", "d", "D"].includes(e.key)) keys.delete("R"); });
+function holdBtn(id, v) { const b = $(id); const on = (e) => { e.preventDefault(); held = v; target = null; pendingDoor = null; b.classList.add("held"); }; const off = () => { if (held === v) held = 0; b.classList.remove("held"); };
+  b.addEventListener("pointerdown", on); b.addEventListener("pointerup", off); b.addEventListener("pointerleave", off); b.addEventListener("pointercancel", off); }
+holdBtn("bl", -1); holdBtn("br", 1);
+goBtn.addEventListener("click", () => enter(nearDoor()));
+view.addEventListener("pointerdown", (e) => {
+  if (!scene || scene.name !== "street" || locked || e.target.closest("button")) return;
+  const r = view.getBoundingClientRect(); const tx = layer.style.transform.match(/translate\(([-\d.]+)px/); const off = tx ? parseFloat(tx[1]) : 0;
+  const wx = (e.clientX - r.left - off) / S; target = Math.max(STREET.left, Math.min(STREET.right, wx));
+  pendingDoor = Object.keys(OPTS).find((k) => Math.abs(wx - OPTS[k].x) < 60) || null; if (pendingDoor) target = OPTS[pendingDoor].x;
+});
+
+// ---------- loop
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (scene && scene.name === "street" && !locked) {
+    let v = held || (keys.has("R") ? 1 : 0) - (keys.has("L") ? 1 : 0);
+    if (v) { target = null; pendingDoor = null; }
+    else if (target != null) { const d = target - hx; if (Math.abs(d) < 3) { target = null; if (pendingDoor) { const k = pendingDoor; pendingDoor = null; hx = OPTS[k].x; enter(k); } } else v = Math.sign(d); }
+    moving = v !== 0; if (v) dir = v;
+    hx = Math.max(STREET.left, Math.min(STREET.right, hx + v * 190 * dt));
+    cam.x += (hx - cam.x) * Math.min(1, dt * 7); scene.focus = cam.x; applyCamera(cam.x);
+    updatePrompt();
+  }
+  if (heroEl && scene && scene.name === "street") {
+    const t = (now - t0) / 1000, bob = moving ? -Math.abs(Math.sin(t * 11)) * 6 : Math.sin(t * 2.2) * 0.8, tilt = moving ? Math.sin(t * 11) * 2.5 : 0;
+    heroEl.style.transform = `translate(${(hx - HERO.w / 2).toFixed(1)}px, ${(STREET.feet - HERO.h + bob).toFixed(1)}px) rotate(${tilt.toFixed(2)}deg) scaleX(${dir})`;
+    shadowEl.style.transform = `translate(${(hx - 35).toFixed(1)}px, ${STREET.feet - 8}px) scale(${moving ? 0.9 + Math.abs(Math.sin(t * 11)) * 0.1 : 1}, 1)`;
+  }
+  requestAnimationFrame(frame);
+}
+new ResizeObserver(() => { metrics(); if (scene) applyCamera(scene.focus); }).observe(view);
+sceneIntro();
+requestAnimationFrame(frame);
 </script>
