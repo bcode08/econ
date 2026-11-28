@@ -24,6 +24,6 @@ All coordinates are integer pixels, y points down, colours are hex strings.
 - Arrays: `buf` (h,w,3 float 0-1), `XX`/`YY` coordinate grids, `rng` numpy generator, so you can build masks with numpy expressions.
 
 ## Known limits (check before relying on them)
-- The built-in font has only these glyphs: A-I, K-P, R-U, Y, 0, 1, 2, 4, 7, &, space. Missing letters/digits (J, Q, V, W, X, Z, 3, 5, 6, 8, 9, punctuation, currency signs) render as blanks. Extend the `FONT` dict in `lib/pixelart.py` before using them.
+- Built-in 3x5 font covers A-Z, 0-9 and : . , + - ! ? / ' and the pound sign. Anything else renders as blank; add glyphs to `FONT` in `lib/pixelart.py`.
 - Sprites (characters, props) have no helper: draw them from `rect`/`put` calls or small string-grid sprites you write yourself.
 - No palette quantisation or tile system. Keep a fixed palette dict per project for style consistency.
