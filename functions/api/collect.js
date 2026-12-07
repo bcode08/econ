@@ -37,6 +37,6 @@ export async function onRequestGet({request, env}){
   } while (cursor);
   const rows = [...groups.values()].sort((a, b) => b.count - a.count).map(g => ({answer: g.answer, count: g.count, variants: [...g.variants].slice(0, 10)}));
   if (u.searchParams.get('format') === 'text')
-    return new Response(id + ' – ' + total + ' odpovědí\n\n' + rows.map(r => r.count + '× ' + r.answer).join('\n'), {headers: {'content-type': 'text/plain; charset=utf-8'}});
+    return new Response(id + ' – ' + total + (total === 1 ? ' odpověď' : total >= 2 && total <= 4 ? ' odpovědi' : ' odpovědí') + '\n\n' + rows.map(r => r.count + '× ' + r.answer).join('\n'), {headers: {'content-type': 'text/plain; charset=utf-8'}});
   return json({id, total, distinct: rows.length, answers: rows});
 }
