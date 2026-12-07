@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Výstup · denní věž</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hravá retro denní hra, krátké věty, trocha ekonomického humoru.
+   IDEA: výtah na ekonomickém mrakodrapu: každá správná odpověď tě vyveze o patra výš, kolem míjíš skutečné budovy.
+   PICTURE: pixelové město za soumraku, šachta výtahu s hrdinou v červené kravatě, pravítko výšky se stavbami světa.
+   COLOUR and TYPE: noční modř, stříbrně modrá obloha, jediný růžový akcent; VT323 všude.
+   LAYOUT: celá obrazovka je scéna; nahoře HUD, uprostřed karta otázky, dole časovač a odpověď. */
+:root{--deep:#0b1226;--panel:#14203d;--panel2:#101a33;--ink:#eaf1ff;--mute:#8ea2c6;--pink:#ff5d8f;--sky:#7cc4ff;--gold:#ffd166;--line:rgba(142,162,198,.28);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--deep);color:var(--ink);font:22px/1.2 VT323,ui-monospace,monospace;overflow:hidden}
+button,input{font:inherit;color:inherit}
+.px{clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
+.stage{position:fixed;inset:0;overflow:hidden}
+#world{position:absolute;left:0;right:0;top:0;transition:transform 1.6s cubic-bezier(.3,.7,.2,1);will-change:transform}
+.sky{position:absolute;inset:0;background:linear-gradient(to top,#2a2240 0,#f3b49c 7%,#f6d0b0 9%,#a9c9ee 18%,#6f97d4 38%,#33508f 60%,#16224a 78%,#0b1226 92%)}
+.stars{position:absolute;left:0;top:0;width:2px;height:2px;background:transparent}
+.cloud{position:absolute;image-rendering:pixelated;animation:drift 70s linear infinite alternate;opacity:.95}
+@keyframes drift{to{transform:translateX(60px)}}
+#city{position:absolute;left:0;width:100%;height:240px;display:block}
+.ruler{position:absolute;right:10px;top:0;bottom:0;width:2px;background:var(--line)}
+.tick{position:absolute;right:10px;height:1px;background:var(--line);width:6px}
+.tick.hi{width:12px;background:rgba(234,241,255,.5)}
+.tlab{position:absolute;right:28px;font-size:16px;color:rgba(234,241,255,.65);transform:translateY(-50%);white-space:nowrap}
+.mark{position:absolute;right:12px;font-size:17px;color:var(--ink);transform:translateY(-50%);white-space:nowrap;text-shadow:0 1px 0 #0b1226}
+.mark b{font-weight:400;color:var(--pink)}
+.amb{position:absolute;left:14px;font-size:17px;color:rgba(234,241,255,.7);transform:translateY(-50%);white-space:nowrap;text-shadow:0 1px 0 #0b1226}
+.amb.major{color:var(--sky);font-size:20px;letter-spacing:.12em}
+.shaft{position:absolute;left:calc(16% + 22px);width:4px;top:0;background:repeating-linear-gradient(to bottom,#4a5f8f 0 6px,#2b3a63 6px 12px)}
+#lift{position:absolute;left:16%;width:52px;height:68px;transition:top 1.6s cubic-bezier(.3,.7,.2,1);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -3px}}
+#lift .cab{position:absolute;inset:0;background:#1b2a52;border:4px solid var(--pink);box-shadow:0 0 0 2px #0b1226,0 6px 18px rgba(255,93,143,.35)}
+#lift svg{position:absolute;left:10px;bottom:4px;width:24px;height:36px;image-rendering:pixelated}
+#lift .tag{position:absolute;left:60px;top:18px;font-size:18px;color:var(--pink);white-space:nowrap}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 10px 0;gap:8px;z-index:5;pointer-events:none}
+.pod{background:rgba(11,18,38,.88);padding:8px 16px 6px;min-width:96px}
+.pod .l{font-size:14px;color:var(--mute);letter-spacing:.14em}
+.pod .v{font-size:30px;line-height:1;color:var(--sky)}
+.pod.r{text-align:right}.pod.r .v{color:var(--pink)}
+.mid{text-align:center;padding-top:6px}
+.dots{display:flex;gap:4px;justify-content:center}
+.dots i{width:16px;height:16px;background:#0b1226;border:2px solid rgba(234,241,255,.35);display:block}
+.dots i.now{background:var(--pink);border-color:var(--pink)}
+.dots i.ok{background:var(--sky);border-color:var(--sky)}
+.dots i.half{background:var(--gold);border-color:var(--gold)}
+.dots i.no{background:#3a4566;border-color:#3a4566}
+.count{font-size:14px;color:rgba(234,241,255,.75);letter-spacing:.14em;margin-top:4px}
+.screen{position:absolute;left:0;right:0;z-index:4;display:flex;justify-content:center;padding:0 12px}
+.card{width:min(560px,100%);background:rgba(16,26,51,.93);padding:18px 22px 16px}
+.k{font-size:16px;color:var(--pink);letter-spacing:.16em}
+.q{font-size:clamp(28px,6vw,36px);line-height:1.08;margin:8px 0 10px;text-wrap:balance}
+.hint{font-size:16px;color:var(--mute)}
+#fb{margin-top:10px;font-size:22px}
+#fb .res{font-size:28px}
+#fb .res.ok{color:var(--sky)}#fb .res.half{color:var(--gold)}#fb .res.no{color:var(--pink)}
+#fb p{margin:4px 0 0;color:var(--mute);font-size:20px;line-height:1.15}
+#qwrap{top:96px}
+#intro{top:0;bottom:0;align-items:center;flex-direction:column;text-align:center;gap:6px;background:linear-gradient(to bottom,rgba(11,18,38,0) 40%,rgba(11,18,38,.85) 80%)}
+h1{margin:0;font-weight:400;font-size:clamp(64px,19vw,112px);line-height:.9;letter-spacing:.08em;color:#fff;text-shadow:-3px 0 0 var(--pink),3px 0 0 var(--sky),0 4px 0 #0b1226}
+.tagl{color:#fff;letter-spacing:.4em;font-size:24px;text-shadow:0 2px 0 #0b1226}
+.sub{color:#eaf1ff;font-size:20px;max-width:30ch;text-shadow:0 2px 0 #0b1226}
+.big{margin-top:22px;width:min(420px,100%);padding:18px;background:var(--panel);border:0;box-shadow:inset 0 0 0 4px var(--sky);font-size:30px;letter-spacing:.14em;cursor:pointer}
+.big:hover,.big:focus-visible{background:#1d2d57;outline:none;box-shadow:inset 0 0 0 4px var(--pink)}
+.meta{font-size:16px;color:var(--mute);letter-spacing:.12em;margin-top:8px}
+.bar{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(11,18,38,.95) 60%,rgba(11,18,38,0));justify-content:center}
+.bar>div{display:flex;gap:8px;align-items:center;width:min(560px,100%)}
+.timer{position:relative;width:60px;height:60px;flex:none}
+.timer svg{width:60px;height:60px;transform:rotate(-90deg)}
+.timer span{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;color:var(--sky)}
+.timer.low span{color:var(--pink)}
+#ans{flex:1;height:56px;padding:0 14px;background:var(--panel2);border:2px solid var(--line);font-size:24px;outline:none}
+#ans:focus{border-color:var(--sky)}
+#go{flex:none;height:56px;padding:0 20px;background:var(--pink);color:#1a0d1a;border:0;font-size:26px;letter-spacing:.12em;cursor:pointer}
+#go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opt{min-height:52px;padding:8px 12px;background:var(--panel2);border:2px solid var(--line);text-align:left;font-size:21px;line-height:1.05;cursor:pointer}
+.opt:hover,.opt:focus-visible{border-color:var(--sky);outline:none}
+.opt.ok{border-color:var(--sky);background:#183a5c}.opt.no{border-color:var(--pink);background:#3a1830}
+.opt[disabled]{cursor:default}
+.opt kbd{font:inherit;color:var(--mute);margin-right:6px}
+#end{top:0;bottom:0;align-items:flex-start;overflow-y:auto;padding:84px 12px 24px;background:rgba(11,18,38,.55)}
+.alt{font-size:clamp(64px,18vw,96px);line-height:.95;color:var(--sky)}
+.vs{font-size:22px;margin:4px 0 12px}
+.grid{font-size:28px;letter-spacing:4px;margin:6px 0 12px}
+.rev{list-style:none;padding:0;margin:0 0 14px;border-top:2px solid var(--line)}
+.rev li{padding:10px 0;border-bottom:2px solid var(--line);display:grid;grid-template-columns:62px 1fr;gap:10px;font-size:20px;line-height:1.12}
+.rev .m{text-align:right;color:var(--sky)}.rev .m.no{color:var(--pink)}
+.rev small{display:block;color:var(--mute);font-size:18px;margin-top:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1 1 160px;min-height:52px;background:var(--panel2);border:2px solid var(--sky);font-size:22px;letter-spacing:.1em;cursor:pointer}
+.btn.p{background:var(--pink);border-color:var(--pink);color:#1a0d1a}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+.scan{position:fixed;inset:0;pointer-events:none;z-index:9;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.08) 0 1px,transparent 1px 3px)}
+@media(max-width:600px){.q{font-size:28px}.mark,.amb{font-size:15px}.amb.major{font-size:17px}.opt{font-size:19px}#go{padding:0 14px}.pod{min-width:80px;padding:6px 12px 4px}.pod .v{font-size:26px}}
+@media(prefers-reduced-motion:reduce){#world,#lift{transition:none}#lift,.cloud{animation:none}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div id="world"><div class="sky"></div></div>
+
+  <div class="hud" id="hud" hidden>
+    <div class="pod px"><div class="l">VÝŠKA</div><div class="v" id="alt">0 m</div></div>
+    <div class="mid"><div class="dots" id="dots"></div><div class="count" id="count">OTÁZKA 1 / 7</div></div>
+    <div class="pod px r"><div class="l">SKÓRE</div><div class="v" id="score">0</div></div>
+  </div>
+
+  <div class="screen" id="intro">
+    <h1>VÝSTUP</h1>
+    <div class="tagl">DENNÍ VĚŽ</div>
+    <div class="sub">7 otázek z ekonomie · 25 sekund na každou · čím rychleji odpovíš, tím výš vyjedeš</div>
+    <button class="big px" id="start">▲ NASTOUPIT ▲</button>
+    <div class="meta" id="daymeta"></div>
+  </div>
+
+  <div class="screen" id="qwrap" hidden>
+    <div class="card px">
+      <div class="k" id="qk">OTÁZKA 1 / 7</div>
+      <div class="q" id="qt"></div>
+      <div class="hint" id="qh"></div>
+      <div class="opts" id="opts"></div>
+      <div id="fb" hidden></div>
+    </div>
+  </div>
+
+  <div class="screen" id="end" hidden>
+    <div class="card px">
+      <div class="k">DNEŠNÍ VÝSTUP</div>
+      <div class="alt" id="ealt">0 m</div>
+      <div class="vs" id="evs"></div>
+      <div class="grid" id="egrid"></div>
+      <ul class="rev" id="erev"></ul>
+      <div class="row">
+        <button class="btn p" id="copy">KOPÍROVAT VÝSLEDEK</button>
+        <button class="btn" id="again">JET ZNOVU</button>
+      </div>
+      <div class="meta" id="ebest"></div>
+    </div>
+  </div>
+
+  <div class="bar" id="bar" hidden>
+    <div>
+      <div class="timer" id="timer"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="#101a33" stroke="rgba(142,162,198,.3)" stroke-width="5"/><circle id="ring" cx="30" cy="30" r="25" fill="none" stroke="#7cc4ff" stroke-width="5" stroke-dasharray="157.1" stroke-dashoffset="0"/></svg><span id="tnum">25</span></div>
+      <input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="napiš odpověď…" aria-label="Tvoje odpověď">
+      <button id="go" class="px">JEĎ</button>
+    </div>
+  </div>
+</div>
+<div class="scan"></div>
+
+<script src="questions.js"></script>
+<script>
+{
+const MAXM = 700, PX = 4, BASE = MAXM * PX + 120, WH = BASE + 240, SECS = 25, N = 7;
+const BUILD = [[64,'Petřínská rozhledna'],[96,'Big Ben'],[216,'Žižkovský vysílač'],[310,'The Shard, Londýn'],[330,'Eiffelova věž'],[381,'Empire State Building'],[508,'Taipei 101'],[541,'One World Trade Center'],[632,'Shanghai Tower']];
+const AMB = [[30,'── tržnice: tady se smlouvá o cenu'],[150,'── účetní počítají každou korunu'],[200,'── KANCELÁŘE',1],[270,'── obchodní patro: kup levně, prodej draze'],[400,'── NAD MRAKY',1],[450,'── tady se rozhoduje o úrokových sazbách'],[600,'── PENTHOUSE',1],[660,'── nikdo tu neví, kolik stojí rohlík'],[700,'── STŘECHA: dokonalý den končí tady',1]];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const fmt = n => n.toLocaleString('cs-CZ');
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- day + question pick ---------- */
+const now = new Date(), day = Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate()) - new Date(2026,11,1)) / 864e5) + 1;
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296}}
+const POOL = (window.QUESTIONS || []).slice();
+function pick(){
+  if (POOL.length <= N) return POOL.slice(0, N);
+  const r = rng(day * 7919), a = POOL.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a.slice(0, N);
+}
+const QS = pick();
+$('daymeta').textContent = 'VÝSTUP #' + day + ' · ' + QS.length + ' OTÁZEK';
+
+/* ---------- world ---------- */
+const world = $('world'); world.style.height = WH + 'px';
+const y = m => BASE - m * PX;
+let html = '';
+// stars
+let sh = []; const sr = rng(42);
+for (let i = 0; i < 140; i++) sh.push(Math.round(sr()*1400)+'px '+Math.round(sr()*y(430))+'px 0 '+(sr()<.15?'1px':'0')+' rgba(234,241,255,'+(.4+sr()*.6).toFixed(2)+')');
+html += '<div class="stars" style="box-shadow:' + sh.join(',') + '"></div>';
+// clouds
+const CL = ['....xxxx......','..xxxxxxxx.xx.','.xxxxxxxxxxxxx','xxxxxxxxxxxxxx','.xxxxxxxxxxxx.'];
+const cloud = s => { let r=''; CL.forEach((row,j)=>[...row].forEach((c,i)=>{ if(c==='x') r+='<rect x="'+i+'" y="'+j+'" width="1" height="1" fill="'+(j>2?'#d6e4f7':'#fff')+'"/>'; })); return '<svg viewBox="0 0 14 5" width="'+14*s+'" height="'+5*s+'" shape-rendering="crispEdges">'+r+'</svg>'; };
+[[130,'8%',6],[175,'58%',8],[250,'30%',10],[330,'66%',7],[370,'4%',9],[420,'40%',12],[470,'70%',6]].forEach(([m,l,s],i)=>html+='<div class="cloud" style="top:'+y(m)+'px;left:'+l+';animation-delay:-'+i*9+'s">'+cloud(s)+'</div>');
+// ruler
+html += '<div class="ruler"></div>';
+for (let m = 0; m <= MAXM; m += 10) { const b = m % 100 === 0; html += '<div class="tick'+(b?' hi':'')+'" style="top:'+y(m)+'px"></div>'; if (b && m && !BUILD.some(x => Math.abs(x[0] - m) < 16)) html += '<div class="tlab" style="top:'+y(m)+'px">'+m+' m</div>'; }
+BUILD.forEach(([m,n])=>html += '<div class="mark" style="top:'+y(m)+'px">'+esc(n)+' <b>'+m+' m ──</b></div>');
+AMB.forEach(([m,t,maj])=>html += '<div class="amb'+(maj?' major':'')+'" style="top:'+y(m)+'px">'+esc(t)+'</div>');
+// shaft + lift
+html += '<div class="shaft" style="top:'+(y(MAXM)-40)+'px;height:'+(BASE-y(MAXM)+40)+'px"></div>';
+const HERO = ['.hhhhhh.','hhhhhhhh','hssssssh','.sesses.','.ssssss.','..ssss..','.wwrrww.','wwwrrwww','s.wrrw.s','..wwww..','..d..d..','..d..d..'];
+const HC = {h:'#6b3f22',s:'#f2c9a0',e:'#1b1f3b',w:'#f4f6fb',r:'#e0364f',d:'#2a3354'};
+let hr = ''; HERO.forEach((row,j)=>[...row].forEach((c,i)=>{ if(HC[c]) hr+='<rect x="'+i+'" y="'+j+'" width="1" height="1" fill="'+HC[c]+'"/>'; }));
+// city
+html += '<svg id="city" style="top:'+(BASE-200)+'px" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">';
+const cr = rng(7); let cx = -10;
+while (cx < 410) { const w = 22 + Math.floor(cr()*30), h = 50 + Math.floor(cr()*130), far = cr() < .5;
+  html += '<rect x="'+cx+'" y="'+(200-h)+'" width="'+w+'" height="'+h+'" fill="'+(far?'#3b3a66':'#232848')+'"/>';
+  for (let wy = 200-h+8; wy < 192; wy += 10) for (let wx = cx+4; wx < cx+w-5; wx += 7) if (cr() < .35) html += '<rect x="'+wx+'" y="'+wy+'" width="3" height="4" fill="'+(cr()<.7?'#ffd99a':'#ff9fbd')+'"/>';
+  cx += w + 2; }
+html += '<rect x="0" y="200" width="400" height="40" fill="#151a33"/><rect x="0" y="200" width="400" height="3" fill="#ff5d8f" opacity=".5"/></svg>';
+html += '<div id="lift"><div class="cab"></div><svg viewBox="0 0 8 12" shape-rendering="crispEdges">'+hr+'</svg><div class="tag" id="ltag"></div></div>';
+world.insertAdjacentHTML('beforeend', html);
+
+let camM = 0;
+function camera(m, focus){
+  const vh = innerHeight; camM = m;
+  let t = vh * (focus || .62) - y(m);
+  t = Math.max(t, vh - WH);
+  world.style.transform = 'translateY(' + t + 'px)';
+  $('lift').style.top = (y(m) - 68) + 'px';
+}
+addEventListener('resize', () => camera(camM, state ? .66 : .9));
+
+/* ---------- game ---------- */
+let state = null, timerId = null;
+const dots = $('dots');
+function start(){
+  state = {i:0, score:0, res:[]};
+  $('intro').hidden = true; $('end').hidden = true; $('hud').hidden = false; $('qwrap').hidden = false; $('bar').hidden = false;
+  updHud(); camera(0, .66); ask();
+}
+function updHud(){
+  $('alt').textContent = fmt(state.score) + ' m'; $('score').textContent = fmt(state.score);
+  dots.innerHTML = QS.map((q,i)=>'<i class="'+(state.res[i]?state.res[i].cls:(i===state.i?'now':''))+'"></i>').join('');
+  $('count').textContent = 'OTÁZKA ' + Math.min(state.i+1, QS.length) + ' / ' + QS.length;
+}
+function ask(){
+  const q = QS[state.i]; state.done = false; state.left = SECS;
+  $('qk').textContent = 'OTÁZKA ' + (state.i+1) + ' / ' + QS.length;
+  $('qt').textContent = q.q;
+  $('qh').textContent = q.type === 'choice' ? '▲ vyber jednu možnost (klávesy 1–4) ▲' : q.type === 'number' ? '▲ odhadni číslo' + (q.unit ? ' (' + q.unit + ')' : '') + ', čím blíž, tím výš ▲' : '▲ napiš jednu odpověď ▲';
+  $('fb').hidden = true;
+  const o = $('opts'), ans = $('ans');
+  if (q.type === 'choice') {
+    o.hidden = false; ans.hidden = true; $('go').hidden = true;
+    o.innerHTML = q.options.map((t,i)=>'<button class="opt" data-i="'+i+'"><kbd>'+(i+1)+'</kbd>'+esc(t)+'</button>').join('');
+  } else {
+    o.hidden = true; o.innerHTML = ''; ans.hidden = false; $('go').hidden = false; $('go').textContent = 'JEĎ';
+    ans.value = ''; ans.disabled = false; ans.inputMode = q.type === 'number' ? 'decimal' : 'text';
+    ans.placeholder = q.type === 'number' ? 'tvůj odhad…' : 'napiš odpověď…';
+    setTimeout(() => ans.focus(), 50);
+  }
+  updHud(); tick(); clearInterval(timerId); timerId = setInterval(() => { state.left -= .1; tick(); if (state.left <= 0) answer(null); }, 100);
+}
+function tick(){
+  const l = Math.max(0, state.left);
+  $('tnum').textContent = Math.ceil(l);
+  $('ring').style.strokeDashoffset = (157.1 * (1 - l / SECS)).toFixed(1);
+  $('ring').style.stroke = l <= 5 ? '#ff5d8f' : '#7cc4ff';
+  $('timer').classList.toggle('low', l <= 5);
+}
+function grade(q, v){
+  if (v === null || v === '') return 0;
+  if (q.type === 'choice') return +v === q.answer ? 1 : 0;
+  if (q.type === 'text') return (q.answers || []).some(a => norm(a) === norm(v)) ? 1 : 0;
+  const n = parseFloat(String(v).replace(/\s/g,'').replace(',','.'));
+  if (isNaN(n)) return 0;
+  const e = Math.abs(n - q.answer), t = q.tolerance || 0;
+  if (e <= t) return 1;
+  return Math.max(0, 1 - (e - t) / (3 * Math.max(t, Math.abs(q.answer) * .02, 1)));
+}
+function rightText(q){ return q.type === 'choice' ? q.options[q.answer] : q.type === 'text' ? q.answers[0] : fmt(q.answer) + (q.unit ? ' ' + q.unit : ''); }
+function answer(v){
+  if (!state || state.done) return;
+  state.done = true; clearInterval(timerId);
+  const q = QS[state.i], g = grade(q, v);
+  const pts = Math.round(g * (50 + 50 * Math.max(0, state.left) / SECS));
+  const cls = g >= 1 ? 'ok' : g > 0 ? 'half' : 'no';
+  state.res[state.i] = {cls, pts, given: v};
+  state.score = Math.min(MAXM, state.score + pts);
+  if (q.type === 'choice') document.querySelectorAll('.opt').forEach(b => { b.disabled = true; const i = +b.dataset.i; if (i === q.answer) b.classList.add('ok'); else if (String(i) === String(v)) b.classList.add('no'); });
+  else $('ans').disabled = true;
+  const head = v === null ? '⏱ Čas vypršel' : g >= 1 ? '✓ Správně' : g > 0 ? '≈ Těsně vedle' : '✗ Vedle';
+  $('fb').innerHTML = '<div class="res '+cls+'">' + head + (pts ? ' · +' + pts + ' m' : '') + '</div>' + (g < 1 ? '<p>Správně: <b style="color:#eaf1ff;font-weight:400">' + esc(rightText(q)) + '</b></p>' : '') + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
+  $('fb').hidden = false;
+  $('ltag').textContent = pts ? '+' + pts + ' m' : '';
+  camera(state.score, .66); updHud();
+  const last = state.i === QS.length - 1;
+  $('opts').hidden = q.type !== 'choice'; $('ans').hidden = q.type === 'choice';
+  $('go').hidden = false; $('go').textContent = last ? 'CÍL ▶' : 'DÁL ▶'; setTimeout(() => $('go').focus(), 30);
+}
+function next(){
+  $('ltag').textContent = '';
+  state.i++;
+  if (state.i >= QS.length) return finish();
+  ask();
+}
+function finish(){
+  $('qwrap').hidden = true; $('bar').hidden = true;
+  const s = state.score, beat = BUILD.filter(b => b[0] <= s).pop(), above = BUILD.find(b => b[0] > s);
+  $('ealt').textContent = fmt(s) + ' m';
+  $('evs').textContent = beat ? 'Výš než ' + beat[1] + ' (' + beat[0] + ' m).' + (above ? ' Další cíl: ' + above[1] + '.' : ' Úplně nahoře!') : 'Zatím pod Petřínskou rozhlednou. Zítra to vyjde!';
+  const em = {ok:'🟦', half:'🟨', no:'⬛'};
+  $('egrid').textContent = state.res.map(r => em[r.cls]).join('');
+  $('erev').innerHTML = QS.map((q,i)=>{ const r = state.res[i]; return '<li><span class="m'+(r.pts?'':' no')+'">+'+r.pts+'</span><span>'+esc(q.q)+'<small>'+esc(rightText(q))+'</small></span></li>'; }).join('');
+  const best = store.get('vystup-best') || {}; if (!best[day] || s > best[day]) best[day] = s; store.set('vystup-best', best);
+  const top = Math.max(...Object.values(best));
+  $('ebest').textContent = 'TVŮJ DNEŠNÍ NEJLEPŠÍ: ' + fmt(best[day]) + ' m · REKORD: ' + fmt(top) + ' m';
+  $('end').hidden = false; $('end').scrollTop = 0;
+  camera(s, .8);
+}
+$('start').onclick = start;
+$('again').onclick = start;
+$('opts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b && !b.disabled) answer(b.dataset.i); });
+$('go').onclick = () => { if (state.done) next(); else answer($('ans').value.trim() || null); };
+$('ans').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); $('go').click(); } });
+addEventListener('keydown', e => {
+  if (!state || $('qwrap').hidden) return;
+  const q = QS[state.i];
+  if (!state.done && q.type === 'choice' && /^[1-9]$/.test(e.key) && +e.key <= q.options.length) answer(String(+e.key - 1));
+  else if (state.done && e.key === 'Enter' && document.activeElement !== $('go')) { e.preventDefault(); next(); }
+});
+$('copy').onclick = async () => {
+  const txt = 'VÝSTUP #' + day + ' · ' + fmt(state.score) + ' m\n' + $('egrid').textContent;
+  try { await navigator.clipboard.writeText(txt); $('copy').textContent = 'ZKOPÍROVÁNO ✓'; }
+  catch (e) { $('copy').textContent = 'NEŠLO ZKOPÍROVAT'; }
+  setTimeout(() => $('copy').textContent = 'KOPÍROVAT VÝSLEDEK', 1800);
+};
+if (!QS.length) { $('start').disabled = true; $('daymeta').textContent = 'V questions.js zatím nejsou žádné otázky.'; }
+camera(0, .9);
+}
+</script>
+</body>
+</html>
