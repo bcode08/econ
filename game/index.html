@@ -86,6 +86,7 @@ button,input{font:inherit;color:inherit}
 #fb .res{font-size:26px}
 .gain{display:block;font-size:clamp(64px,16vw,96px);line-height:.9;color:var(--lime);text-shadow:-3px 0 0 var(--lava),0 4px 0 #0b1a12;animation:gpop .55s cubic-bezier(.2,1.7,.4,1)}
 @keyframes gpop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+#fb .zd{font-size:clamp(26px,7vw,34px);color:#ffd166;margin:6px 0 2px;letter-spacing:.04em;text-shadow:0 0 12px rgba(255,209,102,.7),0 3px 0 #2a1006;animation:gpop .6s cubic-bezier(.2,1.7,.4,1)}
 #miss{margin-top:10px;font-size:22px;color:var(--lava)}
 #miss small{display:block;font-size:17px;color:var(--mute);margin-top:2px}
 #ans.bad{border-color:var(--lava);animation:nope .35s}
@@ -652,7 +653,8 @@ async function answer(v, ai){
   else $('ans').disabled = true;
   const head = v === null ? '⏱ Čas vypršel' : q.type === 'name' ? (hit ? '✓ ' + esc(hit.name) : dup ? '✗ ' + esc(found.name) + ' už padla' : '✗ Tohle v databázi nemáme') : g >= 1 ? '✓ Správně' : g > 0 ? '≈ Těsně vedle' : '✗ Vedle';
   let more = '';
-  if (q.type === 'name' && hit && hit.ai) more = '<p>🦖 Hodnotila AI' + (hit.why ? ': ' + esc(hit.why) : '') + '</p>';
+  if (q.type === 'name' && pts >= 100) more = '<p class="zd">Jeden ze Žďárillionu!</p>' + (hit && hit.ai && hit.why ? '<p>🦖 ' + esc(hit.why) + '</p>' : '');
+  else if (q.type === 'name' && hit && hit.ai) more = '<p>🦖 Hodnotila AI' + (hit.why ? ': ' + esc(hit.why) : '') + '</p>';
   else if (q.type === 'name') more = pts >= topPts(q) ? '<p>Nejvzácnější odpověď v databázi!</p>' : QS.slice(state.i + 1).includes(q) ? '<p>Příště zkus něco vzácnějšího.</p>' : '<p>Nejvzácnější: <b>' + esc(topNames(q).slice(0, 4).join(', ') + (topNames(q).length > 4 ? '…' : '')) + '</b></p>';
   else if (g < 1) more = '<p>Správně: <b>' + esc(rightText(q)) + '</b></p>';
   $('fb').innerHTML = '<div class="res '+cls+'">' + head + '</div>' + more + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
