@@ -534,15 +534,21 @@ function grade(q, v){
   return Math.max(0, 1 - (e - t) / (3 * Math.max(t, Math.abs(q.answer) * .02, 1)));
 }
 /* 'name' questions: answers live in tiers {points: ["Název|přezdívka|…"]} */
-const key = s => norm(s).replace(/ /g, '');
+const TITLES = /^(pan|pani|pane|panu|mgr|ing|bc|phdr|rndr|paeddr|phd|dr|prof|doc|p)\s+/;
+const strip = n => { let t = n, o; do { o = t; t = t.replace(TITLES, ''); } while (t !== o); return t; };
+const key = s => strip(norm(s)).replace(/ /g, '');
+const keyD = s => strip(String(s).toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim().replace(/^(paní|pani|pan|pane|mgr|ing|bc|phdr|rndr|paeddr|phd|dr|prof|doc|p)\s+/, '')).replace(/ /g, '');
 function lev(a, b){ const d = Array.from({length: a.length + 1}, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
   for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) { d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); if (i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) d[i][j] = Math.min(d[i][j], d[i-2][j-2] + 1); } return d[a.length][b.length]; }
 function entries(q){ if (q._e) return q._e; q._e = [];
-  Object.keys(q.tiers).forEach(p => q.tiers[p].forEach(line => { const al = String(line).split('|').map(x => x.trim()).filter(Boolean); al.forEach(a => q._e.push({k: key(a), name: al[0], pts: +p})); }));
+  Object.keys(q.tiers).forEach(p => q.tiers[p].forEach(line => { const al = String(line).split('|').map(x => x.trim()).filter(Boolean); al.forEach(a => q._e.push({k: key(a), kd: keyD(a), name: al[0], pts: +p})); }));
   return q._e; }
+/* exact with diacritics first (Becková ≠ Bečková), then without; if still ambiguous, the lower value counts */
 function lookup(q, v){
-  if (!v) return null; const k = key(v), e = entries(q);
-  const hit = e.find(x => x.k === k); if (hit) return hit;
+  if (!v) return null; const k = key(v), kd = keyD(v), e = entries(q);
+  const lowest = list => list.reduce((a, b) => b.pts < a.pts ? b : a);
+  const d = e.filter(x => x.kd === kd); if (d.length) return lowest(d);
+  const ex = e.filter(x => x.k === k); if (ex.length) return lowest(ex);
   if (k.length < 5) return null;
   const near = e.filter(x => x.k.length >= 5 && lev(x.k, k) <= 1);
   return near.length && near.every(x => x.name === near[0].name) ? near[0] : null;
@@ -564,7 +570,7 @@ function answer(v){
   else $('ans').disabled = true;
   const head = v === null ? '⏱ Čas vypršel' : q.type === 'name' ? (hit ? '✓ ' + esc(hit.name) : dup ? '✗ ' + esc(found.name) + ' už dnes padla' : '✗ Tohle v databázi nemáme') : g >= 1 ? '✓ Správně' : g > 0 ? '≈ Těsně vedle' : '✗ Vedle';
   let more = '';
-  if (q.type === 'name') more = pts >= topPts(q) ? '<p>Nejvzácnější odpověď v databázi!</p>' : QS.slice(state.i + 1).includes(q) ? '<p>Příště zkus vzácnější místnost.</p>' : '<p>Nejvzácnější: <b>' + esc(topNames(q).join(', ')) + '</b></p>';
+  if (q.type === 'name') more = pts >= topPts(q) ? '<p>Nejvzácnější odpověď v databázi!</p>' : QS.slice(state.i + 1).includes(q) ? '<p>Příště zkus něco vzácnějšího.</p>' : '<p>Nejvzácnější: <b>' + esc(topNames(q).join(', ')) + '</b></p>';
   else if (g < 1) more = '<p>Správně: <b>' + esc(rightText(q)) + '</b></p>';
   $('fb').innerHTML = '<div class="res '+cls+'">' + head + ' · +' + pts + '</div>' + more + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
   $('fb').hidden = false;

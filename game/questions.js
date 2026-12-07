@@ -91,5 +91,42 @@ const MISTNOSTI = {
     }
   };
 
-// Zatím sedmkrát stejná otázka; stejnou místnost nejde v jedné hře použít dvakrát.
+// ROZPRACOVÁNO: body zatím jen pro kabinety Čj a Cj 1; ostatní vyučující jsou v game/data/ucitele.csv a čekají na hodnocení.
+const UCITELE = {
+    type: "name",
+    q: "Jmenuj učitele na naší škole",
+    tiers: {
+      10: [
+        "Blanka Činátlová|Činátlová|Činátlová Blanka",
+        "Blanka Pešoutová|Pešoutová|Pešoutová Blanka",
+        "Jana Fantová|Fantová|Fantová Jana",
+        "Marek Hovorka|Hovorka|Hovorka Marek",
+        "Helena Koubková|Koubková|Koubková Helena"
+      ],
+      15: [
+        "Michaela Bečková|Bečková|Bečková Michaela",
+        "Robert Müller|Müller|Müller Robert|Muller|Miller",
+        "Kateřina Pastrňáková|Pastrňáková|Pastrňáková Kateřina",
+        "Alena Skarnitzlová|Skarnitzlová|Skarnitzlová Alena"
+      ],
+      30: [
+        "Markéta Becková|Becková|Becková Markéta",
+        "Olga Hrubá|Hrubá|Hrubá Olga",
+        "Mariana Prouzová|Prouzová|Prouzová Mariana",
+        "Iva Hájková|Hájková|Hájková Iva"
+      ],
+      60: [
+        "Tomáš Harcuba|Harcuba|Harcuba Tomáš",
+        "Radim Friedel|Friedel|Friedel Radim"
+      ],
+      85: [
+        "Emily Průcha|Průcha|Průcha Emily|Prucha"
+      ],
+      100: [
+        "Nghia Phung|Phung|Phung Nghia"
+      ]
+    }
+  };
+
+// Pořadí otázek ve hře. UCITELE se přidají, až budou ohodnocení všichni vyučující.
 window.QUESTIONS = [MISTNOSTI, MISTNOSTI, MISTNOSTI, MISTNOSTI, MISTNOSTI, MISTNOSTI, MISTNOSTI];
