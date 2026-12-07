@@ -94,7 +94,7 @@ const MISTNOSTI = {
 // ROZPRACOVÁNO: body zatím jen pro kabinety Čj a Cj 1; ostatní vyučující jsou v game/data/ucitele.csv a čekají na hodnocení.
 const UCITELE = {
     type: "name",
-    q: "Jmenuj učitele na naší škole",
+    q: "Vzpomeň si na učitele",
     tiers: {
       10: [
         "Blanka Činátlová|Činátlová|Činátlová Blanka",
