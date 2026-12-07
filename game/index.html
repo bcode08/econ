@@ -659,7 +659,7 @@ function finish(){
   const s = state.score, st = stageFor(s), nx = STAGES.find(x => x.at > s && x.at > 1);
   $('etot').textContent = fmt(s) + ' b.';
   $('ehero').innerHTML = sprite(st, Math.max(3, Math.min(st.sc, Math.floor(Math.min(W - 80, 300) / (Math.max(...st.px.map(r => r.length)) + 2)))));
-  $('evs').textContent = st === STAGES[0] ? 'Vejce se nevylíhlo. Zítra to vyjde!' : 'Doběhl jsi do území ' + ZONES[zoneAt(xFor(s))].name + ' a vyrostl do: ' + st.name + '.' + (nx ? ' Do dalšího stupně (' + nx.name + ') chybělo ' + (nx.at - s) + ' b.' : ' Vládneš pravěku!');
+  $('evs').textContent = st === STAGES[0] ? 'Vejce se nevylíhlo. Příště to vyjde!' : 'Doběhl jsi do území ' + ZONES[zoneAt(xFor(s))].name + ' a vyrostl do: ' + st.name + '.' + (nx ? ' Do dalšího stupně (' + nx.name + ') chybělo ' + (nx.at - s) + ' b.' : ' Vládneš pravěku!');
   $('estado').innerHTML = STAGES.map(x => '<div class="' + (x.at <= s ? '' : 'off') + '">' + sprite(x, 2) + '<small>' + (x.at > 1 ? x.at + '+' : x.at ? '1+' : '0') + ' · ' + esc(x.name) + '</small></div>').join('');
   $('erev').innerHTML = QS.map((q,i)=>{ const r = state.res[i]; const sm = q.type === 'name' ? 'Tvoje: ' + (r.hit ? r.hit.name : '—') + (r.miss.length ? ' (vedle: ' + r.miss.join(', ') + ')' : '') + ' · ' + rightText(q) : rightText(q); return '<li><span class="m'+(r.pts?'':' no')+'">+'+r.pts+'</span><span>'+esc(q.q)+'<small>'+esc(sm)+'</small></span></li>'; }).join('');
   const rec = store.get('zdarillion-best') || {}; if (!rec[day] || s > rec[day]) rec[day] = s; store.set('zdarillion-best', rec);
