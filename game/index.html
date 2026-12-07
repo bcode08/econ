@@ -513,7 +513,7 @@ function updHud(){
   $('count').textContent = 'OTÁZKA ' + Math.min(state.i+1, QS.length) + ' / ' + QS.length;
 }
 function ask(){
-  const q = QS[state.i]; state.done = false; state.left = SECS;
+  const q = QS[state.i]; state.done = false; state.judging = false; state.left = SECS;
   settle(); $('say').hidden = true;
   $('qk').textContent = 'OTÁZKA ' + (state.i+1) + ' / ' + QS.length;
   $('qt').textContent = q.q;
@@ -529,7 +529,7 @@ function ask(){
     ans.placeholder = q.type === 'number' ? 'tvůj odhad…' : 'napiš odpověď…';
     setTimeout(() => ans.focus(), 50);
   }
-  updHud(); tick(); clearInterval(timerId); timerId = setInterval(() => { state.left -= .1; tick(); if (state.left <= 0) answer(null); }, 100);
+  updHud(); tick(); clearInterval(timerId); timerId = setInterval(() => { if (state.judging) return; state.left -= .1; tick(); if (state.left <= 0) answer(null); }, 100);
 }
 function tick(){
   const l = Math.max(0, state.left);
@@ -558,9 +558,40 @@ function lev(a, b){ const d = Array.from({length: a.length + 1}, (_, i) => [i]);
 function entries(q){ if (q._e) return q._e; q._e = [];
   Object.keys(q.tiers).forEach(p => q.tiers[p].forEach(line => { const al = String(line).split('|').map(x => x.trim()).filter(Boolean); al.forEach(a => q._e.push({k: key(a), kd: keyD(a), name: al[0], pts: +p})); }));
   return q._e; }
+
+/* ---------- AI judge: rates answers that are not in the question's list ---------- */
+let sampleFn = null;
+if (window.claude && claude.use) claude.use('sample').then(f => { sampleFn = f; }).catch(() => {});
+const AI_KEY = 'zdarillion-ai';
+function aiPrompt(q, v){
+  const cal = hasList(q) ? Object.keys(q.tiers).map(Number).sort((a,b)=>a-b).map(p => p + ' b.: ' + q.tiers[p].slice(0, 6).map(l => String(l).split('|')[0]).join(', ')).join('\n') : '';
+  const used = state.used.filter(u => u.startsWith(q.q + '|')).map(u => u.slice(q.q.length + 1));
+  return 'Jsi rozhodčí české kvízové hry ve stylu Krillion. Hráč dostal otázku a napsal jednu odpověď.\n'
+    + 'Otázka: „' + q.q + '“\n' + (q.ai && q.ai !== true ? 'Kontext: ' + q.ai + '\n' : '')
+    + 'Odpověď hráče: „' + v + '“\n'
+    + (used.length ? 'Tyto odpovědi už hráč dnes použil (stejná věc jinými slovy se nepočítá): ' + used.join(', ') + '\n' : '')
+    + (cal ? 'Pro kalibraci – takhle jsou obodované známé odpovědi:\n' + cal + '\n' : '')
+    + 'Rozhodni:\n1) valid: je odpověď věcně správná odpověď na otázku? Toleruj překlepy, chybějící diakritiku, zkratky a přezdívky. Vtipy, nesmysly a vymyšlené věci = false.\n'
+    + '2) dup: je to stejná věc jako některá už použitá odpověď?\n'
+    + '3) name: oficiální/správně napsaný název (česky).\n'
+    + '4) points: vzácnost odpovědi – jak málo lidí by ji napsalo. Jen jedna z hodnot 10, 15, 30, 60, 85, 100. 10 = první, co napadne skoro každého; 30 = běžná, ale ne první volba; 60 = napadne jen některé; 100 = správná, ale napadne skoro nikoho.\n'
+    + '5) why: jedna krátká česká věta pro hráče.\n'
+    + 'Odpověz POUZE JSON objektem: {"valid":true|false,"dup":true|false,"name":"…","points":10,"why":"…"}';
+}
+async function aiJudge(q, v){
+  const ck = q.q + '|' + key(v), cache = store.get(AI_KEY) || {};
+  if (cache[ck]) return cache[ck];
+  if (!sampleFn) throw {code: 'unavailable'};
+  let r = await sampleFn.json(aiPrompt(q, v), {modelTier: 'quick'});
+  if (typeof r === 'string') r = JSON.parse(r.replace(/^[^{]*/, '').replace(/[^}]*$/, ''));
+  const P = [10, 15, 30, 60, 85, 100], n = +r.points;
+  const out = {valid: !!r.valid, dup: !!r.dup, name: String(r.name || v).slice(0, 80), pts: P.reduce((a, b) => Math.abs(b - n) < Math.abs(a - n) ? b : a), why: String(r.why || '').slice(0, 160)};
+  if (!out.dup) { cache[ck] = out; store.set(AI_KEY, cache); }
+  return out;
+}
 /* exact with diacritics first (Becková ≠ Bečková), then without; if still ambiguous, the lower value counts */
 function lookup(q, v){
-  if (!v) return null; const k = key(v), kd = keyD(v), e = entries(q);
+  if (!v || !hasList(q)) return null; const k = key(v), kd = keyD(v), e = entries(q);
   const lowest = list => list.reduce((a, b) => b.pts < a.pts ? b : a);
   const d = e.filter(x => x.kd === kd); if (d.length) return lowest(d);
   const ex = e.filter(x => x.k === k); if (ex.length) return lowest(ex);
@@ -568,20 +599,35 @@ function lookup(q, v){
   const near = e.filter(x => x.k.length >= 5 && lev(x.k, k) <= 1);
   return near.length && near.every(x => x.name === near[0].name) ? near[0] : null;
 }
-const topPts = q => Math.max(...Object.keys(q.tiers).map(Number));
-const topNames = q => q.tiers[topPts(q)].map(l => String(l).split('|')[0].trim());
-function rightText(q){ return q.type === 'name' ? 'Za ' + topPts(q) + ' b.: ' + topNames(q).join(', ') : q.type === 'choice' ? q.options[q.answer] : q.type === 'text' ? q.answers[0] : fmt(q.answer) + (q.unit ? ' ' + q.unit : ''); }
-function answer(v){
-  if (!state || state.done) return;
-  const q = QS[state.i], found = q.type === 'name' ? lookup(q, v) : null, uk = found ? q.q + '|' + found.name : '';
-  const dup = !!found && state.used.includes(uk), hit = dup ? null : found;
-  if (q.type === 'name' && v !== null && !hit) {   // wrong guess: keep the round going while time lasts
-    (state.miss[state.i] = state.miss[state.i] || []).push(v);
-    $('miss').innerHTML = '✗ ' + (dup ? esc(found.name) + ' už dnes padla' : '„' + esc(v) + '“ v databázi nemáme') + '<small>Zkus jinou odpověď, čas běží.</small>';
-    $('miss').hidden = false; fx(0);
-    const a = $('ans'); a.value = ''; a.classList.remove('bad'); void a.offsetWidth; a.classList.add('bad'); a.focus();
-    return;
+const hasList = q => !!(q.tiers && Object.keys(q.tiers).length);
+const topPts = q => hasList(q) ? Math.max(...Object.keys(q.tiers).map(Number)) : 100;
+const topNames = q => hasList(q) ? q.tiers[topPts(q)].map(l => String(l).split('|')[0].trim()) : [];
+function rightText(q){ return q.type === 'name' && !hasList(q) ? 'Body určila AI podle vzácnosti' : q.type === 'name' ? 'Za ' + topPts(q) + ' b.: ' + topNames(q).slice(0, 4).join(', ') + (topNames(q).length > 4 ? ' a ' + (topNames(q).length - 4) + ' dalších' : '') : q.type === 'choice' ? q.options[q.answer] : q.type === 'text' ? q.answers[0] : fmt(q.answer) + (q.unit ? ' ' + q.unit : ''); }
+function missed(v, text){
+  (state.miss[state.i] = state.miss[state.i] || []).push(v);
+  $('miss').innerHTML = '✗ ' + text + '<small>Zkus jinou odpověď, čas běží.</small>';
+  $('miss').hidden = false; fx(0);
+  const a = $('ans'); a.disabled = false; a.value = ''; a.classList.remove('bad'); void a.offsetWidth; a.classList.add('bad'); a.focus();
+}
+async function answer(v, ai){
+  if (!state || state.done || state.judging) return;
+  const q = QS[state.i];
+  let found = q.type === 'name' ? (ai || lookup(q, v)) : null;
+  if (q.type === 'name' && v !== null && !found && q.ai) {   // not in the list: let Claude judge it, clock paused
+    const my = state.i; state.judging = true;
+    $('miss').innerHTML = '🦖 Claude posuzuje „' + esc(v) + '“…<small>Čas stojí.</small>'; $('miss').hidden = false; $('ans').disabled = true;
+    let r = null, err = null;
+    try { r = await aiJudge(q, v); } catch (e) { err = e; }
+    state.judging = false;
+    if (!state || state.i !== my || state.done) return;
+    if (err) return missed(v, '„' + esc(v) + '“ v databázi nemáme' + (err.code === 'rate_limited' ? ' (AI je přetížená)' : ''));
+    if (!r.valid) return missed(v, '„' + esc(v) + '“ neplatí' + (r.why ? ' – ' + esc(r.why) : ''));
+    if (r.dup) return missed(v, esc(r.name) + ' už dnes padla');
+    return answer(v, {name: r.name, pts: r.pts, why: r.why, ai: true});
   }
+  const uk = found ? q.q + '|' + found.name : '';
+  const dup = !!found && state.used.includes(uk), hit = dup ? null : found;
+  if (q.type === 'name' && v !== null && !hit) return missed(v, dup ? esc(found.name) + ' už dnes padla' : '„' + esc(v) + '“ v databázi nemáme');   // keep the round going while time lasts
   state.done = true; clearInterval(timerId); $('miss').hidden = true;
   if (hit) state.used.push(uk);
   const g = q.type === 'name' ? (hit ? 1 : 0) : grade(q, v);
@@ -593,7 +639,8 @@ function answer(v){
   else $('ans').disabled = true;
   const head = v === null ? '⏱ Čas vypršel' : q.type === 'name' ? (hit ? '✓ ' + esc(hit.name) : dup ? '✗ ' + esc(found.name) + ' už dnes padla' : '✗ Tohle v databázi nemáme') : g >= 1 ? '✓ Správně' : g > 0 ? '≈ Těsně vedle' : '✗ Vedle';
   let more = '';
-  if (q.type === 'name') more = pts >= topPts(q) ? '<p>Nejvzácnější odpověď v databázi!</p>' : QS.slice(state.i + 1).includes(q) ? '<p>Příště zkus něco vzácnějšího.</p>' : '<p>Nejvzácnější: <b>' + esc(topNames(q).join(', ')) + '</b></p>';
+  if (q.type === 'name' && hit && hit.ai) more = '<p>🦖 Hodnotila AI' + (hit.why ? ': ' + esc(hit.why) : '') + '</p>';
+  else if (q.type === 'name') more = pts >= topPts(q) ? '<p>Nejvzácnější odpověď v databázi!</p>' : QS.slice(state.i + 1).includes(q) ? '<p>Příště zkus něco vzácnějšího.</p>' : '<p>Nejvzácnější: <b>' + esc(topNames(q).slice(0, 4).join(', ') + (topNames(q).length > 4 ? '…' : '')) + '</b></p>';
   else if (g < 1) more = '<p>Správně: <b>' + esc(rightText(q)) + '</b></p>';
   $('fb').innerHTML = '<div class="res '+cls+'">' + head + '</div>' + more + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
   $('fb').hidden = false;

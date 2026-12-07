@@ -22,6 +22,12 @@
   Dinosaurus podle bodů: 0 vejce · 10 kompsognátus · 15 velociraptor · 30 stegosaurus
                          · 60 triceratops · 85 brachiosaurus · 100 tyrannosaurus rex
 
+  HODNOCENÍ PŘES AI: přidej k otázce  ai: "kontext pro rozhodčího"
+     - Odpověď ze seznamu dostane body ze seznamu. Odpověď mimo seznam posoudí Claude
+       (platí/neplatí + 10–100 bodů podle vzácnosti). Během posuzování čas stojí.
+     - Otázka může být i úplně bez seznamu:  { type: "name", q: "Jmenuj …", ai: "co uznat" }
+     - Hodnocení se na zařízení ukládá, takže stejná odpověď dostane příště stejné body.
+
   DALŠÍ TYPY (body 50–100 podle rychlosti odpovědi):
      { type: "choice", q: "…", options: ["A","B","C","D"], answer: 0, explain: "…" }
      { type: "text",   q: "…", answers: ["odpověď", "jiná podoba"], explain: "…" }
@@ -30,6 +36,7 @@
 const MISTNOSTI = {
     type: "name",
     q: "Jmenuj místnost ve škole",
+    ai: "Škola je Gymnázium Jana Keplera v Praze 6 (Parléřova). Uznej jen místnosti a prostory, které ve školní budově gymnázia reálně bývají. Co je v seznamu níže, je už obodované; ty hodnotíš odpovědi mimo seznam.",
     tiers: {
       10: [
         "Chodba|chodby",
@@ -677,5 +684,12 @@ const KNIHY = {
     }
   };
 
+// Otázka bez seznamu – body určuje AI (Claude) podle toho, jak vzácná odpověď je.
+const DINOSAURI = {
+    type: "name",
+    q: "Jmenuj dinosaura",
+    ai: "Uznej jen skutečné, vědecky popsané rody nebo druhy druhohorních dinosaurů (ptakoještěry a mořské plazy NEuznávej – nejsou to dinosauři). Běžné české názvy i latinské názvy platí."
+  };
+
 // Pořadí otázek ve hře: místnosti, učitelé, maturitní knihy dokola.
-window.QUESTIONS = [MISTNOSTI, UCITELE, KNIHY, MISTNOSTI, UCITELE, KNIHY, MISTNOSTI];
+window.QUESTIONS = [MISTNOSTI, UCITELE, KNIHY, MISTNOSTI, UCITELE, KNIHY, DINOSAURI];
