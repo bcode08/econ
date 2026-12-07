@@ -1,0 +1,4 @@
+# Netlify: publikuje jen složku s hrou, bez build kroku.
+[build]
+  publish = "game"
+  command = ""

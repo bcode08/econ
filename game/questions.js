@@ -19,14 +19,13 @@
        („P1.1“ = „p 1 1“ = „p11“). U delších slov projde i jeden překlep.
      - Co v databázi není = 0 bodů (vejce).
 
-  Dinosaurus podle bodů: 0 vejce · 10 kompsognátus · 15 velociraptor · 30 stegosaurus
-                         · 60 triceratops · 85 brachiosaurus · 100 tyrannosaurus rex
+  Dinosaurus roste podle celkového skóre: každých 100 bodů větší.
 
-  HODNOCENÍ PŘES AI: přidej k otázce  ai: "kontext pro rozhodčího"
-     - Odpověď ze seznamu dostane body ze seznamu. Odpověď mimo seznam posoudí Claude
-       (platí/neplatí + 10–100 bodů podle vzácnosti). Během posuzování čas stojí.
-     - Otázka může být i úplně bez seznamu:  { type: "name", q: "Jmenuj …", ai: "co uznat" }
-     - Hodnocení se na zařízení ukládá, takže stejná odpověď dostane příště stejné body.
+  KLÍČOVÁ SLOVA (pro odpovědi celou větou, např. důvody absence):
+     - alias začínající ~ = odpověď musí obsahovat to slovo kdekoli: "Je u zubaře|~zubar|~dentist"
+     - víc slov najednou spoj +: "~nemeck+pritel" (musí tam být obě)
+     - když sedí víc řádků, vyhraje ten s delšími klíčovými slovy (konkrétnější)
+     - řádek za 0 bodů = výslovně neuznáno (hráč to vidí a může zkusit znovu)
 
   DALŠÍ TYPY (body 50–100 podle rychlosti odpovědi):
      { type: "choice", q: "…", options: ["A","B","C","D"], answer: 0, explain: "…" }
@@ -36,7 +35,6 @@
 const MISTNOSTI = {
     type: "name",
     q: "Jmenuj místnost ve škole",
-    ai: "Škola je Gymnázium Jana Keplera v Praze 6 (Parléřova). Uznej jen místnosti a prostory, které ve školní budově gymnázia reálně bývají. Co je v seznamu níže, je už obodované; ty hodnotíš odpovědi mimo seznam.",
     tiers: {
       10: [
         "Chodba|chodby",
@@ -684,12 +682,252 @@ const KNIHY = {
     }
   };
 
-// Otázka bez seznamu – body určuje AI (Claude) podle toho, jak vzácná odpověď je.
+// Důvody absence: alias začínající ~ jsou klíčová slova („~nemeck+pritel“ = odpověď obsahuje obě slova,
+// kdekoli a bez ohledu na háčky). Když sedí víc řádků, vyhraje ten konkrétnější. Řádky za 0 bodů = neuznáno.
+const PLATZ = {
+    type: "name",
+    q: "Proč chybí Martin Platz ve škole?",
+    tiers: {
+      0: [
+        "Samotné „je v Německu“ nestačí|~nemeck|~nemc|~berlin|~mnichov"
+      ],
+      10: [
+        "Je nemocný|~nemocn|~nemoc|~chripk|~horeck|~nachlaz|~rymu|~kasel|~kasl|~viroz|~nevoln|~spatne|~marod|~angin|~stonan",
+        "Zaspal|~zaspal|~zaspi|~prospal",
+        "Je u doktora|~doktor|~lekar|~prohlidk|~ordinac|~obvodak|~obvodni"
+      ],
+      15: [
+        "Chodí za školu|~zaskol|~flak|~flaka|~ulit|~zdeki|~zdekova|~zasekol|~nechodi",
+        "Nechce se mu|~nechcesemu|~nechtelo|~lenost|~lini|~nebavi",
+        "Ujel mu spoj / zpoždění|~ujel|~ujela|~ujelo|~zpozd|~autobus|~tramvaj|~metro|~vlak|~mhd|~doprav|~kolon",
+        "Bolí ho něco|~boli|~bolest|~migren|~bricho",
+        "Rodinné důvody|~rodin",
+        "Covid|~covid|~koron",
+        "Je na dovolené|~dovolen|~prazdnin|~udovolene"
+      ],
+      30: [
+        "Učí se na test|~test|~pisemk|~ucise|~ucitse|~zkousen|~pripravu",
+        "Vyřizuje na úřadě|~urad|~obcank|~cestovn|~uradu",
+        "Sport (zápas, závody, soustředění)|~zapas|~zavod|~soustred|~turnaj|~trenin|~treninku",
+        "Olympiáda / soutěž|~olympiad|~soutez",
+        "Je na pohřbu|~pohreb|~pohrb",
+        "Je na svatbě|~svatb",
+        "Autoškola / řidičák|~ridick|~autoskol|~jizdy",
+        "Je na horách / lyžích|~hory|~horach|~lyz|~vylet",
+        "Má kocovinu|~kocovin|~party|~paril|~opil|~chlast|~mejdan|~vecirek",
+        "Je v práci / na brigádě|~brigad|~vprac|~pracuj|~prace",
+        "Je v nemocnici / na operaci|~nemocnic|~operac|~vysetr|~magnet|~rentgen",
+        "Úraz / zlomenina|~zlomen|~uraz|~sadr|~vyvrtn|~berl"
+      ],
+      60: [
+        "Je u psychologa|~psycholog|~psychiatr|~terap",
+        "Má přijímačky / den otevřených dveří|~prijimack|~otevrenychdveri|~vysok",
+        "Je na koncertě / festivalu|~koncert|~festival",
+        "Hraje hry|~hraje|~hry|~gaming|~pocitac|~playstation|~xbox|~steam|~minecraft|~fortnite",
+        "Je na výměnném pobytu|~vymenn|~erasmus|~zahranic|~studujevzahr",
+        "Dělá jazykový certifikát|~cae|~fce|~certifik|~zkouskuzangl",
+        "Je u kadeřníka|~kaderni|~holic|~strih",
+        "Má nemocné zvíře|~psa|~pejsk|~kock|~veterin|~zverolekar|~kreck|~morce",
+        "Má volno|~volno|~reditelsk",
+        "Stěhuje se|~stehov",
+        "Má pohovor|~pohovor",
+        "Natáčí / casting|~natac|~casting|~film|~youtube|~tiktok",
+        "Daruje krev|~krev|~darce|~daruje",
+        "Je u babičky|~babick|~dedeck"
+      ],
+      85: [
+        "Unesli ho mimozemšťani|~mimozem|~ufo|~alien",
+        "Unesli ho|~unesl|~unos",
+        "Je ve vězení|~vezen|~zatkl|~polici|~kriminal|~basa|~base|~lapak",
+        "Ztratil se|~ztratil|~zabloud|~nenaslicesto",
+        "Umřel|~mrtv|~umrel|~zemrel|~smrt",
+        "Je na demonstraci|~demonstr|~protest|~stavk",
+        "Zasekl se ve výtahu|~vytah",
+        "Má rande|~rande|~schuzk|~randi",
+        "Je s přítelem|~pritel|~kluk|~boyfriend",
+        "Je s přítelkyní|~pritelkyn|~holk|~girlfriend",
+        "Nespal kvůli Netflixu|~netflix|~serial|~binge",
+        "Ve škole je, jen se schovává|~schovav|~skovav|~navecku|~nazachod",
+        "Přestoupil / odešel ze školy|~prestoup|~odesel|~vyhodil|~vylouc"
+      ],
+      100: [
+        "Je u zubaře|~zubar|~zubn+doktor|~zubn+lekar|~zubn|~zub|~dentist|~stomatolog",
+        "Je v Německu s přítelem|~nemeck+pritel|~nemc+pritel|~berlin+pritel|~mnichov+pritel|~nemeck+kluk|~nemeck+boyfriend",
+        "Převléká děti|~prevl+det|~prevl+dit|~prevl+dec|~prebal+det"
+      ]
+    }
+  };
+
+// Dinosauři – body podle toho, jak známý je rod (10 = zná každé dítě, 100 = jen fajnšmekr).
 const DINOSAURI = {
     type: "name",
     q: "Jmenuj dinosaura",
-    ai: "Uznej jen skutečné, vědecky popsané rody nebo druhy druhohorních dinosaurů (ptakoještěry a mořské plazy NEuznávej – nejsou to dinosauři). Běžné české názvy i latinské názvy platí."
+    tiers: {
+      0: [
+        "Ptakoještěr není dinosaurus|Pterodaktyl|Pterodactylus|Pteranodon|Quetzalcoatlus|Rhamphorhynchus|ptakoještěr|pterosaurus",
+        "Mořský plaz není dinosaurus|Plesiosaurus|Mosasaurus|Ichtyosaurus|Ichthyosaurus|Liopleurodon|Elasmosaurus",
+        "Tohle není dinosaurus|Mamut|Šavlozubý tygr|Dimetrodon|Drak|Godzilla"
+      ],
+      10: [
+        "Tyrannosaurus|T-rex|Tyrannosaurus rex|T rex|Trex|Tyranosaurus|Tyranosaurus rex",
+        "Triceratops",
+        "Stegosaurus",
+        "Velociraptor|raptor",
+        "Brachiosaurus"
+      ],
+      15: [
+        "Diplodocus",
+        "Brontosaurus",
+        "Ankylosaurus",
+        "Spinosaurus",
+        "Allosaurus",
+        "Parasaurolophus",
+        "Pachycephalosaurus",
+        "Iguanodon",
+        "Apatosaurus",
+        "Archaeopteryx|Archeopteryx|praptak"
+      ],
+      30: [
+        "Dilophosaurus",
+        "Compsognathus|Kompsognátus|Kompsognathus",
+        "Gallimimus",
+        "Carnotaurus|Karnotaurus",
+        "Giganotosaurus",
+        "Argentinosaurus",
+        "Deinonychus",
+        "Protoceratops",
+        "Oviraptor",
+        "Baryonyx",
+        "Therizinosaurus",
+        "Maiasaura|Maiasaurus",
+        "Styracosaurus",
+        "Edmontosaurus"
+      ],
+      60: [
+        "Carcharodontosaurus",
+        "Microraptor",
+        "Utahraptor",
+        "Coelophysis",
+        "Plateosaurus",
+        "Corythosaurus",
+        "Ceratosaurus",
+        "Albertosaurus",
+        "Daspletosaurus",
+        "Tarbosaurus",
+        "Kentrosaurus",
+        "Euoplocephalus",
+        "Sauropelta",
+        "Psittacosaurus",
+        "Ornithomimus",
+        "Troodon",
+        "Dreadnoughtus",
+        "Camarasaurus",
+        "Mamenchisaurus",
+        "Suchomimus",
+        "Megalosaurus",
+        "Dracorex",
+        "Stygimoloch",
+        "Lambeosaurus",
+        "Hadrosaurus",
+        "Pentaceratops",
+        "Centrosaurus",
+        "Sinosauropteryx",
+        "Yutyrannus",
+        "Nodosaurus",
+        "Saltasaurus",
+        "Amargasaurus",
+        "Majungasaurus",
+        "Eoraptor",
+        "Herrerasaurus",
+        "Torosaurus",
+        "Titanosaurus",
+        "Patagotitan"
+      ],
+      85: [
+        "Struthiomimus",
+        "Scelidosaurus",
+        "Minmi",
+        "Leaellynasaura",
+        "Muttaburrasaurus",
+        "Ouranosaurus",
+        "Pachyrhinosaurus",
+        "Einiosaurus",
+        "Kosmoceratops",
+        "Zuniceratops",
+        "Nigersaurus",
+        "Sauroposeidon",
+        "Supersaurus",
+        "Seismosaurus",
+        "Europasaurus",
+        "Rugops",
+        "Abelisaurus",
+        "Cryolophosaurus",
+        "Monolophosaurus",
+        "Guanlong",
+        "Dilong",
+        "Concavenator",
+        "Deinocheirus",
+        "Mononykus",
+        "Alvarezsaurus",
+        "Citipati",
+        "Gigantoraptor",
+        "Velafrons",
+        "Tsintaosaurus",
+        "Shantungosaurus",
+        "Hypsilophodon",
+        "Thescelosaurus",
+        "Heterodontosaurus",
+        "Lesothosaurus",
+        "Massospondylus",
+        "Riojasaurus",
+        "Anchisaurus",
+        "Gasosaurus",
+        "Torvosaurus",
+        "Afrovenator",
+        "Austroraptor",
+        "Buitreraptor",
+        "Rajasaurus",
+        "Spinophorosaurus",
+        "Tenontosaurus",
+        "Zuul",
+        "Borealopelta",
+        "Gastonia",
+        "Polacanthus",
+        "Tuojiangosaurus",
+        "Huayangosaurus",
+        "Wuerhosaurus",
+        "Miragaia",
+        "Dacentrurus"
+      ],
+      100: [
+        "Burianosaurus|Burianosaurus augustai",
+        "Mojoceratops",
+        "Irritator",
+        "Halszkaraptor",
+        "Yi qi|Yi",
+        "Ambopteryx",
+        "Epidexipteryx",
+        "Anzu",
+        "Bambiraptor",
+        "Balaur",
+        "Hatzegopteryx",
+        "Magyarosaurus",
+        "Zalmoxes",
+        "Nothronychus",
+        "Falcarius",
+        "Kulindadromeus",
+        "Tianyulong",
+        "Fruitadens",
+        "Pegomastax",
+        "Spinops",
+        "Regaliceratops",
+        "Wendiceratops",
+        "Aquilops",
+        "Yinlong",
+        "Chilesaurus"
+      ]
+    }
   };
 
-// Pořadí otázek ve hře: místnosti, učitelé, maturitní knihy dokola.
-window.QUESTIONS = [MISTNOSTI, UCITELE, KNIHY, MISTNOSTI, UCITELE, KNIHY, DINOSAURI];
+// Pořadí otázek ve hře.
+window.QUESTIONS = [MISTNOSTI, UCITELE, KNIHY, PLATZ, UCITELE, KNIHY, DINOSAURI];
