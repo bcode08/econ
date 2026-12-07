@@ -27,8 +27,7 @@
      { type: "text",   q: "…", answers: ["odpověď", "jiná podoba"], explain: "…" }
      { type: "number", q: "…", answer: 1950, tolerance: 5, unit: "", explain: "…" }
 */
-window.QUESTIONS = [
-  {
+const MISTNOSTI = {
     type: "name",
     q: "Jmenuj místnost ve škole",
     tiers: {
@@ -90,46 +89,7 @@ window.QUESTIONS = [
         "Včelí terasa"
       ]
     }
-  },
-  {
-    type: "choice",
-    q: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?",
-    options: ["Lorem ipsum", "Dolor sit", "Amet consectetur", "Adipiscing elit"],
-    answer: 0,
-    explain: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-  },
-  {
-    type: "text",
-    q: "Ut enim ad minim veniam, quis nostrud exercitation?",
-    answers: ["lorem", "lorem ipsum"],
-    explain: "Správná odpověď je „lorem“. Duis aute irure dolor in reprehenderit."
-  },
-  {
-    type: "choice",
-    q: "Excepteur sint occaecat cupidatat non proident?",
-    options: ["Sunt in culpa", "Qui officia", "Deserunt mollit", "Anim id est"],
-    answer: 2,
-    explain: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur."
-  },
-  {
-    type: "number",
-    q: "Quis autem vel eum iure reprehenderit, anno domini?",
-    answer: 1950,
-    tolerance: 5,
-    unit: "",
-    explain: "Lorem ipsum: rok 1950. Neque porro quisquam est qui dolorem."
-  },
-  {
-    type: "text",
-    q: "Nam libero tempore, cum soluta nobis est eligendi?",
-    answers: ["ipsum"],
-    explain: "Správná odpověď je „ipsum“. Temporibus autem quibusdam et aut officiis."
-  },
-  {
-    type: "choice",
-    q: "Itaque earum rerum hic tenetur a sapiente delectus?",
-    options: ["Ut aut", "Reiciendis", "Voluptatibus", "Maiores alias"],
-    answer: 1,
-    explain: "Similique sunt in culpa qui officia deserunt mollitia animi."
-  }
-];
+  };
+
+// Zatím sedmkrát stejná otázka; stejnou místnost nejde v jedné hře použít dvakrát.
+window.QUESTIONS = [MISTNOSTI, MISTNOSTI, MISTNOSTI, MISTNOSTI, MISTNOSTI, MISTNOSTI, MISTNOSTI];

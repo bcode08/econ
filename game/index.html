@@ -32,14 +32,22 @@ button,input{font:inherit;color:inherit}
 @keyframes flap{50%{transform:scaleY(-1)}}
 .lavaglow{animation:glow 2.4s ease-in-out infinite alternate}
 @keyframes glow{to{opacity:.55}}
-#dino{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);z-index:3;text-align:center;pointer-events:none}
-#dino svg{display:block;margin:0 auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.25))}
+#track{position:absolute;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 40px));bottom:168px;height:0;z-index:3;pointer-events:none}
+.rail{position:absolute;left:-6px;right:-6px;top:0;height:4px;background:#fff4dc;box-shadow:0 3px 0 #1d140f}
+.tk{position:absolute;top:0;width:2px;height:8px;background:rgba(255,244,220,.7);transform:translateX(-1px)}
+.tk.t{height:12px;width:4px;background:#fff4dc;transform:translateX(-2px)}
+.tk span{position:absolute;top:13px;left:50%;transform:translateX(-50%);font-size:17px;line-height:1;color:#fff4dc;text-shadow:0 2px 0 #1d140f}
+#pin{position:absolute;top:10px;transform:translateX(-50%);background:var(--lava);color:#2a1006;font-size:20px;line-height:1;padding:3px 7px 1px;z-index:2;white-space:nowrap}
+#pin::before{content:"";position:absolute;left:50%;top:-6px;margin-left:-5px;border:5px solid transparent;border-top:0;border-bottom:6px solid var(--lava)}
+#pin.show{animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+#dino{position:absolute;bottom:4px;left:0;transform:translateX(-50%);z-index:3}
+#dino svg{display:block;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+#dino.run svg{animation:run .18s steps(2) infinite}
+@keyframes run{50%{transform:translateY(-6px) rotate(-2deg)}}
 #dino.pop svg{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{0%{transform:translateY(40px) scale(.3);opacity:0}100%{transform:none;opacity:1}}
-#dname{display:inline-block;margin-top:6px;background:rgba(15,31,23,.9);padding:6px 14px 4px;font-size:22px;color:var(--lime);letter-spacing:.06em;white-space:nowrap}
-#dname b{font-weight:400;color:var(--lava)}
-#herd{position:absolute;left:0;right:0;bottom:84px;z-index:3;display:flex;justify-content:center;align-items:flex-end;gap:6px;height:56px;pointer-events:none}
-#herd .slot{width:44px;height:52px;display:flex;align-items:flex-end;justify-content:center;border-bottom:3px dashed rgba(255,244,220,.25)}
+#herd{position:absolute;left:0;right:0;bottom:82px;z-index:3;display:flex;justify-content:center;align-items:flex-end;gap:6px;height:48px;pointer-events:none}
+#herd .slot{width:44px;height:46px;display:flex;align-items:flex-end;justify-content:center;border-bottom:3px dashed rgba(255,244,220,.25)}
 #herd .slot.f{border-bottom-color:transparent}
 .hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 10px 0;gap:8px;z-index:5;pointer-events:none}
 .pod{background:rgba(15,31,23,.9);padding:8px 16px 6px;min-width:100px}
@@ -107,15 +115,15 @@ h1{margin:0;font-weight:400;font-size:clamp(50px,14vw,104px);line-height:.9;lett
 .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 [hidden]{display:none!important}
 .scan{position:fixed;inset:0;pointer-events:none;z-index:9;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.07) 0 1px,transparent 1px 3px)}
-@media(max-width:600px){.pod{min-width:84px;padding:6px 12px 4px}.pod .v{font-size:24px}.opt{font-size:19px}#go{padding:0 14px}#herd{gap:3px}#herd .slot{width:40px}#dname{font-size:20px}}
-@media(prefers-reduced-motion:reduce){.smoke,.ptero,.ptero .w,.lavaglow,#dino.pop svg{animation:none}.smoke{opacity:.5}}
+@media(max-width:600px){.pod{min-width:84px;padding:6px 12px 4px}.pod .v{font-size:24px}.opt{font-size:19px}#go{padding:0 14px}#herd{gap:3px}#herd .slot{width:40px}}
+@media(prefers-reduced-motion:reduce){.smoke,.ptero,.ptero .w,.lavaglow,#dino.pop svg,#dino.run svg,#pin.show{animation:none}.smoke{opacity:.5}}
 </style>
 </head>
 <body>
 <div class="stage">
   <svg id="scene" viewBox="0 0 240 400" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true"></svg>
 
-  <div id="dino" hidden><div id="dsvg"></div><div id="dname" class="px"></div></div>
+  <div id="track" hidden><div class="rail"></div><div id="ticks"></div><div id="pin" class="px" hidden></div><div id="dino" hidden><div id="dsvg"></div></div></div>
   <div id="herd" hidden></div>
 
   <div class="hud" id="hud" hidden>
@@ -258,9 +266,9 @@ const ERAS = [[0,'TRIAS',''],[200,'JURA','e1'],[450,'KŘÍDA','e2']];
 /* ---------- game ---------- */
 let state = null, timerId = null;
 function start(){
-  state = {i:0, score:0, res:[]};
+  state = {i:0, score:0, res:[], used:[]};
   $('intro').hidden = true; $('end').hidden = true; $('hud').hidden = false; $('qwrap').hidden = false; $('bar').hidden = false;
-  $('dino').hidden = true; $('herd').hidden = false;
+  $('track').hidden = false; $('dino').hidden = true; $('herd').hidden = false; ticks();
   ask();
 }
 function updHud(){
@@ -273,7 +281,7 @@ function updHud(){
 }
 function ask(){
   const q = QS[state.i]; state.done = false; state.left = SECS;
-  $('dino').hidden = true;
+  $('dino').hidden = true; $('pin').hidden = true; clearTimeout(runT);
   $('qk').textContent = 'OTÁZKA ' + (state.i+1) + ' / ' + QS.length;
   $('qt').textContent = q.q;
   $('qh').textContent = q.type === 'name' ? '▶ napiš jednu odpověď · čím vzácnější, tím větší dinosaurus' : q.type === 'choice' ? '▶ vyber jednu možnost (klávesy 1–4)' : q.type === 'number' ? '▶ odhadni číslo' + (q.unit ? ' (' + q.unit + ')' : '') + ', čím blíž, tím víc bodů' : '▶ napiš jednu odpověď';
@@ -323,18 +331,37 @@ function lookup(q, v){
 }
 const topNames = q => { const t = Math.max(...Object.keys(q.tiers).map(Number)); return q.tiers[t].map(l => String(l).split('|')[0].trim()); };
 function rightText(q){ return q.type === 'name' ? 'Za ' + Math.max(...Object.keys(q.tiers).map(Number)) + ' b.: ' + topNames(q).join(', ') : q.type === 'choice' ? q.options[q.answer] : q.type === 'text' ? q.answers[0] : fmt(q.answer) + (q.unit ? ' ' + q.unit : ''); }
+const MARKS = [0, 10, 15, 30, 60, 85, 100];
+function ticks(){
+  let h = ''; for (let v = 0; v <= 100; v += 5) { const m = MARKS.includes(v); h += '<div class="tk' + (m ? ' t' : '') + '" style="left:' + v + '%">' + (m ? '<span>' + v + '</span>' : '') + '</div>'; }
+  $('ticks').innerHTML = h;
+}
+let runT = 0;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 function showDino(pts){
-  const d = dinoFor(pts), el = $('dino');
-  const w = Math.max(...d.px.map(r => r.length)) + 2, cb = document.querySelector('#qwrap .card').getBoundingClientRect().bottom, room = innerHeight - parseFloat(getComputedStyle(el).bottom) - 44 - cb - 8,
-        sc = Math.max(3, Math.min(9, Math.floor(Math.min(innerWidth * .6, 230) / w), Math.floor(room / (d.px.length + 2))));
+  const d = dinoFor(pts), el = $('dino'), pin = $('pin'), W = $('track').clientWidth;
+  const w = Math.max(...d.px.map(r => r.length)) + 2, h = d.px.length + 2;
+  const cb = document.querySelector('#qwrap .card').getBoundingClientRect().bottom, room = innerHeight - 172 - cb - 10;
+  const sc = Math.max(3, Math.min(9, Math.floor(W * .36 / w), Math.floor(room / h)));
   $('dsvg').innerHTML = sprite(d, sc);
-  $('dname').innerHTML = esc(d.name.toUpperCase()) + ' <b>+' + pts + '</b>';
-  el.hidden = false; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  const sw = w * sc, clamp = x => Math.max(sw / 2 - 18, Math.min(W - sw / 2 + 18, x));
+  const to = clamp(pts / 100 * W), from = clamp(0), dur = calm.matches || !pts ? 0 : .5 + 1.6 * pts / 100;
+  pin.hidden = true; pin.classList.remove('show'); clearTimeout(runT);
+  el.style.transition = 'none'; el.style.left = from + 'px'; el.hidden = false;
+  el.classList.remove('pop', 'run'); void el.offsetWidth;
+  if (!dur) { el.style.left = to + 'px'; el.classList.add('pop'); }
+  else { el.classList.add('run'); el.style.transition = 'left ' + dur + 's cubic-bezier(.35,.1,.45,1)'; el.style.left = to + 'px'; }
+  runT = setTimeout(() => {
+    el.classList.remove('run');
+    pin.textContent = '+' + pts; pin.style.left = (pts / 100 * W) + 'px'; pin.hidden = false; pin.classList.add('show');
+  }, dur * 1000);
 }
 function answer(v){
   if (!state || state.done) return;
   state.done = true; clearInterval(timerId);
-  const q = QS[state.i], hit = q.type === 'name' ? lookup(q, v) : null, g = q.type === 'name' ? (hit ? 1 : 0) : grade(q, v);
+  const q = QS[state.i], found = q.type === 'name' ? lookup(q, v) : null, uk = found ? q.q + '|' + found.name : '';
+  const dup = !!found && state.used.includes(uk), hit = dup ? null : found; if (hit) state.used.push(uk);
+  const g = q.type === 'name' ? (hit ? 1 : 0) : grade(q, v);
   const pts = q.type === 'name' ? (hit ? hit.pts : 0) : Math.round(g * (50 + 50 * Math.max(0, state.left) / SECS));
   const cls = g >= 1 ? 'ok' : g > 0 ? 'half' : 'no';
   state.res[state.i] = {cls, pts, given: v, hit};
@@ -342,8 +369,8 @@ function answer(v){
   if (q.type === 'choice') document.querySelectorAll('.opt').forEach(b => { b.disabled = true; const i = +b.dataset.i; if (i === q.answer) b.classList.add('ok'); else if (String(i) === String(v)) b.classList.add('no'); });
   else $('ans').disabled = true;
   const d = dinoFor(pts);
-  const head = v === null ? '⏱ Čas vypršel' : q.type === 'name' ? (hit ? '✓ ' + esc(hit.name) : '✗ Tohle v databázi nemáme') : g >= 1 ? '✓ Správně' : g > 0 ? '≈ Těsně vedle' : '✗ Vedle';
-  if (q.type === 'name') $('fb').innerHTML = '<div class="res '+cls+'">' + head + ' · ' + esc(d.name) + (pts ? ' +' + pts : '') + '</div>' + (pts < Math.max(...Object.keys(q.tiers).map(Number)) ? '<p>Nejvzácnější: <b>' + esc(topNames(q).join(', ')) + '</b></p>' : '<p>Nejvzácnější odpověď v databázi!</p>') + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
+  const head = v === null ? '⏱ Čas vypršel' : q.type === 'name' ? (hit ? '✓ ' + esc(hit.name) : dup ? '✗ ' + esc(found.name) + ' už dnes padla' : '✗ Tohle v databázi nemáme') : g >= 1 ? '✓ Správně' : g > 0 ? '≈ Těsně vedle' : '✗ Vedle';
+  if (q.type === 'name') $('fb').innerHTML = '<div class="res '+cls+'">' + head + ' · ' + esc(d.name) + (pts ? ' +' + pts : '') + '</div>' + (pts >= Math.max(...Object.keys(q.tiers).map(Number)) ? '<p>Nejvzácnější odpověď v databázi!</p>' : QS.slice(state.i + 1).includes(q) ? '<p>Příště zkus vzácnější místnost.</p>' : '<p>Nejvzácnější: <b>' + esc(topNames(q).join(', ')) + '</b></p>') + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
   else $('fb').innerHTML = '<div class="res '+cls+'">' + head + ' · ' + esc(d.name) + (pts ? ' +' + pts : '') + '</div>' + (g < 1 ? '<p>Správně: <b>' + esc(rightText(q)) + '</b></p>' : '') + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
   $('fb').hidden = false;
   showDino(pts); updHud();
@@ -356,7 +383,7 @@ function next(){
   ask();
 }
 function finish(){
-  $('qwrap').hidden = true; $('bar').hidden = true; $('dino').hidden = true; $('herd').hidden = true;
+  $('qwrap').hidden = true; $('bar').hidden = true; $('track').hidden = true; $('herd').hidden = true;
   const s = state.score, best = state.res.reduce((a, r) => r.pts > a ? r.pts : a, 0), bd = dinoFor(best);
   const rex = state.res.filter(r => r.pts >= 100).length;
   $('etot').textContent = fmt(s) + ' b.';
