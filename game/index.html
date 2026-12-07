@@ -61,6 +61,9 @@ button,input{font:inherit;color:inherit}
 .pt{position:absolute;width:8px;height:8px;pointer-events:none;z-index:5}
 .dust{position:absolute;width:8px;height:8px;background:rgba(255,244,220,.6);pointer-events:none}
 #flash{position:fixed;inset:0;background:#fff6d8;opacity:0;pointer-events:none;z-index:6}
+#vig{position:fixed;inset:0;opacity:0;pointer-events:none;z-index:6;background:radial-gradient(ellipse 70% 60% at var(--vx,50%) var(--vy,75%),transparent 18%,rgba(20,8,0,.55) 55%,rgba(8,2,0,.95) 100%)}
+#wash{position:fixed;inset:0;opacity:0;pointer-events:none;z-index:6;mix-blend-mode:screen;background:radial-gradient(circle at var(--vx,50%) var(--vy,75%),rgba(255,244,200,.95) 0,rgba(255,200,90,.55) 22%,rgba(255,140,40,.18) 50%,transparent 75%)}
+.rays{position:fixed;pointer-events:none;z-index:6;mix-blend-mode:screen;border-radius:50%;background:repeating-conic-gradient(rgba(255,238,170,.5) 0 5deg,transparent 5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 18%,transparent 50%);mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 18%,transparent 50%)}
 .hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 10px 0;gap:8px;z-index:7;pointer-events:none}
 .pod{background:rgba(15,31,23,.9);padding:8px 16px 6px;min-width:100px}
 .pod .l{font-size:14px;color:var(--mute);letter-spacing:.14em}
@@ -149,7 +152,7 @@ h1{margin:0;font-weight:400;font-size:clamp(50px,14vw,104px);line-height:.9;lett
     <div class="lay" id="near"></div>
     <div id="dino"><div id="aura"></div><div id="dsvg"></div><div id="say" class="px" hidden></div></div>
   </div></div>
-  <div id="flash"></div>
+  <div id="flash"></div><div id="vig"></div><div id="wash"></div>
 
   <div class="hud" id="hud" hidden>
     <div class="pod px"><div class="l">ÚZEMÍ</div><div class="v" id="era">POUŠŤ</div></div>
@@ -418,13 +421,17 @@ function tween(x1, dur, my){
     requestAnimationFrame(f); });
 }
 /* effects: zoom on the dinosaur + shake + flash + sparks, all scaled by quality q (0..1) */
+let epicUntil = 0;
 function fx(q, kind){
   if (calm.matches) return;
   const cam = $('cam'), ox = dX - camX, oy = H - G - sh / 2;
-  if (q > 0) {
-    const s = 1 + (kind === 'grow' ? .22 : .12 + .5 * q);
+  const busy = performance.now() < epicUntil;   // keep the big zoom of a perfect answer on screen
+  if (q > 0 && !(kind === 'grow' && busy)) {
+    const top = q >= 1 && kind !== 'grow', s = top ? 2.15 : 1 + (kind === 'grow' ? .22 : .12 + .5 * q);
     cam.style.transformOrigin = ox + 'px ' + oy + 'px';
-    cam.animate([{transform:'scale(1)'},{transform:'scale('+s+')',offset:.3},{transform:'scale('+s+')',offset:.62},{transform:'scale(1)'}],{duration:kind === 'grow' ? 1000 : 1350,easing:'ease-in-out'});
+    if (top) cam.animate([{transform:'scale(1)'},{transform:'scale('+s+')',offset:.18},{transform:'scale('+(s * .96).toFixed(2)+')',offset:.74},{transform:'scale(1)'}],{duration:4800,easing:'ease-in-out'});
+    else cam.animate([{transform:'scale(1)'},{transform:'scale('+s+')',offset:.3},{transform:'scale('+s+')',offset:.62},{transform:'scale(1)'}],{duration:kind === 'grow' ? 1000 : 1350,easing:'ease-in-out'});
+    if (top) epic(ox, oy);
     $('flash').animate([{opacity:Math.min(.75, .12 + .55 * q)},{opacity:0}],{duration:450,easing:'ease-out'});
   }
   const a = q > 0 ? 3 + 16 * q : 5, n = 12, fr = [];
@@ -439,6 +446,19 @@ function fx(q, kind){
   }
   if (q >= .6) { const el = $('dino'); el.classList.add('hot'); setTimeout(() => el.classList.remove('hot'), 1800); }
 }
+/* 100 points: vignette, light rays from the dinosaur over the whole screen, warm wash */
+function epic(ox, oy){
+  epicUntil = performance.now() + 4600;
+  const r = $('cam').getBoundingClientRect(), x = r.left + ox, y = r.top + oy;
+  ['vig', 'wash'].forEach(id => { $(id).style.setProperty('--vx', x + 'px'); $(id).style.setProperty('--vy', y + 'px'); });
+  $('vig').animate([{opacity:0},{opacity:1,offset:.12},{opacity:.9,offset:.75},{opacity:0}],{duration:5600,easing:'ease-in-out'});
+  $('wash').animate([{opacity:0},{opacity:1,offset:.08},{opacity:.55,offset:.4},{opacity:0}],{duration:2600,easing:'ease-out'});
+  $('flash').animate([{opacity:.95},{opacity:0}],{duration:1400,easing:'cubic-bezier(.2,.8,.3,1)'});
+  const d = Math.ceil(Math.hypot(Math.max(x, W - x), Math.max(y, innerHeight - y)) * 2.2), ray = document.createElement('div');
+  ray.className = 'rays'; Object.assign(ray.style, {width: d + 'px', height: d + 'px', left: (x - d / 2) + 'px', top: (y - d / 2) + 'px'});
+  document.body.appendChild(ray);
+  ray.animate([{opacity:0,transform:'rotate(0deg) scale(.6)'},{opacity:1,transform:'rotate(12deg) scale(1)',offset:.2},{opacity:.8,offset:.7},{opacity:0,transform:'rotate(40deg) scale(1.1)'}],{duration:5200,easing:'ease-out'}).onfinish = () => ray.remove();
+}
 function settle(){
   if (!state) return;
   tok++; $('dino').classList.remove('run');
@@ -452,11 +472,11 @@ async function runTo(from, to, gain){
   let grew = null;
   if (calm.matches) { const st = stageFor(to); if (st !== stage) { setStage(st); grew = st; } await tween(xFor(to), 0, my); }
   else {
-    await wait(gain ? 700 : 500); if (my !== tok) return;
+    await wait(gain >= 100 ? 1500 : gain ? 700 : 500); if (my !== tok) return;
     if (gain && stage === STAGES[0]) { setStage(STAGES[1], true); fx(.4, 'grow'); grew = STAGES[1]; say('VYLÍHL SE!'); await wait(800); if (my !== tok) return; }
     if (to > from) {
       // one continuous run: slow motion at first, accelerating, growing on the fly, short skid at the end
-      const D = to - from, T = 2.2 + D / 100 * .9, C = .85, A = .79, x0 = xFor(from), x1 = xFor(to);
+      const D = to - from, T = (gain >= 100 ? 4.2 : 2.2) + D / 100 * .9, C = .85, A = .79, x0 = xFor(from), x1 = xFor(to);
       const P = k => k < C ? A * Math.pow(k / C, 3) : A + (1 - A) * (1 - Math.pow(1 - (k - C) / (1 - C), 2));
       const V = k => k < C ? 3 * A / C * Math.pow(k / C, 2) : 2 * (1 - A) / (1 - C) * (1 - (k - C) / (1 - C));
       el.classList.add('run'); el.style.setProperty('--leg', '.8s');
@@ -467,7 +487,7 @@ async function runTo(from, to, gain){
           dX = x0 + (x1 - x0) * P(k); render();
           const v = (x1 - x0) * V(k) / T, leg = Math.max(.07, Math.min(.8, 60 / Math.max(1, v)));
           if (t - lastLeg > 90) { el.style.setProperty('--leg', leg.toFixed(2) + 's'); lastLeg = t; }
-          const st = stageFor(Math.floor(pts));
+          const st = stageFor(Math.max(1, Math.floor(pts)));
           if (st !== stage && k < 1) { setStage(st, true); fx(.6, 'grow'); grew = st; say('VYROSTL: ' + st.name.toUpperCase() + '!'); }
           if (k < 1) requestAnimationFrame(f); else res();
         };

@@ -239,7 +239,9 @@ const KNIHY = {
         "Letnice|Hlaučo Letnice|Letnice Hlaučo",
         "Petrolejové lampy|Havlíček Petrolejové lampy|Petrolejové lampy Havlíček",
         "Nesmrtelnost|Kundera Nesmrtelnost|Nesmrtelnost Kundera",
-        "Sophiina volba|Styron Sophiina volba|Sophiina volba Styron",
+        "Sophiina volba|Styron Sophiina volba|Sophiina volba Styron"
+      ],
+      15: [
         "Jezero|Bellová Jezero|Jezero Bellová",
         "Mistr a Markétka|Mistr a Margarita|Bulgakov Mistr a Markétka|Mistr a Markétka Bulgakov",
         "Revizor|Gogol Revizor|Revizor Gogol",
@@ -269,9 +271,7 @@ const KNIHY = {
         "Němá barikáda|Drda Němá barikáda|Němá barikáda Drda",
         "Na východ od ráje|Steinbeck Na východ od ráje|Na východ od ráje Steinbeck",
         "Robinson Crusoe|Defoe Robinson Crusoe|Robinson Crusoe Defoe",
-        "Evžen Oněgin|Puškin Evžen Oněgin|Evžen Oněgin Puškin"
-      ],
-      15: [
+        "Evžen Oněgin|Puškin Evžen Oněgin|Evžen Oněgin Puškin",
         "Anna Karenina|Tolstoj Anna Karenina|Anna Karenina Tolstoj",
         "Pan Theodor Mundstock|Fuks Pan Theodor Mundstock|Pan Theodor Mundstock Fuks",
         "Utrpení knížete Sternenhocha|Klíma Utrpení knížete Sternenhocha|Utrpení knížete Sternenhocha Klíma",
@@ -311,7 +311,9 @@ const KNIHY = {
         "Pokání|McEwan Pokání|Pokání McEwan",
         "Othello|Shakespeare Othello|Othello Shakespeare",
         "Idiot|Dostojevskij Idiot|Idiot Dostojevskij",
-        "Všechny řitě světa i ta má|Bukowski Všechny řitě světa i ta má|Všechny řitě světa i ta má Bukowski",
+        "Všechny řitě světa i ta má|Bukowski Všechny řitě světa i ta má|Všechny řitě světa i ta má Bukowski"
+      ],
+      30: [
         "Blade Runner|Sní androidi o elektrických ovečkách?|Dick Blade Runner|Blade Runner Dick",
         "Sen noci svatojánské|Shakespeare Sen noci svatojánské|Sen noci svatojánské Shakespeare",
         "Otec Goriot|Balzac Otec Goriot|Otec Goriot Balzac",
@@ -366,9 +368,7 @@ const KNIHY = {
         "Svatá Barbora|Šindelka Svatá Barbora|Svatá Barbora Šindelka",
         "Smrt v Benátkách|Mann Smrt v Benátkách|Smrt v Benátkách Mann",
         "Nový zákon|Evangelia",
-        "Strážci|Moore Strážci|Strážci Moore"
-      ],
-      30: [
+        "Strážci|Moore Strážci|Strážci Moore",
         "Temno|Jirásek Temno|Temno Jirásek",
         "Nebezpečné známosti|Laclos Nebezpečné známosti|Nebezpečné známosti Laclos",
         "Soukromá vichřice|Páral Soukromá vichřice|Soukromá vichřice Páral",
@@ -423,7 +423,9 @@ const KNIHY = {
         "Démon|Lermontov Démon|Démon Lermontov",
         "Zapomenuté světlo|Deml Zapomenuté světlo|Zapomenuté světlo Deml",
         "Co Bůh? Člověk?|Bridel Co Bůh? Člověk?|Co Bůh? Člověk? Bridel",
-        "Kohout plaší smrt|Halas Kohout plaší smrt|Kohout plaší smrt Halas",
+        "Kohout plaší smrt|Halas Kohout plaší smrt|Kohout plaší smrt Halas"
+      ],
+      60: [
         "K majáku|Woolfová K majáku|K majáku Woolfová",
         "Neviditelný muž|Bellová Neviditelný muž|Neviditelný muž Bellová",
         "Tři sestry|Čechov Tři sestry|Tři sestry Čechov",
@@ -439,7 +441,7 @@ const KNIHY = {
         "Židle|Ionesco Židle|Židle Ionesco",
         "Člověk bez osudu|Kertész Člověk bez osudu|Člověk bez osudu Kertész",
         "Srdce temnoty|Conrad Srdce temnoty|Srdce temnoty Conrad",
-        "Povídky (Kafka)|Povídky|Kafka Povídky|Povídky Kafka|Proměna|Kafka Proměna|Proměna Kafka",
+        "Povídky (Kafka)|Povídky|Proměna|Kafka Proměna|Proměna Kafka|Kafka Povídky|Povídky Kafka",
         "Hella|Machoninová Hella|Hella Machoninová",
         "Roky|Ernaux Roky|Roky Ernaux",
         "Ragtime|Doctorow Ragtime|Ragtime Doctorow",
@@ -493,9 +495,7 @@ const KNIHY = {
         "Civilizace|Binet Civilizace|Civilizace Binet",
         "Ariel|Plathová Ariel|Ariel Plathová",
         "Babička (Novotný)|Babička|Novotný Babička|Babička Novotný",
-        "Hrdina naší doby|Lermontov Hrdina naší doby|Hrdina naší doby Lermontov"
-      ],
-      60: [
+        "Hrdina naší doby|Lermontov Hrdina naší doby|Hrdina naší doby Lermontov",
         "Zazi v metru|Queneau Zazi v metru|Zazi v metru Queneau",
         "Petrohradské povídky|Gogol Petrohradské povídky|Petrohradské povídky Gogol",
         "Canterburské povídky|Chaucer Canterburské povídky|Canterburské povídky Chaucer",
@@ -545,7 +545,9 @@ const KNIHY = {
         "Penelopiáda|Atwoodová Penelopiáda|Penelopiáda Atwoodová",
         "Tyll|Kehlmann Tyll|Tyll Kehlmann",
         "Skořicové krámy|Schulz Skořicové krámy|Skořicové krámy Schulz",
-        "Ve stínu šumavských hvozdů|Baban Ve stínu šumavských hvozdů|Ve stínu šumavských hvozdů Baban",
+        "Ve stínu šumavských hvozdů|Baban Ve stínu šumavských hvozdů|Ve stínu šumavských hvozdů Baban"
+      ],
+      85: [
         "Stropy|Brabcová Stropy|Stropy Brabcová",
         "Kosmos|Gombrowicz Kosmos|Kosmos Gombrowicz",
         "Vyměřování světa|Kehlmann Vyměřování světa|Vyměřování světa Kehlmann",
@@ -595,9 +597,7 @@ const KNIHY = {
         "Gargantua a Pantagruel|Pantagruel|Gargantua|Život Gargantuův a život Pantagruelův|Rabelais Gargantua a Pantagruel|Gargantua a Pantagruel Rabelais",
         "Moře|Kolmačka Moře|Moře Kolmačka",
         "Absolone, Absolone|Faulkner Absolone, Absolone|Absolone, Absolone Faulkner",
-        "Vypravěč|Llosa Vypravěč|Vypravěč Llosa"
-      ],
-      85: [
+        "Vypravěč|Llosa Vypravěč|Vypravěč Llosa",
         "Hrál kdosi na hoboj|Hlaváček Hrál kdosi na hoboj|Hrál kdosi na hoboj Hlaváček",
         "Lunapark v hlavě|Ferlinghetti Lunapark v hlavě|Lunapark v hlavě Ferlinghetti",
         "Meursault, přešetření|Daúd Meursault, přešetření|Meursault, přešetření Daúd",
@@ -649,14 +649,14 @@ const KNIHY = {
         "Píseň o Cidovi",
         "Jadvižin polštář|Závada Jadvižin polštář|Jadvižin polštář Závada",
         "Slova na strunách|Verlaine Slova na strunách|Slova na strunách Verlaine",
-        "Zapadlo slunce za dnem|Wernisch Zapadlo slunce za dnem|Zapadlo slunce za dnem Wernisch",
+        "Zapadlo slunce za dnem|Wernisch Zapadlo slunce za dnem|Zapadlo slunce za dnem Wernisch"
+      ],
+      100: [
         "Quijote|Rushdie Quijote|Quijote Rushdie",
         "Malina|Bachmannová Malina|Malina Bachmannová",
         "Podivuhodní kouzelníci",
         "Pátek aneb Lůno Pacifiku|Tournier Pátek aneb Lůno Pacifiku|Pátek aneb Lůno Pacifiku Tournier",
-        "Legenda aurea|Voragine Legenda aurea|Legenda aurea Voragine"
-      ],
-      100: [
+        "Legenda aurea|Voragine Legenda aurea|Legenda aurea Voragine",
         "Držíce v drzých držkách cigarety",
         "Vodoznaky|Brodskij Vodoznaky|Vodoznaky Brodskij",
         "Doctor Faustus|Doktor Faustus|Marlowe Doctor Faustus|Doctor Faustus Marlowe",
