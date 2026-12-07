@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <style>
 /* VOICE: hravá retro denní hra pro školu, krátké věty, pravěký humor.
-   IDEA: výprava pravěkem: dinosaurus běží krajinou tak daleko, kolik má bodů; každých 100 bodů nové území a větší dinosaurus.
+   IDEA: výprava pravěkem: dinosaurus běží krajinou tak daleko, kolik má bodů; každých 60 bodů nové území a větší dinosaurus.
    PICTURE: bočně rolující pixelová krajina s paralaxou (poušť, bažiny, prales, sopky, jezera, kapradí, kráter), zářící dinosaurus.
    COLOUR and TYPE: barvy oblohy a země podle území, tmavě zelené panely, lávově oranžový akcent, limetková; VT323.
    LAYOUT: celá obrazovka je mapa; nahoře HUD, pod ním karta otázky, dole dinosaurus na zemi a pole pro odpověď. */
@@ -224,16 +224,16 @@ const STAGES = [
     '...bb...','..bbbb..','.bbbsbb.','.bbbbbb.','bbsbbbbb','bbbbbsbb','bbbbbbbb','bsbbbbbb','.bbbbbb.','..bbbb..']},
   {at:1, sc:3, name:'Kompsognátus', c:{b:'#8cc152',l:'#d9ef9a'}, px:[
     '..........bbb.','.........bbebb','.........bbbbb','........bbb...','b.....bbbbb...','.bb..bbbbbb...','..bbbbllbbb...','....bbbbbb....','.....b..b.....','....bb..bb....']},
-  {at:100, sc:4, name:'Velociraptor', c:{b:'#d08442',l:'#f2c58e',s:'#3fa7a0',w:'#fff4dc'}, px:[
+  {at:60, sc:4, name:'Velociraptor', c:{b:'#d08442',l:'#f2c58e',s:'#3fa7a0',w:'#fff4dc'}, px:[
     '..............bbbb.','.............bbebbb','.............bbbbww','............bbbb...','...........bbbb....','bbb.....bbbbbbb....','.bbbbbbbbbbbbbbss..','...bbbbbbllllbb.s..','.......bbbbbbb.....','.......bb...bb.....','......bb.....bb....','.....bbw....bbw....']},
-  {at:200, sc:4, name:'Stegosaurus', c:{b:'#5f9a4e',l:'#b6d98a',s:'#e8693a',w:'#fff4dc'}, px:[
+  {at:120, sc:4, name:'Stegosaurus', c:{b:'#5f9a4e',l:'#b6d98a',s:'#e8693a',w:'#fff4dc'}, px:[
     '..........s...s.........','.......s.sss.sss.s......','......sssbbbbbbbsss.....','.....ssbbbbbbbbbbbbs....','....sbbbbbbbbbbbbbbbb...','w..bbbbbbbbbbbbbbbbbbb..','.wbbbbbbbbbbbbbbbbbbbbbb','..bbb..bbbbbbbbbbbbbbebb','........llllllllll...bb.','........bbb....bbb......','........bbb....bbb......','........bbb....bbb......']},
-  {at:300, sc:5, name:'Triceratops', c:{b:'#6f86b0',l:'#b9c7e0',s:'#d0563f',w:'#fff4dc'}, px:[
+  {at:180, sc:5, name:'Triceratops', c:{b:'#6f86b0',l:'#b9c7e0',s:'#d0563f',w:'#fff4dc'}, px:[
     '..............sss......','.............sssss.....','............ssssss..ww.','.......bbbbbsssssbbww..','....bbbbbbbbbsssbbebb..','..bbbbbbbbbbbbbsbbbbbbw','bbbbbbbbbbbbbbbbbbbbbw.','...bbbbbbbbbbbbbbbbb...','......lllllllllll......','......bbb.....bbb......','......bbb.....bbb......','......bbb.....bbb......']},
-  {at:400, sc:5, name:'Brachiosaurus', c:{b:'#5fb0a6',l:'#bfe6dc'}, px:[
+  {at:240, sc:5, name:'Brachiosaurus', c:{b:'#5fb0a6',l:'#bfe6dc'}, px:[
     '..............bbb.','.............bbbeb','.............bbbbb','.............bbb..','.............bbb..','............bbb...','............bbb...','...........bbb....','...........bbb....','..........bbbb....','......bbbbbbbbb...','...bbbbbbbbbbbbb..','.bbbbbbbbbbbbbbbb.','bbb.bbbbbbbbbbbbb.','b....lllllllllll..','.....bbb....bbb...','.....bbb....bbb...','.....bbb....bbb...','.....bbb....bbb...']},
-  {at:500, sc:6, name:'Tyrannosaurus rex', c:{b:'#4f7a3a',l:'#a7c77a',w:'#fff4dc'}, px:REX},
-  {at:600, sc:7, name:'Král T‑rex', c:{b:'#4f7a3a',l:'#a7c77a',w:'#fff4dc',s:'#ffd166'}, px:['..............s.s.s...','..............sssss...'].concat(REX)}
+  {at:300, sc:6, name:'Tyrannosaurus rex', c:{b:'#4f7a3a',l:'#a7c77a',w:'#fff4dc'}, px:REX},
+  {at:360, sc:7, name:'Král T‑rex', c:{b:'#4f7a3a',l:'#a7c77a',w:'#fff4dc',s:'#ffd166'}, px:['..............s.s.s...','..............sssss...'].concat(REX)}
 ];
 const stageFor = t => t <= 0 ? STAGES[0] : STAGES.filter(st => st.at && t >= st.at).pop();
 const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16); const c = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(v * f)); return 'rgb(' + c.join(',') + ')'; };
@@ -272,7 +272,7 @@ function sprite(d, scale, run){
 const small = d => sprite(d, Math.max(1.4, Math.min(3, 30 / Math.max(...d.px.map(r => r.length)))));
 
 
-/* ---------- the map: 7 zones of 100 points, side-scrolling with parallax ---------- */
+/* ---------- the map: 7 zones of STEP points, side-scrolling with parallax ---------- */
 const ZONES = [
   {name:'Rudá poušť', short:'POUŠŤ', sky:['#ffe7a3','#f6a55a','#c4583f'], far:'#a85a45', mid:'#c27348', top:'#e0a95e', dirt:'#9c5f36', speck:'#7d4a2a', k:'desert'},
   {name:'Bažiny', short:'BAŽINY', sky:['#e6efc0','#9cc39a','#4d7a6a'], far:'#5d7a64', mid:'#4b6b3f', top:'#6b7a35', dirt:'#3f3a24', speck:'#2d2a1a', k:'swamp'},
@@ -282,7 +282,8 @@ const ZONES = [
   {name:'Kapradinový les', short:'KAPRADÍ', sky:['#ffd3b0','#e58aa0','#5b3a78'], far:'#4a3e6e', mid:'#2e4a3a', top:'#3f6b3a', dirt:'#2a2620', speck:'#1c1a16', k:'ferns'},
   {name:'Kráter křídy', short:'KRÁTER', sky:['#ffb38a','#7a3a6a','#120c24'], far:'#2e2a40', mid:'#3a3550', top:'#6a6478', dirt:'#2a2634', speck:'#c6f26b', k:'crater'}
 ];
-const X0 = 90, K = 12, ZW = 100 * K, NH = 270, MH = 260, FH = 230, PF = .2, PM = .5;
+const STEP = 60;   // points per growth stage and per map zone (5 questions → max 500)
+const X0 = 90, K = 20, ZW = STEP * K, NH = 270, MH = 260, FH = 230, PF = .2, PM = .5;
 let G = 150, LEN = 0, W = innerWidth, H = innerHeight;
 const zoneAt = x => Math.max(0, Math.min(6, Math.floor((x - X0) / ZW)));
 const worldFor = (lx, f) => (lx - .38 * W) / f + .38 * W;
@@ -375,8 +376,8 @@ function build(){
     else n += t < .5 ? P.crystal(x, gy) : P.rock(x, gy, '#4a4458');
   }
   let signs = '<div class="sign" style="left:'+(X0 + 150)+'px"><b>'+esc(ZONES[0].name.toUpperCase())+'<small>start</small></b><i></i></div>';
-  for (let z = 1; z < 7; z++) signs += '<div class="sign" style="left:'+(X0 + z * ZW)+'px"><b>'+esc(ZONES[z].name.toUpperCase())+'<small>'+z * 100+' b.</small></b><i></i></div>';
-  signs += '<div class="sign" style="left:'+(X0 + 7 * ZW)+'px"><b>CÍL<small>700 b.</small></b><i></i></div>';
+  for (let z = 1; z < 7; z++) signs += '<div class="sign" style="left:'+(X0 + z * ZW)+'px"><b>'+esc(ZONES[z].name.toUpperCase())+'<small>'+z * STEP+' b.</small></b><i></i></div>';
+  signs += '<div class="sign" style="left:'+(X0 + 7 * ZW)+'px"><b>CÍL<small>'+7 * STEP+' b.</small></b><i></i></div>';
   $('near').innerHTML = '<svg width="'+LEN+'" height="'+NH+'" shape-rendering="crispEdges">'+n+'</svg>' + signs;
   fitSky();
 }
