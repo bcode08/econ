@@ -1,6 +1,6 @@
 /*
-  OTÁZKY PRO HRU „VÝSTUP“
-  ------------------------
+  OTÁZKY PRO HRU „ŽĎÁRILLION“
+  ---------------------------
   Každý den hra vybere 7 otázek z tohoto seznamu (když jich je víc než 7, střídají se podle data).
   Typy otázek:
 
@@ -9,72 +9,66 @@
      answer = pořadí správné možnosti (počítá se od 0).
 
   2) Napiš odpověď
-     { type: "text", q: "Text otázky", answers: ["inflace", "inflation"], explain: "..." }
+     { type: "text", q: "Text otázky", answers: ["odpověď", "jiná podoba odpovědi"], explain: "..." }
      answers = všechny přijatelné odpovědi. Velikost písmen a háčky/čárky se nekontrolují.
 
   3) Odhad čísla
-     { type: "number", q: "Text otázky", answer: 1776, tolerance: 5, unit: "", explain: "..." }
-     Přesně nebo do ±tolerance = plný počet bodů, dál od výsledku body ubývají (nula při 4× tolerance).
+     { type: "number", q: "Text otázky", answer: 1950, tolerance: 5, unit: "", explain: "..." }
+     Do ±tolerance = plný počet bodů, dál od výsledku body ubývají.
 
-  Níže jsou UKÁZKOVÉ otázky, nahraďte je vlastními.
+  Body za otázku: 50–100 za správnou odpověď (čím rychleji, tím víc), 0 za špatnou.
+  Podle bodů se vylíhne dinosaurus: 0 vejce · do 49 kompsognátus · 50+ velociraptor
+  · 65+ stegosaurus · 80+ triceratops · 90+ brachiosaurus · 98+ tyrannosaurus rex.
+
+  Níže jsou ZÁSTUPNÉ otázky (lorem ipsum), nahraďte je otázkami o naší škole.
 */
 window.QUESTIONS = [
   {
     type: "choice",
-    q: "Co je oportunitní náklad?",
-    options: [
-      "Hodnota nejlepší vzdané alternativy",
-      "Součet všech vzdaných alternativ",
-      "Cena, kterou za věc zaplatíš",
-      "Peníze, které už nevrátíš"
-    ],
+    q: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?",
+    options: ["Lorem ipsum", "Dolor sit", "Amet consectetur", "Adipiscing elit"],
     answer: 0,
-    explain: "Počítá se jen ta nejlepší možnost, kterou jsi kvůli své volbě vzdal."
+    explain: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
   },
   {
     type: "text",
-    q: "Jak se jmenuje dlouhodobý růst cenové hladiny?",
-    answers: ["inflace", "inflation"],
-    explain: "Inflace snižuje kupní sílu peněz: za stejnou korunu koupíš méně."
+    q: "Ut enim ad minim veniam, quis nostrud exercitation?",
+    answers: ["lorem", "lorem ipsum"],
+    explain: "Správná odpověď je „lorem“. Duis aute irure dolor in reprehenderit."
   },
   {
     type: "choice",
-    q: "Cena zboží vzroste, nic jiného se nezmění. Poptávané množství…",
-    options: ["klesne", "vzroste", "zůstane stejné", "nejdřív vzroste, pak klesne"],
-    answer: 0,
-    explain: "Zákon klesající poptávky: vyšší cena, menší poptávané množství."
+    q: "Excepteur sint occaecat cupidatat non proident?",
+    options: ["Sunt in culpa", "Qui officia", "Deserunt mollit", "Anim id est"],
+    answer: 2,
+    explain: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur."
   },
   {
     type: "number",
-    q: "Ve kterém roce vyšlo Bohatství národů Adama Smithe?",
-    answer: 1776,
+    q: "Quis autem vel eum iure reprehenderit, anno domini?",
+    answer: 1950,
     tolerance: 5,
     unit: "",
-    explain: "Rok 1776, stejný rok jako americká Deklarace nezávislosti."
+    explain: "Lorem ipsum: rok 1950. Neque porro quisquam est qui dolorem."
   },
   {
     type: "text",
-    q: "Jakou měnou se platí ve Spojeném království?",
-    answers: ["libra", "libra sterlinku", "libra šterlinků", "britska libra", "pound", "pound sterling", "gbp"],
-    explain: "Britská libra (GBP), nejstarší dosud používaná měna na světě."
+    q: "Nam libero tempore, cum soluta nobis est eligendi?",
+    answers: ["ipsum"],
+    explain: "Správná odpověď je „ipsum“. Temporibus autem quibusdam et aut officiis."
   },
   {
     type: "choice",
-    q: "Co měří HDP?",
-    options: [
-      "Hodnotu finálních statků a služeb vyrobených v zemi za rok",
-      "Všechny peníze v oběhu",
-      "Bohatství nejbohatších obyvatel",
-      "Rozdíl mezi vývozem a dovozem"
-    ],
-    answer: 0,
-    explain: "Hrubý domácí produkt sčítá jen finální produkci, aby se nic nepočítalo dvakrát."
+    q: "At vero eos et accusamus et iusto odio dignissimos?",
+    options: ["Ducimus qui", "Blanditiis", "Praesentium", "Voluptatum"],
+    answer: 1,
+    explain: "Similique sunt in culpa qui officia deserunt mollitia animi."
   },
   {
     type: "choice",
-    q: "Kdo v Česku určuje základní úrokovou sazbu?",
-    options: ["Česká národní banka", "Ministerstvo financí", "Vláda", "Komerční banky"],
-    answer: 0,
-    explain: "Měnovou politiku dělá nezávislá ČNB; jejím hlavním cílem je inflace kolem 2 %."
+    q: "Itaque earum rerum hic tenetur a sapiente delectus?",
+    options: ["Ut aut", "Reiciendis", "Voluptatibus", "Maiores alias"],
+    answer: 3,
+    explain: "Consequatur aut perferendis doloribus asperiores repellat."
   }
 ];
