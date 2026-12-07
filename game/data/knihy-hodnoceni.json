@@ -1,0 +1,4722 @@
+[
+{
+"k": "Karel Jaromír Erben: Kytice",
+"a": "Karel Jaromír Erben",
+"t": "Kytice",
+"n": 10267,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 25667.5,
+"p": 10
+},
+{
+"k": "Karin Lednická: Šikmý kostel",
+"a": "Karin Lednická",
+"t": "Šikmý kostel",
+"n": 8988,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 22470.0,
+"p": 10
+},
+{
+"k": "Kateřina Tučková: Žítkovské bohyně",
+"a": "Kateřina Tučková",
+"t": "Žítkovské bohyně",
+"n": 8167,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 20417.5,
+"p": 10
+},
+{
+"k": "Viktor Dyk: Krysař",
+"a": "Viktor Dyk",
+"t": "Krysař",
+"n": 7626,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 19065.0,
+"p": 10
+},
+{
+"k": "Karel Čapek: R.U.R.",
+"a": "Karel Čapek",
+"t": "R.U.R.",
+"n": 6549,
+"cz": true,
+"sec": "Drama 20. a 21. století",
+"s": 16372.5,
+"p": 10
+},
+{
+"k": "Karel Hynek Mácha: Máj",
+"a": "Karel Hynek Mácha",
+"t": "Máj",
+"n": 6510,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 16275.0,
+"p": 10
+},
+{
+"k": "George Orwell: 1984",
+"a": "George Orwell",
+"t": "1984",
+"n": 13205,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 13205,
+"p": 10
+},
+{
+"k": "Ladislav Fuks: Spalovač mrtvol",
+"a": "Ladislav Fuks",
+"t": "Spalovač mrtvol",
+"n": 5263,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 13157.5,
+"p": 10
+},
+{
+"k": "Karel Čapek: Válka s mloky",
+"a": "Karel Čapek",
+"t": "Válka s mloky",
+"n": 4871,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 12177.5,
+"p": 10
+},
+{
+"k": "Božena Němcová: Babička",
+"a": "Božena Němcová",
+"t": "Babička",
+"n": 4559,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 11397.5,
+"p": 10
+},
+{
+"k": "J. R. R. Tolkien: Pán prstenů",
+"a": "J. R. R. Tolkien",
+"t": "Pán prstenů",
+"n": 10123,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 10123,
+"p": 10
+},
+{
+"k": "Erich Maria Remarque: Na západní frontě klid",
+"a": "Erich Maria Remarque",
+"t": "Na západní frontě klid",
+"n": 9777,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 9777,
+"p": 10
+},
+{
+"k": "Milan Kundera: Nesnesitelná lehkost bytí",
+"a": "Milan Kundera",
+"t": "Nesnesitelná lehkost bytí",
+"n": 3905,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 9762.5,
+"p": 10
+},
+{
+"k": "Jane Austenová: Pýcha a předsudek",
+"a": "Jane Austenová",
+"t": "Pýcha a předsudek",
+"n": 8288,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 8288,
+"p": 10
+},
+{
+"k": "Jan Neruda: Povídky malostranské",
+"a": "Jan Neruda",
+"t": "Povídky malostranské",
+"n": 3174,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 7935.0,
+"p": 10
+},
+{
+"k": "Milan Kundera: Žert",
+"a": "Milan Kundera",
+"t": "Žert",
+"n": 3126,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 7815.0,
+"p": 10
+},
+{
+"k": "Václav Kaplický: Kladivo na čarodějnice",
+"a": "Václav Kaplický",
+"t": "Kladivo na čarodějnice",
+"n": 3098,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 7745.0,
+"p": 10
+},
+{
+"k": "Oscar Wilde: Obraz Doriana Graye",
+"a": "Oscar Wilde",
+"t": "Obraz Doriana Graye",
+"n": 7720,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 7720,
+"p": 10
+},
+{
+"k": "Alois a Vilém Mrštíkové: Maryša",
+"a": "Alois a Vilém Mrštíkové",
+"t": "Maryša",
+"n": 2844,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 7110.0,
+"p": 10
+},
+{
+"k": "Arnošt Lustig: Modlitba pro Kateřinu Horovitzovou",
+"a": "Arnošt Lustig",
+"t": "Modlitba pro Kateřinu Horovitzovou",
+"n": 2602,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 6505.0,
+"p": 10
+},
+{
+"k": "Milan Kundera: Směšné lásky",
+"a": "Milan Kundera",
+"t": "Směšné lásky",
+"n": 2430,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 6075.0,
+"p": 10
+},
+{
+"k": "William Shakespeare: Romeo a Julie",
+"a": "William Shakespeare",
+"t": "Romeo a Julie",
+"n": 6064,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 6064,
+"p": 10
+},
+{
+"k": "Emily Brontëová: Na Větrné hůrce",
+"a": "Emily Brontëová",
+"t": "Na Větrné hůrce",
+"n": 5525,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 5525,
+"p": 10
+},
+{
+"k": "Karel Čapek: Krakatit",
+"a": "Karel Čapek",
+"t": "Krakatit",
+"n": 2108,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 5270.0,
+"p": 10
+},
+{
+"k": "Bohumil Hrabal: Obsluhoval jsem anglického krále",
+"a": "Bohumil Hrabal",
+"t": "Obsluhoval jsem anglického krále",
+"n": 2086,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 5215.0,
+"p": 10
+},
+{
+"k": "Květa Legátová: Želary",
+"a": "Květa Legátová",
+"t": "Želary",
+"n": 2078,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 5195.0,
+"p": 10
+},
+{
+"k": "Haruki Murakami: Norské dřevo",
+"a": "Haruki Murakami",
+"t": "Norské dřevo",
+"n": 5181,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 5181,
+"p": 10
+},
+{
+"k": "Francis Scott Fitzgerald: Velký Gatsby",
+"a": "Francis Scott Fitzgerald",
+"t": "Velký Gatsby",
+"n": 5147,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 5147,
+"p": 10
+},
+{
+"k": "Ray Bradbury: 451° Fahrenheita",
+"a": "Ray Bradbury",
+"t": "451° Fahrenheita",
+"n": 4441,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 4441,
+"p": 10
+},
+{
+"k": "Jiří Hájíček: Selský baroko",
+"a": "Jiří Hájíček",
+"t": "Selský baroko",
+"n": 1761,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 4402.5,
+"p": 10
+},
+{
+"k": "Frank Herbert: Duna",
+"a": "Frank Herbert",
+"t": "Duna",
+"n": 4355,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 4355,
+"p": 10
+},
+{
+"k": "Umberto Eco: Jméno růže",
+"a": "Umberto Eco",
+"t": "Jméno růže",
+"n": 4324,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 4324,
+"p": 10
+},
+{
+"k": "Vladimir Nabokov: Lolita",
+"a": "Vladimir Nabokov",
+"t": "Lolita",
+"n": 4184,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 4184,
+"p": 10
+},
+{
+"k": "Bram Stoker: Dracula",
+"a": "Bram Stoker",
+"t": "Dracula",
+"n": 4057,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 4057,
+"p": 10
+},
+{
+"k": "William Shakespeare: Hamlet",
+"a": "William Shakespeare",
+"t": "Hamlet",
+"n": 4038,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 4038,
+"p": 10
+},
+{
+"k": "Jaroslav Hašek: Osudy dobrého vojáka Švejka za světové války",
+"a": "Jaroslav Hašek",
+"t": "Osudy dobrého vojáka Švejka za světové války",
+"n": 1584,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 3960.0,
+"p": 10
+},
+{
+"k": "Miroslav Hlaučo: Letnice",
+"a": "Miroslav Hlaučo",
+"t": "Letnice",
+"n": 1578,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 3945.0,
+"p": 10
+},
+{
+"k": "Jaroslav Havlíček: Petrolejové lampy",
+"a": "Jaroslav Havlíček",
+"t": "Petrolejové lampy",
+"n": 1538,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 3845.0,
+"p": 10
+},
+{
+"k": "Milan Kundera: Nesmrtelnost",
+"a": "Milan Kundera",
+"t": "Nesmrtelnost",
+"n": 1466,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 3665.0,
+"p": 10
+},
+{
+"k": "William Styron: Sophiina volba",
+"a": "William Styron",
+"t": "Sophiina volba",
+"n": 3569,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 3569,
+"p": 10
+},
+{
+"k": "Bianca Bellová: Jezero",
+"a": "Bianca Bellová",
+"t": "Jezero",
+"n": 1367,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 3417.5,
+"p": 10
+},
+{
+"k": "Michail Bulgakov: Mistr a Markétka",
+"a": "Michail Bulgakov",
+"t": "Mistr a Markétka",
+"n": 3364,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 3364,
+"p": 10
+},
+{
+"k": "Nikolaj Vasiljevič Gogol: Revizor",
+"a": "Nikolaj Vasiljevič Gogol",
+"t": "Revizor",
+"n": 3339,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 3339,
+"p": 10
+},
+{
+"k": "William Golding: Pán much",
+"a": "William Golding",
+"t": "Pán much",
+"n": 3321,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 3321,
+"p": 10
+},
+{
+"k": "Bohumil Hrabal: Příliš hlučná samota",
+"a": "Bohumil Hrabal",
+"t": "Příliš hlučná samota",
+"n": 1322,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 3305.0,
+"p": 10
+},
+{
+"k": "Cormac McCarthy: Cesta",
+"a": "Cormac McCarthy",
+"t": "Cesta",
+"n": 3300,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 3300,
+"p": 10
+},
+{
+"k": "Agatha Christie: Vražda v Orient expresu",
+"a": "Agatha Christie",
+"t": "Vražda v Orient expresu",
+"n": 3266,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 3266,
+"p": 10
+},
+{
+"k": "Ken Kesey: Vyhoďme ho z kola ven",
+"a": "Ken Kesey",
+"t": "Vyhoďme ho z kola ven",
+"n": 3264,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 3264,
+"p": 10
+},
+{
+"k": "Josef Škvorecký: Zbabělci",
+"a": "Josef Škvorecký",
+"t": "Zbabělci",
+"n": 1276,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 3190.0,
+"p": 10
+},
+{
+"k": "Vladislav Vančura: Markéta Lazarová",
+"a": "Vladislav Vančura",
+"t": "Markéta Lazarová",
+"n": 1275,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 3187.5,
+"p": 10
+},
+{
+"k": "Fjodor M. Dostojevskij: Zločin a trest",
+"a": "Fjodor M. Dostojevskij",
+"t": "Zločin a trest",
+"n": 3152,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 3152,
+"p": 10
+},
+{
+"k": "Jiří Wolker: Těžká hodina",
+"a": "Jiří Wolker",
+"t": "Těžká hodina",
+"n": 1209,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 3022.5,
+"p": 10
+},
+{
+"k": "Karel Čapek: Hordubal",
+"a": "Karel Čapek",
+"t": "Hordubal",
+"n": 1193,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 2982.5,
+"p": 10
+},
+{
+"k": "Haruki Murakami: Kafka na pobřeží",
+"a": "Haruki Murakami",
+"t": "Kafka na pobřeží",
+"n": 2815,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 2815,
+"p": 10
+},
+{
+"k": "Václav Hrabě: Blues pro bláznivou holku",
+"a": "Václav Hrabě",
+"t": "Blues pro bláznivou holku",
+"n": 1097,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 2742.5,
+"p": 10
+},
+{
+"k": "Albert Camus: Cizinec",
+"a": "Albert Camus",
+"t": "Cizinec",
+"n": 2738,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 2738,
+"p": 10
+},
+{
+"k": "Petr Bezruč: Slezské písně",
+"a": "Petr Bezruč",
+"t": "Slezské písně",
+"n": 1062,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 2655.0,
+"p": 10
+},
+{
+"k": "Johann Wolfgang Goethe: Utrpení mladého Werthera",
+"a": "Johann Wolfgang Goethe",
+"t": "Utrpení mladého Werthera",
+"n": 2607,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 2607,
+"p": 10
+},
+{
+"k": "Anthony Burgess: Mechanický pomeranč",
+"a": "Anthony Burgess",
+"t": "Mechanický pomeranč",
+"n": 2581,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 2581,
+"p": 10
+},
+{
+"k": "Karel Havlíček Borovský: Velké satiry",
+"a": "Karel Havlíček Borovský",
+"t": "Velké satiry",
+"n": 1027,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 2567.5,
+"p": 10
+},
+{
+"k": "Václav Havel: Vaňkovky (Audience + Vernisáž + Protest)",
+"a": "Václav Havel",
+"t": "Vaňkovky (Audience + Vernisáž + Protest)",
+"n": 1018,
+"cz": true,
+"sec": "Drama 20. a 21. století",
+"s": 2545.0,
+"p": 10
+},
+{
+"k": "Franz Kafka: Proces",
+"a": "Franz Kafka",
+"t": "Proces",
+"n": 2543,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 2543,
+"p": 10
+},
+{
+"k": "Gabriel García Márquez: Sto roků samoty",
+"a": "Gabriel García Márquez",
+"t": "Sto roků samoty",
+"n": 2514,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 2514,
+"p": 10
+},
+{
+"k": "Ivan Olbracht: Nikola Šuhaj loupežník",
+"a": "Ivan Olbracht",
+"t": "Nikola Šuhaj loupežník",
+"n": 992,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 2480.0,
+"p": 10
+},
+{
+"k": "Edgar Allan Poe: Jáma a kyvadlo",
+"a": "Edgar Allan Poe",
+"t": "Jáma a kyvadlo",
+"n": 2474,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 2474,
+"p": 10
+},
+{
+"k": "Jack Kerouac: Na cestě",
+"a": "Jack Kerouac",
+"t": "Na cestě",
+"n": 2427,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 2427,
+"p": 10
+},
+{
+"k": "Jan Drda: Němá barikáda",
+"a": "Jan Drda",
+"t": "Němá barikáda",
+"n": 966,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 2415.0,
+"p": 10
+},
+{
+"k": "John Steinbeck: Na východ od ráje",
+"a": "John Steinbeck",
+"t": "Na východ od ráje",
+"n": 2390,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 2390,
+"p": 10
+},
+{
+"k": "Daniel Defoe: Robinson Crusoe",
+"a": "Daniel Defoe",
+"t": "Robinson Crusoe",
+"n": 2373,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 2373,
+"p": 10
+},
+{
+"k": "Alexandr Sergejevič Puškin: Evžen Oněgin",
+"a": "Alexandr Sergejevič Puškin",
+"t": "Evžen Oněgin",
+"n": 2369,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 2369,
+"p": 10
+},
+{
+"k": "Lev Nikolajevič Tolstoj: Anna Karenina",
+"a": "Lev Nikolajevič Tolstoj",
+"t": "Anna Karenina",
+"n": 2363,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 2363,
+"p": 15
+},
+{
+"k": "Ladislav Fuks: Pan Theodor Mundstock",
+"a": "Ladislav Fuks",
+"t": "Pan Theodor Mundstock",
+"n": 927,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 2317.5,
+"p": 15
+},
+{
+"k": "Ladislav Klíma: Utrpení knížete Sternenhocha",
+"a": "Ladislav Klíma",
+"t": "Utrpení knížete Sternenhocha",
+"n": 925,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 2312.5,
+"p": 15
+},
+{
+"k": "Émile Zola: Zabiják",
+"a": "Émile Zola",
+"t": "Zabiják",
+"n": 2280,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 2280,
+"p": 15
+},
+{
+"k": "Miloš Urban: Sedmikostelí",
+"a": "Miloš Urban",
+"t": "Sedmikostelí",
+"n": 893,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 2232.5,
+"p": 15
+},
+{
+"k": "Gustave Flaubert: Paní Bovaryová",
+"a": "Gustave Flaubert",
+"t": "Paní Bovaryová",
+"n": 2230,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 2230,
+"p": 15
+},
+{
+"k": "Miloš Urban: Hastrman",
+"a": "Miloš Urban",
+"t": "Hastrman",
+"n": 872,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 2180.0,
+"p": 15
+},
+{
+"k": "Jan Amos Komenský: Labyrint světa a ráj srdce",
+"a": "Jan Amos Komenský",
+"t": "Labyrint světa a ráj srdce",
+"n": 845,
+"cz": true,
+"sec": "Do konce 18. století",
+"s": 2112.5,
+"p": 15
+},
+{
+"k": "Chuck Palahniuk: Klub rváčů",
+"a": "Chuck Palahniuk",
+"t": "Klub rváčů",
+"n": 2019,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 2019,
+"p": 15
+},
+{
+"k": "Arthur Conan Doyle: Studie v šarlatové + Dobrodružství Sherlocka Holmese",
+"a": "Arthur Conan Doyle",
+"t": "Studie v šarlatové + Dobrodružství Sherlocka Holmese",
+"n": 2000,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 2000,
+"p": 15
+},
+{
+"k": "Marek Torčík: Rozložíš paměť",
+"a": "Marek Torčík",
+"t": "Rozložíš paměť",
+"n": 795,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 1987.5,
+"p": 15
+},
+{
+"k": "Victor Hugo: Chrám Matky Boží v Paříži",
+"a": "Victor Hugo",
+"t": "Chrám Matky Boží v Paříži",
+"n": 1963,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 1963,
+"p": 15
+},
+{
+"k": "Aldous Huxley: Konec civilizace",
+"a": "Aldous Huxley",
+"t": "Konec civilizace",
+"n": 1957,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 1957,
+"p": 15
+},
+{
+"k": "Ernest Hemingway: Komu zvoní hrana",
+"a": "Ernest Hemingway",
+"t": "Komu zvoní hrana",
+"n": 1882,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 1882,
+"p": 15
+},
+{
+"k": "Isaac Asimov: Já, robot",
+"a": "Isaac Asimov",
+"t": "Já, robot",
+"n": 1859,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 1859,
+"p": 15
+},
+{
+"k": "Mary Shelleyová: Frankenstein",
+"a": "Mary Shelleyová",
+"t": "Frankenstein",
+"n": 1811,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 1811,
+"p": 15
+},
+{
+"k": "Arkadij a Boris Strugačtí: Piknik u cesty",
+"a": "Arkadij a Boris Strugačtí",
+"t": "Piknik u cesty",
+"n": 1775,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 1775,
+"p": 15
+},
+{
+"k": "Giovanni Boccaccio: Dekameron",
+"a": "Giovanni Boccaccio",
+"t": "Dekameron",
+"n": 1752,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 1752,
+"p": 15
+},
+{
+"k": "Isaac Asimov: Nadace",
+"a": "Isaac Asimov",
+"t": "Nadace",
+"n": 1694,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 1694,
+"p": 15
+},
+{
+"k": "Guy de Maupassant: Miláček",
+"a": "Guy de Maupassant",
+"t": "Miláček",
+"n": 1686,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 1686,
+"p": 15
+},
+{
+"k": "Václav Havel: Zahradní slavnost",
+"a": "Václav Havel",
+"t": "Zahradní slavnost",
+"n": 668,
+"cz": true,
+"sec": "Drama 20. a 21. století",
+"s": 1670.0,
+"p": 15
+},
+{
+"k": "Alexandr Solženicyn: Jeden den Ivana Děnisoviče",
+"a": "Alexandr Solženicyn",
+"t": "Jeden den Ivana Děnisoviče",
+"n": 1620,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 1620,
+"p": 15
+},
+{
+"k": "Jan Novák: Zatím dobrý",
+"a": "Jan Novák",
+"t": "Zatím dobrý",
+"n": 647,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 1617.5,
+"p": 15
+},
+{
+"k": "Jerzy Kosinski: Nabarvené ptáče",
+"a": "Jerzy Kosinski",
+"t": "Nabarvené ptáče",
+"n": 1600,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 1600,
+"p": 15
+},
+{
+"k": "Charles Baudelaire: Květy zla",
+"a": "Charles Baudelaire",
+"t": "Květy zla",
+"n": 1598,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 1598,
+"p": 15
+},
+{
+"k": "Jan Weiss: Dům o tisíci patrech",
+"a": "Jan Weiss",
+"t": "Dům o tisíci patrech",
+"n": 639,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 1597.5,
+"p": 15
+},
+{
+"k": "William Shakespeare: Zkrocení zlé ženy",
+"a": "William Shakespeare",
+"t": "Zkrocení zlé ženy",
+"n": 1587,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 1587,
+"p": 15
+},
+{
+"k": "Bernhard Schlink: Předčítač",
+"a": "Bernhard Schlink",
+"t": "Předčítač",
+"n": 1583,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 1583,
+"p": 15
+},
+{
+"k": "Franz Kafka: Zámek",
+"a": "Franz Kafka",
+"t": "Zámek",
+"n": 1577,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 1577,
+"p": 15
+},
+{
+"k": "Boris Vian: Pěna dní",
+"a": "Boris Vian",
+"t": "Pěna dní",
+"n": 1526,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 1526,
+"p": 15
+},
+{
+"k": "Milan Kundera: Kniha smíchu a zapomnění",
+"a": "Milan Kundera",
+"t": "Kniha smíchu a zapomnění",
+"n": 605,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 1512.5,
+"p": 15
+},
+{
+"k": "Miguel de Cervantes: Důmyslný rytíř Don Quijote de la Mancha",
+"a": "Miguel de Cervantes",
+"t": "Důmyslný rytíř Don Quijote de la Mancha",
+"n": 1500,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 1500,
+"p": 15
+},
+{
+"k": "Homér: Odysseia",
+"a": "Homér",
+"t": "Odysseia",
+"n": 1500,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 1500,
+"p": 15
+},
+{
+"k": "Julius Fučík: Reportáž psaná na oprátce",
+"a": "Julius Fučík",
+"t": "Reportáž psaná na oprátce",
+"n": 585,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 1462.5,
+"p": 15
+},
+{
+"k": "Michal Ajvaz: Druhé město",
+"a": "Michal Ajvaz",
+"t": "Druhé město",
+"n": 572,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 1430.0,
+"p": 15
+},
+{
+"k": "Samuel Beckett: Čekání na Godota",
+"a": "Samuel Beckett",
+"t": "Čekání na Godota",
+"n": 1418,
+"cz": false,
+"sec": "Drama 20. a 21. století",
+"s": 1418,
+"p": 15
+},
+{
+"k": "Ian McEwan: Pokání",
+"a": "Ian McEwan",
+"t": "Pokání",
+"n": 1395,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 1395,
+"p": 15
+},
+{
+"k": "William Shakespeare: Othello",
+"a": "William Shakespeare",
+"t": "Othello",
+"n": 1347,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 1347,
+"p": 15
+},
+{
+"k": "Fjodor M. Dostojevskij: Idiot",
+"a": "Fjodor M. Dostojevskij",
+"t": "Idiot",
+"n": 1340,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 1340,
+"p": 15
+},
+{
+"k": "Charles Bukowski: Všechny řitě světa i ta má",
+"a": "Charles Bukowski",
+"t": "Všechny řitě světa i ta má",
+"n": 1263,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 1263,
+"p": 15
+},
+{
+"k": "Philip K. Dick: Blade Runner",
+"a": "Philip K. Dick",
+"t": "Blade Runner",
+"n": 1242,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 1242,
+"p": 15
+},
+{
+"k": "William Shakespeare: Sen noci svatojánské",
+"a": "William Shakespeare",
+"t": "Sen noci svatojánské",
+"n": 1231,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 1231,
+"p": 15
+},
+{
+"k": "Honoré de Balzac: Otec Goriot",
+"a": "Honoré de Balzac",
+"t": "Otec Goriot",
+"n": 1227,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 1227,
+"p": 15
+},
+{
+"k": "Kurt Vonnegut: Jatka č. 5",
+"a": "Kurt Vonnegut",
+"t": "Jatka č. 5",
+"n": 1218,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 1218,
+"p": 15
+},
+{
+"k": "Jan Balabán: Možná že odcházíme",
+"a": "Jan Balabán",
+"t": "Možná že odcházíme",
+"n": 485,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 1212.5,
+"p": 15
+},
+{
+"k": "Karel Václav Rais: Kalibův zločin",
+"a": "Karel Václav Rais",
+"t": "Kalibův zločin",
+"n": 481,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 1202.5,
+"p": 15
+},
+{
+"k": "Homér: Ílias",
+"a": "Homér",
+"t": "Ílias",
+"n": 1200,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 1200,
+"p": 15
+},
+{
+"k": "Gabriel García Márquez: Kronika ohlášené smrti",
+"a": "Gabriel García Márquez",
+"t": "Kronika ohlášené smrti",
+"n": 1174,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 1174,
+"p": 15
+},
+{
+"k": "Kazuo Ishiguro: Neopouštěj mě",
+"a": "Kazuo Ishiguro",
+"t": "Neopouštěj mě",
+"n": 1132,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 1132,
+"p": 15
+},
+{
+"k": "Ivan Martin Jirous: Magorovy labutí písně",
+"a": "Ivan Martin Jirous",
+"t": "Magorovy labutí písně",
+"n": 442,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 1105.0,
+"p": 15
+},
+{
+"k": "Jarmila Glazarová: Vlčí jáma",
+"a": "Jarmila Glazarová",
+"t": "Vlčí jáma",
+"n": 421,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 1052.5,
+"p": 15
+},
+{
+"k": "Art Spiegelman: Maus",
+"a": "Art Spiegelman",
+"t": "Maus",
+"n": 1022,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 1022,
+"p": 15
+},
+{
+"k": "Fjodor M. Dostojevskij: Bratři Karamazovi",
+"a": "Fjodor M. Dostojevskij",
+"t": "Bratři Karamazovi",
+"n": 1015,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 1015,
+"p": 15
+},
+{
+"k": "Marek Šindelka: Mapa Anny",
+"a": "Marek Šindelka",
+"t": "Mapa Anny",
+"n": 405,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 1012.5,
+"p": 15
+},
+{
+"k": "František Gellner: Po nás ať přijde potopa!",
+"a": "František Gellner",
+"t": "Po nás ať přijde potopa!",
+"n": 400,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 1000.0,
+"p": 15
+},
+{
+"k": "Stendhal: Červený a černý",
+"a": "Stendhal",
+"t": "Červený a černý",
+"n": 993,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 993,
+"p": 15
+},
+{
+"k": "Jonathan Swift: Gulliverovy cesty",
+"a": "Jonathan Swift",
+"t": "Gulliverovy cesty",
+"n": 990,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 990,
+"p": 15
+},
+{
+"k": "Josef Čapek: Stín kapradiny",
+"a": "Josef Čapek",
+"t": "Stín kapradiny",
+"n": 395,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 987.5,
+"p": 15
+},
+{
+"k": "Hermann Hesse: Stepní vlk",
+"a": "Hermann Hesse",
+"t": "Stepní vlk",
+"n": 987,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 987,
+"p": 15
+},
+{
+"k": "Jáchym Topol: Anděl",
+"a": "Jáchym Topol",
+"t": "Anděl",
+"n": 387,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 967.5,
+"p": 15
+},
+{
+"k": "Virginia Woolfová: Paní Dallowayová",
+"a": "Virginia Woolfová",
+"t": "Paní Dallowayová",
+"n": 967,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 967,
+"p": 15
+},
+{
+"k": "Jaroslav Rudiš: Alois Nebel",
+"a": "Jaroslav Rudiš",
+"t": "Alois Nebel",
+"n": 376,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 940.0,
+"p": 15
+},
+{
+"k": "Sylvia Plathová: Pod skleněným zvonem",
+"a": "Sylvia Plathová",
+"t": "Pod skleněným zvonem",
+"n": 932,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 932,
+"p": 15
+},
+{
+"k": "Dante Alighieri: Peklo",
+"a": "Dante Alighieri",
+"t": "Peklo",
+"n": 900,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 900,
+"p": 15
+},
+{
+"k": ": Starý zákon",
+"a": "",
+"t": "Starý zákon",
+"n": 900,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 900,
+"p": 15
+},
+{
+"k": "William Shakespeare: Sonety",
+"a": "William Shakespeare",
+"t": "Sonety",
+"n": 899,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 899,
+"p": 15
+},
+{
+"k": "Jevgenij Zamjatin: My",
+"a": "Jevgenij Zamjatin",
+"t": "My",
+"n": 893,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 893,
+"p": 15
+},
+{
+"k": "Denis Diderot: Jeptiška",
+"a": "Denis Diderot",
+"t": "Jeptiška",
+"n": 883,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 883,
+"p": 15
+},
+{
+"k": "Matěj Hořava: Pálenka",
+"a": "Matěj Hořava",
+"t": "Pálenka",
+"n": 346,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 865.0,
+"p": 15
+},
+{
+"k": "Johann Wolfgang Goethe: Faust",
+"a": "Johann Wolfgang Goethe",
+"t": "Faust",
+"n": 855,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 855,
+"p": 15
+},
+{
+"k": "Michal Ajvaz: Lucemburská zahrada",
+"a": "Michal Ajvaz",
+"t": "Lucemburská zahrada",
+"n": 340,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 850.0,
+"p": 15
+},
+{
+"k": "Umberto Eco: Foucaultovo kyvadlo",
+"a": "Umberto Eco",
+"t": "Foucaultovo kyvadlo",
+"n": 848,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 848,
+"p": 15
+},
+{
+"k": "Patrik Ouředník: Europeana",
+"a": "Patrik Ouředník",
+"t": "Europeana",
+"n": 337,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 842.5,
+"p": 15
+},
+{
+"k": "Herman Melville: Bílá velryba",
+"a": "Herman Melville",
+"t": "Bílá velryba",
+"n": 833,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 833,
+"p": 15
+},
+{
+"k": "Josef Váchal: Krvavý román",
+"a": "Josef Váchal",
+"t": "Krvavý román",
+"n": 329,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 822.5,
+"p": 15
+},
+{
+"k": "Jáchym Topol: Sestra",
+"a": "Jáchym Topol",
+"t": "Sestra",
+"n": 325,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 812.5,
+"p": 15
+},
+{
+"k": "William Shakespeare: Macbeth",
+"a": "William Shakespeare",
+"t": "Macbeth",
+"n": 805,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 805,
+"p": 15
+},
+{
+"k": ": Epos o Gilgamešovi",
+"a": "",
+"t": "Epos o Gilgamešovi",
+"n": 792,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 792,
+"p": 15
+},
+{
+"k": "Charles Dickens: Nadějné vyhlídky",
+"a": "Charles Dickens",
+"t": "Nadějné vyhlídky",
+"n": 789,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 789,
+"p": 15
+},
+{
+"k": "Ludvík Vaculík: Sekyra",
+"a": "Ludvík Vaculík",
+"t": "Sekyra",
+"n": 315,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 787.5,
+"p": 15
+},
+{
+"k": "Sofoklés: Král Oidipus",
+"a": "Sofoklés",
+"t": "Král Oidipus",
+"n": 783,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 783,
+"p": 15
+},
+{
+"k": "Gustav Meyrink: Golem",
+"a": "Gustav Meyrink",
+"t": "Golem",
+"n": 767,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 767,
+"p": 15
+},
+{
+"k": "Umberto Eco: Pražský hřbitov",
+"a": "Umberto Eco",
+"t": "Pražský hřbitov",
+"n": 765,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 765,
+"p": 15
+},
+{
+"k": "Édouard Louis: Skoncovat s Eddym B.",
+"a": "Édouard Louis",
+"t": "Skoncovat s Eddym B.",
+"n": 764,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 764,
+"p": 15
+},
+{
+"k": "Boris Pasternak: Doktor Živago",
+"a": "Boris Pasternak",
+"t": "Doktor Živago",
+"n": 761,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 761,
+"p": 15
+},
+{
+"k": "Victor Hugo: Bídníci",
+"a": "Victor Hugo",
+"t": "Bídníci",
+"n": 756,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 756,
+"p": 15
+},
+{
+"k": "Sofoklés: Antigona",
+"a": "Sofoklés",
+"t": "Antigona",
+"n": 752,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 752,
+"p": 15
+},
+{
+"k": ": Rukopisy královédvorský a zelenohorský",
+"a": "",
+"t": "Rukopisy královédvorský a zelenohorský",
+"n": 300,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 750.0,
+"p": 15
+},
+{
+"k": "William Shakespeare: Kupec benátský",
+"a": "William Shakespeare",
+"t": "Kupec benátský",
+"n": 740,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 740,
+"p": 15
+},
+{
+"k": "Chimamanda Ngozi Adichieová: Amerikána",
+"a": "Chimamanda Ngozi Adichieová",
+"t": "Amerikána",
+"n": 730,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 730,
+"p": 15
+},
+{
+"k": "Irvine Welsh: Trainspotting",
+"a": "Irvine Welsh",
+"t": "Trainspotting",
+"n": 725,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 725,
+"p": 15
+},
+{
+"k": "Marek Šindelka, Vojtěch Mašek, Marek Pokorný: Svatá Barbora",
+"a": "Marek Šindelka, Vojtěch Mašek, Marek Pokorný",
+"t": "Svatá Barbora",
+"n": 287,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 717.5,
+"p": 15
+},
+{
+"k": "Thomas Mann: Smrt v Benátkách",
+"a": "Thomas Mann",
+"t": "Smrt v Benátkách",
+"n": 711,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 711,
+"p": 15
+},
+{
+"k": ": Nový zákon",
+"a": "",
+"t": "Nový zákon",
+"n": 700,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 700,
+"p": 15
+},
+{
+"k": "Alan Moore: Strážci",
+"a": "Alan Moore",
+"t": "Strážci",
+"n": 679,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 679,
+"p": 15
+},
+{
+"k": "Alois Jirásek: Temno",
+"a": "Alois Jirásek",
+"t": "Temno",
+"n": 271,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 677.5,
+"p": 30
+},
+{
+"k": "Choderlos de Laclos: Nebezpečné známosti",
+"a": "Choderlos de Laclos",
+"t": "Nebezpečné známosti",
+"n": 675,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 675,
+"p": 30
+},
+{
+"k": "Vladimír Páral: Soukromá vichřice",
+"a": "Vladimír Páral",
+"t": "Soukromá vichřice",
+"n": 269,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 672.5,
+"p": 30
+},
+{
+"k": "Albert Camus: Mor",
+"a": "Albert Camus",
+"t": "Mor",
+"n": 671,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 671,
+"p": 30
+},
+{
+"k": "Allen Ginsberg: Kvílení a jiné básně",
+"a": "Allen Ginsberg",
+"t": "Kvílení a jiné básně",
+"n": 670,
+"cz": false,
+"sec": "Poezie 20. a 21. století",
+"s": 670,
+"p": 30
+},
+{
+"k": "Vítězslav Nezval: Básně noci",
+"a": "Vítězslav Nezval",
+"t": "Básně noci",
+"n": 267,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 667.5,
+"p": 30
+},
+{
+"k": "Julius Zeyer: Tři legendy o krucifixu",
+"a": "Julius Zeyer",
+"t": "Tři legendy o krucifixu",
+"n": 266,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 665.0,
+"p": 30
+},
+{
+"k": "Jiří Krchovský: Básně",
+"a": "Jiří Krchovský",
+"t": "Básně",
+"n": 266,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 665.0,
+"p": 30
+},
+{
+"k": "William Gibson: Neuromancer",
+"a": "William Gibson",
+"t": "Neuromancer",
+"n": 664,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 664,
+"p": 30
+},
+{
+"k": "Tennessee Williams: Tramvaj do stanice Touha",
+"a": "Tennessee Williams",
+"t": "Tramvaj do stanice Touha",
+"n": 660,
+"cz": false,
+"sec": "Drama 20. a 21. století",
+"s": 660,
+"p": 30
+},
+{
+"k": "Kosmas: Kronika česká",
+"a": "Kosmas",
+"t": "Kronika česká",
+"n": 260,
+"cz": true,
+"sec": "Do konce 18. století",
+"s": 650.0,
+"p": 30
+},
+{
+"k": "Vítězslav Nezval: Valerie a týden divů",
+"a": "Vítězslav Nezval",
+"t": "Valerie a týden divů",
+"n": 258,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 645.0,
+"p": 30
+},
+{
+"k": "Bohumil Hrabal: Pábitelé",
+"a": "Bohumil Hrabal",
+"t": "Pábitelé",
+"n": 257,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 642.5,
+"p": 30
+},
+{
+"k": "Václav Havel: Odcházení",
+"a": "Václav Havel",
+"t": "Odcházení",
+"n": 253,
+"cz": true,
+"sec": "Drama 20. a 21. století",
+"s": 632.5,
+"p": 30
+},
+{
+"k": "Jaroslav Seifert: Na vlnách TSF",
+"a": "Jaroslav Seifert",
+"t": "Na vlnách TSF",
+"n": 250,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 625.0,
+"p": 30
+},
+{
+"k": "Anton Pavlovič Čechov: Racek",
+"a": "Anton Pavlovič Čechov",
+"t": "Racek",
+"n": 620,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 620,
+"p": 30
+},
+{
+"k": "Jean-Paul Sartre: Zeď",
+"a": "Jean-Paul Sartre",
+"t": "Zeď",
+"n": 618,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 618,
+"p": 30
+},
+{
+"k": "Laurent Binet: HhHH",
+"a": "Laurent Binet",
+"t": "HhHH",
+"n": 596,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 596,
+"p": 30
+},
+{
+"k": "Ludvík Vaculík: Český snář",
+"a": "Ludvík Vaculík",
+"t": "Český snář",
+"n": 238,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 595.0,
+"p": 30
+},
+{
+"k": "Anton Pavlovič Čechov: Višňový sad",
+"a": "Anton Pavlovič Čechov",
+"t": "Višňový sad",
+"n": 594,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 594,
+"p": 30
+},
+{
+"k": "Egon Bondy: Invalidní sourozenci",
+"a": "Egon Bondy",
+"t": "Invalidní sourozenci",
+"n": 235,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 587.5,
+"p": 30
+},
+{
+"k": "Franz Kafka: Amerika",
+"a": "Franz Kafka",
+"t": "Amerika",
+"n": 578,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 578,
+"p": 30
+},
+{
+"k": "Michel Houellebecq: Elementární částice",
+"a": "Michel Houellebecq",
+"t": "Elementární částice",
+"n": 570,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 570,
+"p": 30
+},
+{
+"k": "Gabriel García Márquez: O lásce a jiných běsech",
+"a": "Gabriel García Márquez",
+"t": "O lásce a jiných běsech",
+"n": 562,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 562,
+"p": 30
+},
+{
+"k": "Jáchym Topol: Kloktat dehet",
+"a": "Jáchym Topol",
+"t": "Kloktat dehet",
+"n": 223,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 557.5,
+"p": 30
+},
+{
+"k": "Voltaire: Candide",
+"a": "Voltaire",
+"t": "Candide",
+"n": 537,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 537,
+"p": 30
+},
+{
+"k": "Günter Grass: Plechový bubínek",
+"a": "Günter Grass",
+"t": "Plechový bubínek",
+"n": 536,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 536,
+"p": 30
+},
+{
+"k": "Friedrich Nietzsche: Tak pravil Zarathustra",
+"a": "Friedrich Nietzsche",
+"t": "Tak pravil Zarathustra",
+"n": 535,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 535,
+"p": 30
+},
+{
+"k": "Viktor Fischl: Dvorní šašci",
+"a": "Viktor Fischl",
+"t": "Dvorní šašci",
+"n": 214,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 535.0,
+"p": 30
+},
+{
+"k": ": Vita Caroli",
+"a": "",
+"t": "Vita Caroli",
+"n": 209,
+"cz": true,
+"sec": "Do konce 18. století",
+"s": 522.5,
+"p": 30
+},
+{
+"k": "William Shakespeare: Král Lear",
+"a": "William Shakespeare",
+"t": "Král Lear",
+"n": 520,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 520,
+"p": 30
+},
+{
+"k": "Cormac McCarthy: Krvavý poledník",
+"a": "Cormac McCarthy",
+"t": "Krvavý poledník",
+"n": 520,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 520,
+"p": 30
+},
+{
+"k": "Jáchym Topol: Miluju tě k zbláznění",
+"a": "Jáchym Topol",
+"t": "Miluju tě k zbláznění",
+"n": 207,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 517.5,
+"p": 30
+},
+{
+"k": "Eurípidés: Médeia",
+"a": "Eurípidés",
+"t": "Médeia",
+"n": 515,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 515,
+"p": 30
+},
+{
+"k": "Miloš Urban: Poslední tečka za Rukopisy",
+"a": "Miloš Urban",
+"t": "Poslední tečka za Rukopisy",
+"n": 206,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 515.0,
+"p": 30
+},
+{
+"k": "Ján Kollár: Slávy dcera",
+"a": "Ján Kollár",
+"t": "Slávy dcera",
+"n": 205,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 512.5,
+"p": 30
+},
+{
+"k": "Egon Hostovský: Cizinec hledá byt",
+"a": "Egon Hostovský",
+"t": "Cizinec hledá byt",
+"n": 205,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 512.5,
+"p": 30
+},
+{
+"k": "Jiří Weil: Život s hvězdou",
+"a": "Jiří Weil",
+"t": "Život s hvězdou",
+"n": 204,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 510.0,
+"p": 30
+},
+{
+"k": "Gabriela Preissová: Její pastorkyňa",
+"a": "Gabriela Preissová",
+"t": "Její pastorkyňa",
+"n": 203,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 507.5,
+"p": 30
+},
+{
+"k": "Marjane Satrapi: Persepolis",
+"a": "Marjane Satrapi",
+"t": "Persepolis",
+"n": 498,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 498,
+"p": 30
+},
+{
+"k": "Richard Brautigan: V melounovém cukru",
+"a": "Richard Brautigan",
+"t": "V melounovém cukru",
+"n": 482,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 482,
+"p": 30
+},
+{
+"k": "Henrik Ibsen: Nora",
+"a": "Henrik Ibsen",
+"t": "Nora",
+"n": 481,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 481,
+"p": 30
+},
+{
+"k": "Neil Gaiman: Sandman",
+"a": "Neil Gaiman",
+"t": "Sandman",
+"n": 481,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 481,
+"p": 30
+},
+{
+"k": "Fjodor M. Dostojevskij: Běsi",
+"a": "Fjodor M. Dostojevskij",
+"t": "Běsi",
+"n": 476,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 476,
+"p": 30
+},
+{
+"k": "Ladislav Fuks: Vévodkyně a kuchařka",
+"a": "Ladislav Fuks",
+"t": "Vévodkyně a kuchařka",
+"n": 188,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 470.0,
+"p": 30
+},
+{
+"k": "Karel Poláček: Okresní město",
+"a": "Karel Poláček",
+"t": "Okresní město",
+"n": 180,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 450.0,
+"p": 30
+},
+{
+"k": "Vladimír Holan: Noc s Hamletem",
+"a": "Vladimír Holan",
+"t": "Noc s Hamletem",
+"n": 179,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 447.5,
+"p": 30
+},
+{
+"k": "Raymond Chandler: Hluboký spánek",
+"a": "Raymond Chandler",
+"t": "Hluboký spánek",
+"n": 442,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 442,
+"p": 30
+},
+{
+"k": "Jiří Kolář: Prométheova játra",
+"a": "Jiří Kolář",
+"t": "Prométheova játra",
+"n": 175,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 437.5,
+"p": 30
+},
+{
+"k": "Ivan Landsmann: Pestré vrstvy",
+"a": "Ivan Landsmann",
+"t": "Pestré vrstvy",
+"n": 170,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 425.0,
+"p": 30
+},
+{
+"k": "Jaroslav Seifert: Morový sloup",
+"a": "Jaroslav Seifert",
+"t": "Morový sloup",
+"n": 169,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 422.5,
+"p": 30
+},
+{
+"k": "Michail Jurjevič Lermontov: Démon",
+"a": "Michail Jurjevič Lermontov",
+"t": "Démon",
+"n": 419,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 419,
+"p": 30
+},
+{
+"k": "Jakub Deml: Zapomenuté světlo",
+"a": "Jakub Deml",
+"t": "Zapomenuté světlo",
+"n": 163,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 407.5,
+"p": 30
+},
+{
+"k": "Bedřich Bridel: Co Bůh? Člověk?",
+"a": "Bedřich Bridel",
+"t": "Co Bůh? Člověk?",
+"n": 156,
+"cz": true,
+"sec": "Do konce 18. století",
+"s": 390.0,
+"p": 30
+},
+{
+"k": "František Halas: Kohout plaší smrt",
+"a": "František Halas",
+"t": "Kohout plaší smrt",
+"n": 152,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 380.0,
+"p": 30
+},
+{
+"k": "Virginia Woolfová: K majáku",
+"a": "Virginia Woolfová",
+"t": "K majáku",
+"n": 378,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 378,
+"p": 30
+},
+{
+"k": "Bianca Bellová: Neviditelný muž",
+"a": "Bianca Bellová",
+"t": "Neviditelný muž",
+"n": 151,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 377.5,
+"p": 30
+},
+{
+"k": "Anton Pavlovič Čechov: Tři sestry",
+"a": "Anton Pavlovič Čechov",
+"t": "Tři sestry",
+"n": 373,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 373,
+"p": 30
+},
+{
+"k": "Miloš Doležal: Jana bude brzy sbírat lipový květ",
+"a": "Miloš Doležal",
+"t": "Jana bude brzy sbírat lipový květ",
+"n": 149,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 372.5,
+"p": 30
+},
+{
+"k": "Marek Šindelka: Zůstaňte s námi",
+"a": "Marek Šindelka",
+"t": "Zůstaňte s námi",
+"n": 148,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 370.0,
+"p": 30
+},
+{
+"k": "Konstantin Biebl: S lodí, jež dováží čaj a kávu",
+"a": "Konstantin Biebl",
+"t": "S lodí, jež dováží čaj a kávu",
+"n": 147,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 367.5,
+"p": 30
+},
+{
+"k": "Ivan Wernisch: Zimohrádek",
+"a": "Ivan Wernisch",
+"t": "Zimohrádek",
+"n": 147,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 367.5,
+"p": 30
+},
+{
+"k": "Vladimir Sorokin: Den opričníka",
+"a": "Vladimir Sorokin",
+"t": "Den opričníka",
+"n": 365,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 365,
+"p": 30
+},
+{
+"k": "Michal Ajvaz: Cesta na jih",
+"a": "Michal Ajvaz",
+"t": "Cesta na jih",
+"n": 145,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 362.5,
+"p": 30
+},
+{
+"k": "Karel Hynek Mácha: Pouť krkonošská + Večer na Bezdězu",
+"a": "Karel Hynek Mácha",
+"t": "Pouť krkonošská + Večer na Bezdězu",
+"n": 144,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 360.0,
+"p": 30
+},
+{
+"k": "Frank Miller: Sin City",
+"a": "Frank Miller",
+"t": "Sin City",
+"n": 360,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 360,
+"p": 30
+},
+{
+"k": "Eugène Ionesco: Plešatá zpěvačka",
+"a": "Eugène Ionesco",
+"t": "Plešatá zpěvačka",
+"n": 352,
+"cz": false,
+"sec": "Drama 20. a 21. století",
+"s": 352,
+"p": 30
+},
+{
+"k": "Eugène Ionesco: Židle",
+"a": "Eugène Ionesco",
+"t": "Židle",
+"n": 352,
+"cz": false,
+"sec": "Drama 20. a 21. století",
+"s": 352,
+"p": 30
+},
+{
+"k": "Imre Kertész: Člověk bez osudu",
+"a": "Imre Kertész",
+"t": "Člověk bez osudu",
+"n": 346,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 346,
+"p": 30
+},
+{
+"k": "Joseph Conrad: Srdce temnoty",
+"a": "Joseph Conrad",
+"t": "Srdce temnoty",
+"n": 345,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 345,
+"p": 30
+},
+{
+"k": "Franz Kafka: Povídky",
+"a": "Franz Kafka",
+"t": "Povídky",
+"n": 345,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 345,
+"p": 30
+},
+{
+"k": "Alena Machoninová: Hella",
+"a": "Alena Machoninová",
+"t": "Hella",
+"n": 138,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 345.0,
+"p": 30
+},
+{
+"k": "Annie Ernaux: Roky",
+"a": "Annie Ernaux",
+"t": "Roky",
+"n": 338,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 338,
+"p": 30
+},
+{
+"k": "Edgar Lawrence Doctorow: Ragtime",
+"a": "Edgar Lawrence Doctorow",
+"t": "Ragtime",
+"n": 337,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 337,
+"p": 30
+},
+{
+"k": "Juan Díaz Canales: Blacksad",
+"a": "Juan Díaz Canales",
+"t": "Blacksad",
+"n": 334,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 334,
+"p": 30
+},
+{
+"k": "František Langer: Periferie",
+"a": "František Langer",
+"t": "Periferie",
+"n": 132,
+"cz": true,
+"sec": "Drama 20. a 21. století",
+"s": 330.0,
+"p": 30
+},
+{
+"k": "Edward Albee: Kdo se bojí Virginie Woolfové",
+"a": "Edward Albee",
+"t": "Kdo se bojí Virginie Woolfové",
+"n": 325,
+"cz": false,
+"sec": "Drama 20. a 21. století",
+"s": 325,
+"p": 30
+},
+{
+"k": "Jan Zahradníček: Znamení moci",
+"a": "Jan Zahradníček",
+"t": "Znamení moci",
+"n": 130,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 325.0,
+"p": 30
+},
+{
+"k": "Frank Miller: Batman: Návrat temného rytíře",
+"a": "Frank Miller",
+"t": "Batman: Návrat temného rytíře",
+"n": 325,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 325,
+"p": 30
+},
+{
+"k": "Marek Šindelka: Systémy něhy",
+"a": "Marek Šindelka",
+"t": "Systémy něhy",
+"n": 130,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 325.0,
+"p": 30
+},
+{
+"k": "Olga Tokarczuková: Běguni",
+"a": "Olga Tokarczuková",
+"t": "Běguni",
+"n": 318,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 318,
+"p": 30
+},
+{
+"k": "Olga Tokarczuková: Pravěk a jiné časy",
+"a": "Olga Tokarczuková",
+"t": "Pravěk a jiné časy",
+"n": 315,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 315,
+"p": 30
+},
+{
+"k": "Vladimír Körner: Písečná kosa",
+"a": "Vladimír Körner",
+"t": "Písečná kosa",
+"n": 125,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 312.5,
+"p": 30
+},
+{
+"k": "Jean-Paul Sartre: Nevolnost",
+"a": "Jean-Paul Sartre",
+"t": "Nevolnost",
+"n": 312,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 312,
+"p": 30
+},
+{
+"k": "John Fowles: Francouzova milenka",
+"a": "John Fowles",
+"t": "Francouzova milenka",
+"n": 310,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 310,
+"p": 30
+},
+{
+"k": "Friedrich Dürrenmatt: Návštěva staré dámy",
+"a": "Friedrich Dürrenmatt",
+"t": "Návštěva staré dámy",
+"n": 309,
+"cz": false,
+"sec": "Drama 20. a 21. století",
+"s": 309,
+"p": 30
+},
+{
+"k": ": Kristiánova legenda",
+"a": "",
+"t": "Kristiánova legenda",
+"n": 121,
+"cz": true,
+"sec": "Do konce 18. století",
+"s": 302.5,
+"p": 30
+},
+{
+"k": "Karel Matěj Čapek Chod: Kašpar Lén mstitel",
+"a": "Karel Matěj Čapek Chod",
+"t": "Kašpar Lén mstitel",
+"n": 120,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 300.0,
+"p": 30
+},
+{
+"k": "Nathaniel Hawthorne: Šarlatové písmeno",
+"a": "Nathaniel Hawthorne",
+"t": "Šarlatové písmeno",
+"n": 295,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 295,
+"p": 30
+},
+{
+"k": "Bohumil Hrabal: Vita nuova",
+"a": "Bohumil Hrabal",
+"t": "Vita nuova",
+"n": 118,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 295.0,
+"p": 30
+},
+{
+"k": "Jan Skácel: Kdo pije potmě víno",
+"a": "Jan Skácel",
+"t": "Kdo pije potmě víno",
+"n": 115,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 287.5,
+"p": 30
+},
+{
+"k": "Jan Zábrana: Celý život",
+"a": "Jan Zábrana",
+"t": "Celý život",
+"n": 115,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 287.5,
+"p": 30
+},
+{
+"k": "Bohumil Hrabal: Harlekýnovy miliony",
+"a": "Bohumil Hrabal",
+"t": "Harlekýnovy miliony",
+"n": 113,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 282.5,
+"p": 30
+},
+{
+"k": "Charles Dickens: David Copperfield",
+"a": "Charles Dickens",
+"t": "David Copperfield",
+"n": 281,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 281,
+"p": 30
+},
+{
+"k": ": Legenda o svaté Kateřině",
+"a": "",
+"t": "Legenda o svaté Kateřině",
+"n": 107,
+"cz": true,
+"sec": "Do konce 18. století",
+"s": 267.5,
+"p": 30
+},
+{
+"k": "Vladimír Holan: Bolest",
+"a": "Vladimír Holan",
+"t": "Bolest",
+"n": 104,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 260.0,
+"p": 30
+},
+{
+"k": "Osamu Dazai: Odepsaný",
+"a": "Osamu Dazai",
+"t": "Odepsaný",
+"n": 260,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 260,
+"p": 30
+},
+{
+"k": "Toni Morrisonová: Milovaná",
+"a": "Toni Morrisonová",
+"t": "Milovaná",
+"n": 256,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 256,
+"p": 30
+},
+{
+"k": "Zikmund Winter: Mistr Kampanus",
+"a": "Zikmund Winter",
+"t": "Mistr Kampanus",
+"n": 102,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 255.0,
+"p": 30
+},
+{
+"k": "Salman Rushdie: Děti půlnoci",
+"a": "Salman Rushdie",
+"t": "Děti půlnoci",
+"n": 254,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 254,
+"p": 30
+},
+{
+"k": "Josef Topol: Konec masopustu",
+"a": "Josef Topol",
+"t": "Konec masopustu",
+"n": 101,
+"cz": true,
+"sec": "Drama 20. a 21. století",
+"s": 252.5,
+"p": 30
+},
+{
+"k": "Josef Kainar: Nové mýty",
+"a": "Josef Kainar",
+"t": "Nové mýty",
+"n": 100,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 250.0,
+"p": 30
+},
+{
+"k": "Elfriede Jelineková: Pianistka",
+"a": "Elfriede Jelineková",
+"t": "Pianistka",
+"n": 250,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 250,
+"p": 30
+},
+{
+"k": "Walt Whitman: Stébla trávy",
+"a": "Walt Whitman",
+"t": "Stébla trávy",
+"n": 249,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 249,
+"p": 30
+},
+{
+"k": "Virginia Woolfová: Orlando",
+"a": "Virginia Woolfová",
+"t": "Orlando",
+"n": 249,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 249,
+"p": 30
+},
+{
+"k": "François Villon: Básně",
+"a": "François Villon",
+"t": "Básně",
+"n": 247,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 247,
+"p": 30
+},
+{
+"k": "John Fowles: Mág",
+"a": "John Fowles",
+"t": "Mág",
+"n": 247,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 247,
+"p": 30
+},
+{
+"k": "James Joyce: Dubliňané",
+"a": "James Joyce",
+"t": "Dubliňané",
+"n": 246,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 246,
+"p": 30
+},
+{
+"k": "Guillaume Apollinaire: Alkoholy",
+"a": "Guillaume Apollinaire",
+"t": "Alkoholy",
+"n": 244,
+"cz": false,
+"sec": "Poezie 20. a 21. století",
+"s": 244,
+"p": 30
+},
+{
+"k": "Molière: Misantrop",
+"a": "Molière",
+"t": "Misantrop",
+"n": 243,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 243,
+"p": 30
+},
+{
+"k": "Edgar Dutka: U útulku 5",
+"a": "Edgar Dutka",
+"t": "U útulku 5",
+"n": 96,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 240.0,
+"p": 30
+},
+{
+"k": "Egon Hostovský: Nezvěstný",
+"a": "Egon Hostovský",
+"t": "Nezvěstný",
+"n": 96,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 240.0,
+"p": 30
+},
+{
+"k": "Stefan Zweig: Svět včerejška",
+"a": "Stefan Zweig",
+"t": "Svět včerejška",
+"n": 238,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 238,
+"p": 30
+},
+{
+"k": "Čingiz Ajtmatov: Popraviště",
+"a": "Čingiz Ajtmatov",
+"t": "Popraviště",
+"n": 235,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 235,
+"p": 30
+},
+{
+"k": "Josef Jedlička: Kde život náš je v půli se svou poutí",
+"a": "Josef Jedlička",
+"t": "Kde život náš je v půli se svou poutí",
+"n": 93,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 232.5,
+"p": 30
+},
+{
+"k": "William Shakespeare: Bouře",
+"a": "William Shakespeare",
+"t": "Bouře",
+"n": 221,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 221,
+"p": 30
+},
+{
+"k": "James Joyce: Odysseus",
+"a": "James Joyce",
+"t": "Odysseus",
+"n": 221,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 221,
+"p": 30
+},
+{
+"k": "Christian Morgenstern: Šibeniční písně",
+"a": "Christian Morgenstern",
+"t": "Šibeniční písně",
+"n": 219,
+"cz": false,
+"sec": "Poezie 20. a 21. století",
+"s": 219,
+"p": 30
+},
+{
+"k": "Florian Illies: 1913: Léto jednoho století",
+"a": "Florian Illies",
+"t": "1913: Léto jednoho století",
+"n": 218,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 218,
+"p": 30
+},
+{
+"k": "Ernest Hemingway: Povídky",
+"a": "Ernest Hemingway",
+"t": "Povídky",
+"n": 215,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 215,
+"p": 30
+},
+{
+"k": "Ovidius: Proměny",
+"a": "Ovidius",
+"t": "Proměny",
+"n": 214,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 214,
+"p": 30
+},
+{
+"k": "Laurent Binet: Civilizace",
+"a": "Laurent Binet",
+"t": "Civilizace",
+"n": 206,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 206,
+"p": 30
+},
+{
+"k": "Sylvia Plathová: Ariel",
+"a": "Sylvia Plathová",
+"t": "Ariel",
+"n": 205,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 205,
+"p": 30
+},
+{
+"k": "Pavel Novotný: Babička",
+"a": "Pavel Novotný",
+"t": "Babička",
+"n": 81,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 202.5,
+"p": 30
+},
+{
+"k": "Michail Jurjevič Lermontov: Hrdina naší doby",
+"a": "Michail Jurjevič Lermontov",
+"t": "Hrdina naší doby",
+"n": 199,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 199,
+"p": 30
+},
+{
+"k": "Raymond Queneau: Zazi v metru",
+"a": "Raymond Queneau",
+"t": "Zazi v metru",
+"n": 197,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 197,
+"p": 60
+},
+{
+"k": "Nikolaj Vasiljevič Gogol: Petrohradské povídky",
+"a": "Nikolaj Vasiljevič Gogol",
+"t": "Petrohradské povídky",
+"n": 195,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 195,
+"p": 60
+},
+{
+"k": "Geoffrey Chaucer: Canterburské povídky",
+"a": "Geoffrey Chaucer",
+"t": "Canterburské povídky",
+"n": 194,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 194,
+"p": 60
+},
+{
+"k": "Petr Borkovec: Herbář k čemusi horšímu",
+"a": "Petr Borkovec",
+"t": "Herbář k čemusi horšímu",
+"n": 77,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 192.5,
+"p": 60
+},
+{
+"k": "Jan Skácel: Co zbylo z anděla",
+"a": "Jan Skácel",
+"t": "Co zbylo z anděla",
+"n": 77,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 192.5,
+"p": 60
+},
+{
+"k": "Bohuslav Reynek: Rty a zuby",
+"a": "Bohuslav Reynek",
+"t": "Rty a zuby",
+"n": 75,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 187.5,
+"p": 60
+},
+{
+"k": "Jiří Karásek ze Lvovic: Gotická duše",
+"a": "Jiří Karásek ze Lvovic",
+"t": "Gotická duše",
+"n": 74,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 185.0,
+"p": 60
+},
+{
+"k": "Petr Hruška: Spatřil jsem svou tvář",
+"a": "Petr Hruška",
+"t": "Spatřil jsem svou tvář",
+"n": 74,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 185.0,
+"p": 60
+},
+{
+"k": "Maryse Condé: Já Tituba, černá čarodějnice ze Salemu",
+"a": "Maryse Condé",
+"t": "Já Tituba, černá čarodějnice ze Salemu",
+"n": 185,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 185,
+"p": 60
+},
+{
+"k": ": Edda",
+"a": "",
+"t": "Edda",
+"n": 183,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 183,
+"p": 60
+},
+{
+"k": "Jakub Deml: Hrad smrti",
+"a": "Jakub Deml",
+"t": "Hrad smrti",
+"n": 73,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 182.5,
+"p": 60
+},
+{
+"k": ": Beowulf",
+"a": "",
+"t": "Beowulf",
+"n": 178,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 178,
+"p": 60
+},
+{
+"k": "Jiří Langer: Devět bran",
+"a": "Jiří Langer",
+"t": "Devět bran",
+"n": 71,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 177.5,
+"p": 60
+},
+{
+"k": ": Píseň o Rolandovi",
+"a": "",
+"t": "Píseň o Rolandovi",
+"n": 175,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 175,
+"p": 60
+},
+{
+"k": "Jakub Arbes: Romaneta",
+"a": "Jakub Arbes",
+"t": "Romaneta",
+"n": 70,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 175.0,
+"p": 60
+},
+{
+"k": "Petr Hruška: Darmata",
+"a": "Petr Hruška",
+"t": "Darmata",
+"n": 69,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 172.5,
+"p": 60
+},
+{
+"k": "Philip Roth: Lidská skvrna",
+"a": "Philip Roth",
+"t": "Lidská skvrna",
+"n": 172,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 172,
+"p": 60
+},
+{
+"k": "Martin Ryšavý: Vrač",
+"a": "Martin Ryšavý",
+"t": "Vrač",
+"n": 68,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 170.0,
+"p": 60
+},
+{
+"k": "Jiří Gruša: Dotazník aneb Modlitba za jedno město",
+"a": "Jiří Gruša",
+"t": "Dotazník aneb Modlitba za jedno město",
+"n": 67,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 167.5,
+"p": 60
+},
+{
+"k": "Annie Ernaux: Paměť dívky",
+"a": "Annie Ernaux",
+"t": "Paměť dívky",
+"n": 166,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 166,
+"p": 60
+},
+{
+"k": "Virginia Woolfová: Vlny",
+"a": "Virginia Woolfová",
+"t": "Vlny",
+"n": 165,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 165,
+"p": 60
+},
+{
+"k": "Jorge Luis Borges: Zrcadlo a maska",
+"a": "Jorge Luis Borges",
+"t": "Zrcadlo a maska",
+"n": 164,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 164,
+"p": 60
+},
+{
+"k": "Louis-Ferdinand Céline: Cesta do hlubin noci",
+"a": "Louis-Ferdinand Céline",
+"t": "Cesta do hlubin noci",
+"n": 163,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 163,
+"p": 60
+},
+{
+"k": "James Joyce: Portrét umělce v jinošském věku",
+"a": "James Joyce",
+"t": "Portrét umělce v jinošském věku",
+"n": 163,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 163,
+"p": 60
+},
+{
+"k": "Agota Kristofová: Velký sešit",
+"a": "Agota Kristofová",
+"t": "Velký sešit",
+"n": 162,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 162,
+"p": 60
+},
+{
+"k": "Richard Weiner: Škleb",
+"a": "Richard Weiner",
+"t": "Škleb",
+"n": 64,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 160.0,
+"p": 60
+},
+{
+"k": "Denis Diderot: Jakub fatalista",
+"a": "Denis Diderot",
+"t": "Jakub fatalista",
+"n": 152,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 152,
+"p": 60
+},
+{
+"k": "Thomas More: Utopia",
+"a": "Thomas More",
+"t": "Utopia",
+"n": 149,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 149,
+"p": 60
+},
+{
+"k": "Ivan Blatný: Melancholické procházky",
+"a": "Ivan Blatný",
+"t": "Melancholické procházky",
+"n": 58,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 145.0,
+"p": 60
+},
+{
+"k": "Sofoklés: Elektra",
+"a": "Sofoklés",
+"t": "Elektra",
+"n": 144,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 144,
+"p": 60
+},
+{
+"k": "Marco Polo: Milion",
+"a": "Marco Polo",
+"t": "Milion",
+"n": 143,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 143,
+"p": 60
+},
+{
+"k": "Italo Calvino: Když jedné zimní noci cestující",
+"a": "Italo Calvino",
+"t": "Když jedné zimní noci cestující",
+"n": 143,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 143,
+"p": 60
+},
+{
+"k": "Guy de Maupassant: Ďábel a jiné povídky",
+"a": "Guy de Maupassant",
+"t": "Ďábel a jiné povídky",
+"n": 142,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 142,
+"p": 60
+},
+{
+"k": "Italo Calvino: Neviditelná města",
+"a": "Italo Calvino",
+"t": "Neviditelná města",
+"n": 142,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 142,
+"p": 60
+},
+{
+"k": "Václav Havel: Pokoušení",
+"a": "Václav Havel",
+"t": "Pokoušení",
+"n": 56,
+"cz": true,
+"sec": "Drama 20. a 21. století",
+"s": 140.0,
+"p": 60
+},
+{
+"k": "Hermann Hesse: Hra se skleněnými perlami",
+"a": "Hermann Hesse",
+"t": "Hra se skleněnými perlami",
+"n": 140,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 140,
+"p": 60
+},
+{
+"k": "Petronius: Satyrikon",
+"a": "Petronius",
+"t": "Satyrikon",
+"n": 137,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 137,
+"p": 60
+},
+{
+"k": "Julian Barnes: Flaubertův papoušek",
+"a": "Julian Barnes",
+"t": "Flaubertův papoušek",
+"n": 136,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 136,
+"p": 60
+},
+{
+"k": "Jan Zahradníček: Jeřáby",
+"a": "Jan Zahradníček",
+"t": "Jeřáby",
+"n": 54,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 135.0,
+"p": 60
+},
+{
+"k": "Joseph Roth: Pochod Radeckého",
+"a": "Joseph Roth",
+"t": "Pochod Radeckého",
+"n": 135,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 135,
+"p": 60
+},
+{
+"k": "Alfred Kubin: Země snivců",
+"a": "Alfred Kubin",
+"t": "Země snivců",
+"n": 133,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 133,
+"p": 60
+},
+{
+"k": "Aldous Huxley: Ostrov",
+"a": "Aldous Huxley",
+"t": "Ostrov",
+"n": 132,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 132,
+"p": 60
+},
+{
+"k": "Thomas Stearns Eliot: Pustá země",
+"a": "Thomas Stearns Eliot",
+"t": "Pustá země",
+"n": 130,
+"cz": false,
+"sec": "Poezie 20. a 21. století",
+"s": 130,
+"p": 60
+},
+{
+"k": "Vítězslav Nezval: Žena v množném čísle",
+"a": "Vítězslav Nezval",
+"t": "Žena v množném čísle",
+"n": 52,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 130.0,
+"p": 60
+},
+{
+"k": "Gabriel García Márquez: Podzim patriarchy",
+"a": "Gabriel García Márquez",
+"t": "Podzim patriarchy",
+"n": 129,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 129,
+"p": 60
+},
+{
+"k": "Nikos Kazantzakis: Poslední pokušení",
+"a": "Nikos Kazantzakis",
+"t": "Poslední pokušení",
+"n": 128,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 128,
+"p": 60
+},
+{
+"k": "Margaret Atwoodová: Penelopiáda",
+"a": "Margaret Atwoodová",
+"t": "Penelopiáda",
+"n": 127,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 127,
+"p": 60
+},
+{
+"k": "Daniel Kehlmann: Tyll",
+"a": "Daniel Kehlmann",
+"t": "Tyll",
+"n": 127,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 127,
+"p": 60
+},
+{
+"k": "Bruno Schulz: Skořicové krámy",
+"a": "Bruno Schulz",
+"t": "Skořicové krámy",
+"n": 125,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 125,
+"p": 60
+},
+{
+"k": "Džian Baban, Vojtěch Mašek, Jiří Grus: Ve stínu šumavských hvozdů",
+"a": "Džian Baban, Vojtěch Mašek, Jiří Grus",
+"t": "Ve stínu šumavských hvozdů",
+"n": 50,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 125.0,
+"p": 60
+},
+{
+"k": "Zuzana Brabcová: Stropy",
+"a": "Zuzana Brabcová",
+"t": "Stropy",
+"n": 50,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 125.0,
+"p": 60
+},
+{
+"k": "Witold Gombrowicz: Kosmos",
+"a": "Witold Gombrowicz",
+"t": "Kosmos",
+"n": 122,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 122,
+"p": 60
+},
+{
+"k": "Daniel Kehlmann: Vyměřování světa",
+"a": "Daniel Kehlmann",
+"t": "Vyměřování světa",
+"n": 119,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 119,
+"p": 60
+},
+{
+"k": "Jan Čep: Dvojí domov",
+"a": "Jan Čep",
+"t": "Dvojí domov",
+"n": 47,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 117.5,
+"p": 60
+},
+{
+"k": "Salman Rushdie: Hanba",
+"a": "Salman Rushdie",
+"t": "Hanba",
+"n": 117,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 117,
+"p": 60
+},
+{
+"k": "Angela Carterová: Krvavá komnata",
+"a": "Angela Carterová",
+"t": "Krvavá komnata",
+"n": 116,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 116,
+"p": 60
+},
+{
+"k": "August Strindberg: Slečna Julie",
+"a": "August Strindberg",
+"t": "Slečna Julie",
+"n": 113,
+"cz": false,
+"sec": "Drama 20. a 21. století",
+"s": 113,
+"p": 60
+},
+{
+"k": "Pavel Novotný: Dědek",
+"a": "Pavel Novotný",
+"t": "Dědek",
+"n": 45,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 112.5,
+"p": 60
+},
+{
+"k": "Jan Hanč: Události",
+"a": "Jan Hanč",
+"t": "Události",
+"n": 45,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 112.5,
+"p": 60
+},
+{
+"k": "Georgi Gospodinov: Časokryt",
+"a": "Georgi Gospodinov",
+"t": "Časokryt",
+"n": 110,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 110,
+"p": 60
+},
+{
+"k": "Marcel Proust: Swannova láska",
+"a": "Marcel Proust",
+"t": "Swannova láska",
+"n": 109,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 109,
+"p": 60
+},
+{
+"k": "Herta Müllerová: Rozhoupaný dech",
+"a": "Herta Müllerová",
+"t": "Rozhoupaný dech",
+"n": 108,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 108,
+"p": 60
+},
+{
+"k": "Václav Havel: Ztížená možnost soustředění",
+"a": "Václav Havel",
+"t": "Ztížená možnost soustředění",
+"n": 43,
+"cz": true,
+"sec": "Drama 20. a 21. století",
+"s": 107.5,
+"p": 60
+},
+{
+"k": "Aischylos: Oresteia",
+"a": "Aischylos",
+"t": "Oresteia",
+"n": 106,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 106,
+"p": 60
+},
+{
+"k": "Witold Gombrowicz: Ferdydurke",
+"a": "Witold Gombrowicz",
+"t": "Ferdydurke",
+"n": 102,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 102,
+"p": 60
+},
+{
+"k": "Fernando Pessoa: Kniha neklidu",
+"a": "Fernando Pessoa",
+"t": "Kniha neklidu",
+"n": 102,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 102,
+"p": 60
+},
+{
+"k": "Vergilius: Aeneis",
+"a": "Vergilius",
+"t": "Aeneis",
+"n": 101,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 101,
+"p": 60
+},
+{
+"k": "Alfred Jarry: Ubu králem",
+"a": "Alfred Jarry",
+"t": "Ubu králem",
+"n": 100,
+"cz": false,
+"sec": "Drama 20. a 21. století",
+"s": 100,
+"p": 60
+},
+{
+"k": "Apuleius: Proměny aneb Zlatý osel",
+"a": "Apuleius",
+"t": "Proměny aneb Zlatý osel",
+"n": 99,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 99,
+"p": 60
+},
+{
+"k": "Henrik Ibsen: Divoká kachna",
+"a": "Henrik Ibsen",
+"t": "Divoká kachna",
+"n": 97,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 97,
+"p": 60
+},
+{
+"k": "Orhan Pamuk: Istanbul",
+"a": "Orhan Pamuk",
+"t": "Istanbul",
+"n": 93,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 93,
+"p": 60
+},
+{
+"k": "Bohumila Grögrová: Rukopis",
+"a": "Bohumila Grögrová",
+"t": "Rukopis",
+"n": 37,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 92.5,
+"p": 60
+},
+{
+"k": "Arthur Rimbaud: Sezóna v pekle",
+"a": "Arthur Rimbaud",
+"t": "Sezóna v pekle",
+"n": 91,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 91,
+"p": 60
+},
+{
+"k": "Isaak Babel: Rudá jízda",
+"a": "Isaak Babel",
+"t": "Rudá jízda",
+"n": 91,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 91,
+"p": 60
+},
+{
+"k": "Flann O'Brien: Třetí strážník",
+"a": "Flann O'Brien",
+"t": "Třetí strážník",
+"n": 89,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 89,
+"p": 60
+},
+{
+"k": "Ivan Martin Jirous: Okuje",
+"a": "Ivan Martin Jirous",
+"t": "Okuje",
+"n": 35,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 87.5,
+"p": 60
+},
+{
+"k": "Salman Rushdie: Dva roky, osm měsíců a osmadvacet nocí",
+"a": "Salman Rushdie",
+"t": "Dva roky, osm měsíců a osmadvacet nocí",
+"n": 87,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 87,
+"p": 60
+},
+{
+"k": "Vladimir Sorokin: Třicátá Marinina láska",
+"a": "Vladimir Sorokin",
+"t": "Třicátá Marinina láska",
+"n": 87,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 87,
+"p": 60
+},
+{
+"k": "Julian Barnes: Žádný důvod k obavám",
+"a": "Julian Barnes",
+"t": "Žádný důvod k obavám",
+"n": 86,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 86,
+"p": 60
+},
+{
+"k": "Julio Cortázar: Nebe, peklo, ráj",
+"a": "Julio Cortázar",
+"t": "Nebe, peklo, ráj",
+"n": 85,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 85,
+"p": 60
+},
+{
+"k": "Daniela Hodrová: Trýznivé město",
+"a": "Daniela Hodrová",
+"t": "Trýznivé město",
+"n": 34,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 85.0,
+"p": 60
+},
+{
+"k": "Robert Musil: Muž bez vlastností",
+"a": "Robert Musil",
+"t": "Muž bez vlastností",
+"n": 84,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 84,
+"p": 60
+},
+{
+"k": "Pedro Calderón de la Barca: Život je sen",
+"a": "Pedro Calderón de la Barca",
+"t": "Život je sen",
+"n": 83,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 83,
+"p": 60
+},
+{
+"k": "E. T. A. Hoffmann: Ďáblův elixír",
+"a": "E. T. A. Hoffmann",
+"t": "Ďáblův elixír",
+"n": 83,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 83,
+"p": 60
+},
+{
+"k": "Szilárd Borbély: Nemajetní",
+"a": "Szilárd Borbély",
+"t": "Nemajetní",
+"n": 82,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 82,
+"p": 60
+},
+{
+"k": "Witold Gombrowicz: Pornografie",
+"a": "Witold Gombrowicz",
+"t": "Pornografie",
+"n": 81,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 81,
+"p": 60
+},
+{
+"k": "Luigi Pirandello: Šest postav hledá autora",
+"a": "Luigi Pirandello",
+"t": "Šest postav hledá autora",
+"n": 80,
+"cz": false,
+"sec": "Drama 20. a 21. století",
+"s": 80,
+"p": 60
+},
+{
+"k": "Joris Karl Huysmans: Naruby",
+"a": "Joris Karl Huysmans",
+"t": "Naruby",
+"n": 79,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 79,
+"p": 60
+},
+{
+"k": "Eugene O'Neill: Cesta dlouhým dnem do noci",
+"a": "Eugene O'Neill",
+"t": "Cesta dlouhým dnem do noci",
+"n": 79,
+"cz": false,
+"sec": "Drama 20. a 21. století",
+"s": 79,
+"p": 60
+},
+{
+"k": "Thomas Bernhard: Mýcení",
+"a": "Thomas Bernhard",
+"t": "Mýcení",
+"n": 79,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 79,
+"p": 60
+},
+{
+"k": "Sylvie Richterová: Každá věc ať dospěje na své místo",
+"a": "Sylvie Richterová",
+"t": "Každá věc ať dospěje na své místo",
+"n": 31,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 77.5,
+"p": 60
+},
+{
+"k": ": Píseň o Nibelunzích",
+"a": "",
+"t": "Píseň o Nibelunzích",
+"n": 77,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 77,
+"p": 60
+},
+{
+"k": "Nathanael West: Den kobylek",
+"a": "Nathanael West",
+"t": "Den kobylek",
+"n": 76,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 76,
+"p": 60
+},
+{
+"k": "Laurence Sterne: Tristram Shandy",
+"a": "Laurence Sterne",
+"t": "Tristram Shandy",
+"n": 75,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 75,
+"p": 60
+},
+{
+"k": "Mathias Enard: Ulice zlodějů",
+"a": "Mathias Enard",
+"t": "Ulice zlodějů",
+"n": 74,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 74,
+"p": 60
+},
+{
+"k": "Elsa Morante: Arturův ostrov",
+"a": "Elsa Morante",
+"t": "Arturův ostrov",
+"n": 74,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 74,
+"p": 60
+},
+{
+"k": "François Rabelais: Gargantua a Pantagruel",
+"a": "François Rabelais",
+"t": "Gargantua a Pantagruel",
+"n": 73,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 73,
+"p": 60
+},
+{
+"k": "Pavel Kolmačka: Moře",
+"a": "Pavel Kolmačka",
+"t": "Moře",
+"n": 29,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 72.5,
+"p": 60
+},
+{
+"k": "William Faulkner: Absolone, Absolone",
+"a": "William Faulkner",
+"t": "Absolone, Absolone",
+"n": 71,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 71,
+"p": 60
+},
+{
+"k": "Mario Vargas Llosa: Vypravěč",
+"a": "Mario Vargas Llosa",
+"t": "Vypravěč",
+"n": 71,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 71,
+"p": 60
+},
+{
+"k": "Karel Hlaváček: Hrál kdosi na hoboj",
+"a": "Karel Hlaváček",
+"t": "Hrál kdosi na hoboj",
+"n": 28,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 70.0,
+"p": 85
+},
+{
+"k": "Lawrence Ferlinghetti: Lunapark v hlavě",
+"a": "Lawrence Ferlinghetti",
+"t": "Lunapark v hlavě",
+"n": 70,
+"cz": false,
+"sec": "Poezie 20. a 21. století",
+"s": 70,
+"p": 85
+},
+{
+"k": "Kámel Daúd: Meursault, přešetření",
+"a": "Kámel Daúd",
+"t": "Meursault, přešetření",
+"n": 67,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 67,
+"p": 85
+},
+{
+"k": "Lawrence Durrell: Alexandrijský kvartet",
+"a": "Lawrence Durrell",
+"t": "Alexandrijský kvartet",
+"n": 66,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 66,
+"p": 85
+},
+{
+"k": "Karel Šiktanc: Tanec smrti",
+"a": "Karel Šiktanc",
+"t": "Tanec smrti",
+"n": 26,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 65.0,
+"p": 85
+},
+{
+"k": "Paul Auster: Newyorská trilogie",
+"a": "Paul Auster",
+"t": "Newyorská trilogie",
+"n": 65,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 65,
+"p": 85
+},
+{
+"k": "Milorad Pavić: Chazarský slovník",
+"a": "Milorad Pavić",
+"t": "Chazarský slovník",
+"n": 65,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 65,
+"p": 85
+},
+{
+"k": "Alexandr Sergejevič Puškin: Měděný jezdec",
+"a": "Alexandr Sergejevič Puškin",
+"t": "Měděný jezdec",
+"n": 63,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 63,
+"p": 85
+},
+{
+"k": "Graham Swift: Země vod",
+"a": "Graham Swift",
+"t": "Země vod",
+"n": 63,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 63,
+"p": 85
+},
+{
+"k": "Věra Linhartová: Prostor k rozlišení",
+"a": "Věra Linhartová",
+"t": "Prostor k rozlišení",
+"n": 25,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 62.5,
+"p": 85
+},
+{
+"k": "Jean-Paul Sartre: S vyloučením veřejnosti",
+"a": "Jean-Paul Sartre",
+"t": "S vyloučením veřejnosti",
+"n": 60,
+"cz": false,
+"sec": "Drama 20. a 21. století",
+"s": 60,
+"p": 85
+},
+{
+"k": "Alžběta Stančáková: Čačak",
+"a": "Alžběta Stančáková",
+"t": "Čačak",
+"n": 24,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 60.0,
+"p": 85
+},
+{
+"k": "Karel Poláček: Povídky pana Kočkodana",
+"a": "Karel Poláček",
+"t": "Povídky pana Kočkodana",
+"n": 24,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 60.0,
+"p": 85
+},
+{
+"k": "Samuel Coleridge: Píseň o starém námořníkovi",
+"a": "Samuel Coleridge",
+"t": "Píseň o starém námořníkovi",
+"n": 58,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 58,
+"p": 85
+},
+{
+"k": "Karel Klostermann: Vánice",
+"a": "Karel Klostermann",
+"t": "Vánice",
+"n": 23,
+"cz": true,
+"sec": "Česká literatura od preromantismu do konce 19. století",
+"s": 57.5,
+"p": 85
+},
+{
+"k": "Michel de Montaigne: Eseje",
+"a": "Michel de Montaigne",
+"t": "Eseje",
+"n": 57,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 57,
+"p": 85
+},
+{
+"k": "Tamás Jónás: Tatitatitati",
+"a": "Tamás Jónás",
+"t": "Tatitatitati",
+"n": 57,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 57,
+"p": 85
+},
+{
+"k": "Andrej Platonov: Čevengur",
+"a": "Andrej Platonov",
+"t": "Čevengur",
+"n": 57,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 57,
+"p": 85
+},
+{
+"k": "H. J. Ch. Grimmelshausen: Dobrodružný Simplicius Simplicissimus",
+"a": "H. J. Ch. Grimmelshausen",
+"t": "Dobrodružný Simplicius Simplicissimus",
+"n": 56,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 56,
+"p": 85
+},
+{
+"k": "Georges Perec: Život návod k použití",
+"a": "Georges Perec",
+"t": "Život návod k použití",
+"n": 56,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 56,
+"p": 85
+},
+{
+"k": "Jiří Orten: Knihy veršů",
+"a": "Jiří Orten",
+"t": "Knihy veršů",
+"n": 22,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 55.0,
+"p": 85
+},
+{
+"k": "Angela Carterová: Noci v cirkuse",
+"a": "Angela Carterová",
+"t": "Noci v cirkuse",
+"n": 55,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 55,
+"p": 85
+},
+{
+"k": "Percy Bysshe Shelley: Odpoutaný Prométheus",
+"a": "Percy Bysshe Shelley",
+"t": "Odpoutaný Prométheus",
+"n": 53,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 53,
+"p": 85
+},
+{
+"k": "Thomas Bernhard: Wittgensteinův synovec",
+"a": "Thomas Bernhard",
+"t": "Wittgensteinův synovec",
+"n": 52,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 52,
+"p": 85
+},
+{
+"k": ": Česká středověká lyrika",
+"a": "",
+"t": "Česká středověká lyrika",
+"n": 20,
+"cz": true,
+"sec": "Do konce 18. století",
+"s": 50.0,
+"p": 85
+},
+{
+"k": "Michel Tournier: Král duchů",
+"a": "Michel Tournier",
+"t": "Král duchů",
+"n": 50,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 50,
+"p": 85
+},
+{
+"k": "Oliver Hilmes: Berlín 1936",
+"a": "Oliver Hilmes",
+"t": "Berlín 1936",
+"n": 49,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 49,
+"p": 85
+},
+{
+"k": "W. G. Sebald: Saturnovy prstence",
+"a": "W. G. Sebald",
+"t": "Saturnovy prstence",
+"n": 48,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 48,
+"p": 85
+},
+{
+"k": "Alena Machoninová: Co myslíš, co vidí",
+"a": "Alena Machoninová",
+"t": "Co myslíš, co vidí",
+"n": 19,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 47.5,
+"p": 85
+},
+{
+"k": "Vladimír Macura: Ten, který bude",
+"a": "Vladimír Macura",
+"t": "Ten, který bude",
+"n": 19,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 47.5,
+"p": 85
+},
+{
+"k": "Jean-Paul Sartre: Mouchy",
+"a": "Jean-Paul Sartre",
+"t": "Mouchy",
+"n": 46,
+"cz": false,
+"sec": "Drama 20. a 21. století",
+"s": 46,
+"p": 85
+},
+{
+"k": "Petr Zelenka: Příběhy obyčejného šílenství",
+"a": "Petr Zelenka",
+"t": "Příběhy obyčejného šílenství",
+"n": 18,
+"cz": true,
+"sec": "Drama 20. a 21. století",
+"s": 45.0,
+"p": 85
+},
+{
+"k": "Zbyněk Hejda: Valse melancolique",
+"a": "Zbyněk Hejda",
+"t": "Valse melancolique",
+"n": 18,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 45.0,
+"p": 85
+},
+{
+"k": "Pavel Novotný: Mistr",
+"a": "Pavel Novotný",
+"t": "Mistr",
+"n": 18,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 45.0,
+"p": 85
+},
+{
+"k": "Libuše Moníková: Fasáda",
+"a": "Libuše Moníková",
+"t": "Fasáda",
+"n": 18,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 45.0,
+"p": 85
+},
+{
+"k": ": Navštívení krásy",
+"a": "",
+"t": "Navštívení krásy",
+"n": 44,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 44,
+"p": 85
+},
+{
+"k": "Petr Borkovec: Polní práce",
+"a": "Petr Borkovec",
+"t": "Polní práce",
+"n": 17,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 42.5,
+"p": 85
+},
+{
+"k": "Ivan Matoušek: Oslava",
+"a": "Ivan Matoušek",
+"t": "Oslava",
+"n": 17,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 42.5,
+"p": 85
+},
+{
+"k": ": Kéž hoří popel můj",
+"a": "",
+"t": "Kéž hoří popel můj",
+"n": 16,
+"cz": true,
+"sec": "Do konce 18. století",
+"s": 40.0,
+"p": 85
+},
+{
+"k": "Thomas Malory: Artušova smrt",
+"a": "Thomas Malory",
+"t": "Artušova smrt",
+"n": 40,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 40,
+"p": 85
+},
+{
+"k": ": Sir Gawain a Zelený rytíř",
+"a": "",
+"t": "Sir Gawain a Zelený rytíř",
+"n": 40,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 40,
+"p": 85
+},
+{
+"k": "Ahmed Saadawi: Frankenstein z Bagdádu",
+"a": "Ahmed Saadawi",
+"t": "Frankenstein z Bagdádu",
+"n": 40,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 40,
+"p": 85
+},
+{
+"k": "Emily Dickinsonová: A básníkem být nechci",
+"a": "Emily Dickinsonová",
+"t": "A básníkem být nechci",
+"n": 39,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 39,
+"p": 85
+},
+{
+"k": "Alain Robbe-Grillet: Gumy",
+"a": "Alain Robbe-Grillet",
+"t": "Gumy",
+"n": 39,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 39,
+"p": 85
+},
+{
+"k": "Claudio Magris: Dunaj",
+"a": "Claudio Magris",
+"t": "Dunaj",
+"n": 38,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 38,
+"p": 85
+},
+{
+"k": ": Malý svět jest člověk?",
+"a": "",
+"t": "Malý svět jest člověk?",
+"n": 15,
+"cz": true,
+"sec": "Do konce 18. století",
+"s": 37.5,
+"p": 85
+},
+{
+"k": "Milan Děžinský: Slovník noci",
+"a": "Milan Děžinský",
+"t": "Slovník noci",
+"n": 15,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 37.5,
+"p": 85
+},
+{
+"k": "Václav Jamek: Kalendář pro tento rok a pro všechny roky příští",
+"a": "Václav Jamek",
+"t": "Kalendář pro tento rok a pro všechny roky příští",
+"n": 15,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 37.5,
+"p": 85
+},
+{
+"k": ": Píseň o Cidovi",
+"a": "",
+"t": "Píseň o Cidovi",
+"n": 37,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 37,
+"p": 85
+},
+{
+"k": "Pál Závada: Jadvižin polštář",
+"a": "Pál Závada",
+"t": "Jadvižin polštář",
+"n": 37,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 37,
+"p": 85
+},
+{
+"k": "Paul Verlaine: Slova na strunách",
+"a": "Paul Verlaine",
+"t": "Slova na strunách",
+"n": 36,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 36,
+"p": 85
+},
+{
+"k": "Ivan Wernisch: Zapadlo slunce za dnem",
+"a": "Ivan Wernisch",
+"t": "Zapadlo slunce za dnem",
+"n": 14,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 35.0,
+"p": 85
+},
+{
+"k": "Salman Rushdie: Quijote",
+"a": "Salman Rushdie",
+"t": "Quijote",
+"n": 35,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 35,
+"p": 85
+},
+{
+"k": "Ingeborg Bachmannová: Malina",
+"a": "Ingeborg Bachmannová",
+"t": "Malina",
+"n": 33,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 33,
+"p": 85
+},
+{
+"k": ": Podivuhodní kouzelníci",
+"a": "",
+"t": "Podivuhodní kouzelníci",
+"n": 13,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 32.5,
+"p": 85
+},
+{
+"k": "Michel Tournier: Pátek aneb Lůno Pacifiku",
+"a": "Michel Tournier",
+"t": "Pátek aneb Lůno Pacifiku",
+"n": 30,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 30,
+"p": 85
+},
+{
+"k": "Jacobus de Voragine: Legenda aurea",
+"a": "Jacobus de Voragine",
+"t": "Legenda aurea",
+"n": 27,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 27,
+"p": 85
+},
+{
+"k": ": Držíce v drzých držkách cigarety",
+"a": "",
+"t": "Držíce v drzých držkách cigarety",
+"n": 26,
+"cz": false,
+"sec": "Poezie 20. a 21. století",
+"s": 26,
+"p": 100
+},
+{
+"k": "Josif Brodskij: Vodoznaky",
+"a": "Josif Brodskij",
+"t": "Vodoznaky",
+"n": 26,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 26,
+"p": 100
+},
+{
+"k": "Christopher Marlowe: Doctor Faustus",
+"a": "Christopher Marlowe",
+"t": "Doctor Faustus",
+"n": 25,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 25,
+"p": 100
+},
+{
+"k": "Taras Prochasko: Jinací",
+"a": "Taras Prochasko",
+"t": "Jinací",
+"n": 25,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 25,
+"p": 100
+},
+{
+"k": "Thomas Bernhard: Amras",
+"a": "Thomas Bernhard",
+"t": "Amras",
+"n": 24,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 24,
+"p": 100
+},
+{
+"k": "Viktor Pelevin: Čapajev a prázdnota",
+"a": "Viktor Pelevin",
+"t": "Čapajev a prázdnota",
+"n": 21,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 21,
+"p": 100
+},
+{
+"k": "Andrej Bělyj: Petrohrad",
+"a": "Andrej Bělyj",
+"t": "Petrohrad",
+"n": 20,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 20,
+"p": 100
+},
+{
+"k": "Milada Součková: Bel canto",
+"a": "Milada Součková",
+"t": "Bel canto",
+"n": 8,
+"cz": true,
+"sec": "Česká próza 20. a 21. století",
+"s": 20.0,
+"p": 100
+},
+{
+"k": "Thomas Brussig: Hrdinové jako my",
+"a": "Thomas Brussig",
+"t": "Hrdinové jako my",
+"n": 19,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 19,
+"p": 100
+},
+{
+"k": "W. G. Sebald: Vystěhovalci",
+"a": "W. G. Sebald",
+"t": "Vystěhovalci",
+"n": 19,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 19,
+"p": 100
+},
+{
+"k": "Stefan Chwin: Hanemann",
+"a": "Stefan Chwin",
+"t": "Hanemann",
+"n": 18,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 18,
+"p": 100
+},
+{
+"k": "Drago Jančar: Kateřina, páv a jezuita",
+"a": "Drago Jančar",
+"t": "Kateřina, páv a jezuita",
+"n": 18,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 18,
+"p": 100
+},
+{
+"k": "Anton Pavlovič Čechov: Tiché diagnózy",
+"a": "Anton Pavlovič Čechov",
+"t": "Tiché diagnózy",
+"n": 17,
+"cz": false,
+"sec": "Světová literatura od preromantismu do konce 19. století",
+"s": 17,
+"p": 100
+},
+{
+"k": ": Putování za svatým grálem",
+"a": "",
+"t": "Putování za svatým grálem",
+"n": 16,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 16,
+"p": 100
+},
+{
+"k": "Paul Celan: Sněžný part",
+"a": "Paul Celan",
+"t": "Sněžný part",
+"n": 16,
+"cz": false,
+"sec": "Poezie 20. a 21. století",
+"s": 16,
+"p": 100
+},
+{
+"k": "Claudio Magris: Pro nedostatek důkazů",
+"a": "Claudio Magris",
+"t": "Pro nedostatek důkazů",
+"n": 16,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 16,
+"p": 100
+},
+{
+"k": "Michel Tournier: Kašpar, Melichar, Baltazar",
+"a": "Michel Tournier",
+"t": "Kašpar, Melichar, Baltazar",
+"n": 13,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 13,
+"p": 100
+},
+{
+"k": "Svatava Antošová: Diktátor píše báseň",
+"a": "Svatava Antošová",
+"t": "Diktátor píše báseň",
+"n": 5,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 12.5,
+"p": 100
+},
+{
+"k": "Thomas Bernhard: Náměstí hrdinů",
+"a": "Thomas Bernhard",
+"t": "Náměstí hrdinů",
+"n": 10,
+"cz": false,
+"sec": "Drama 20. a 21. století",
+"s": 10,
+"p": 100
+},
+{
+"k": ": Smích staré Francie",
+"a": "",
+"t": "Smích staré Francie",
+"n": 9,
+"cz": false,
+"sec": "Do konce 18. století",
+"s": 9,
+"p": 100
+},
+{
+"k": "Péter Esterházy: Malá maďarská pornografie",
+"a": "Péter Esterházy",
+"t": "Malá maďarská pornografie",
+"n": 7,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 7,
+"p": 100
+},
+{
+"k": "Josef Winkler: Natura morta",
+"a": "Josef Winkler",
+"t": "Natura morta",
+"n": 7,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 7,
+"p": 100
+},
+{
+"k": "Dragan Velikić: Astrachán",
+"a": "Dragan Velikić",
+"t": "Astrachán",
+"n": 6,
+"cz": false,
+"sec": "Světová próza 20. a 21. století",
+"s": 6,
+"p": 100
+},
+{
+"k": "Sylva Fischerová: Světový orloj",
+"a": "Sylva Fischerová",
+"t": "Světový orloj",
+"n": 2,
+"cz": true,
+"sec": "Poezie 20. a 21. století",
+"s": 5.0,
+"p": 100
+},
+{
+"k": "Marina Cvetajeva: Pogrom života",
+"a": "Marina Cvetajeva",
+"t": "Pogrom života",
+"n": 4,
+"cz": false,
+"sec": "Poezie 20. a 21. století",
+"s": 4,
+"p": 100
+}
+]
