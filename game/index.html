@@ -47,11 +47,11 @@ button,input{font:inherit;color:inherit}
 #dino.hot{--glow:#ffe27a}#dino.hot #aura{opacity:.95}
 #dino::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:8px;border-radius:50%;background:rgba(0,0,0,.35);z-index:-1}
 #dino .fb{visibility:hidden}
-#dino.run .fa{animation:fa .26s steps(1) infinite}
-#dino.run .fb{animation:fb .26s steps(1) infinite}
+#dino.run .fa{animation:fa var(--leg,.26s) steps(1) infinite}
+#dino.run .fb{animation:fb var(--leg,.26s) steps(1) infinite}
 @keyframes fa{0%{visibility:visible}50%{visibility:hidden}}
 @keyframes fb{0%{visibility:hidden}50%{visibility:visible}}
-#dino.run svg{animation:bob .13s steps(2) infinite alternate}
+#dino.run svg{animation:bob calc(var(--leg,.26s) / 2) steps(2) infinite alternate}
 @keyframes bob{to{transform:translateY(-3px)}}
 #dino.grow svg{animation:grow .6s cubic-bezier(.2,1.6,.4,1)}
 @keyframes grow{0%{transform:scale(.55);filter:brightness(3)}40%{filter:brightness(2.2)}100%{transform:none}}
@@ -87,7 +87,7 @@ button,input{font:inherit;color:inherit}
 #miss small{display:block;font-size:17px;color:var(--mute);margin-top:2px}
 #ans.bad{border-color:var(--lava);animation:nope .35s}
 @keyframes nope{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
-#say.big{font-size:40px;padding:8px 14px 5px}
+#say.loud{font-size:40px;padding:8px 14px 5px}
 #fb .res.ok{color:var(--lime)}#fb .res.half{color:#ffd166}#fb .res.no{color:var(--lava)}
 #fb p{margin:4px 0 0;color:var(--mute);font-size:20px;line-height:1.15}
 #fb p b{color:var(--ink);font-weight:400}
@@ -405,8 +405,8 @@ function setStage(st, anim){
   if (anim) { el.classList.remove('grow'); void el.offsetWidth; el.classList.add('grow'); }
 }
 const xFor = pts => X0 + pts * K;
-function say(t){
-  const s = $('say'); s.classList.remove('big'); s.textContent = t; s.hidden = false; s.classList.remove('show'); s.style.marginLeft = '0px';
+function say(t, big){
+  const s = $('say'); s.classList.toggle('loud', !!big); s.textContent = t; s.hidden = false; s.classList.remove('show'); s.style.marginLeft = '0px';
   const r = s.getBoundingClientRect(); let dx = 0;
   if (r.left < 8) dx = 8 - r.left; else if (r.right > W - 8) dx = W - 8 - r.right;
   s.style.marginLeft = dx + 'px'; void s.offsetWidth; s.classList.add('show');
@@ -449,30 +449,37 @@ function settle(){
 async function runTo(from, to, gain){
   const my = ++tok, el = $('dino'); $('say').hidden = true;
   fx(gain / 100);
-  if (gain >= 100) say('ROAAAR!'); else if (!gain) say('…');
+  if (gain) { say('+' + gain + (gain >= 100 ? ' ROAAAR!' : ''), 1); } else say('…');
   let grew = null;
   if (calm.matches) { const st = stageFor(to); if (st !== stage) { setStage(st); grew = st; } await tween(xFor(to), 0, my); }
   else {
-    await wait(gain ? 800 : 500); if (my !== tok) return;
+    await wait(gain ? 700 : 500); if (my !== tok) return;
     if (gain && stage === STAGES[0]) { setStage(STAGES[1], true); fx(.4, 'grow'); grew = STAGES[1]; say('VYLÍHL SE!'); await wait(800); if (my !== tok) return; }
-    const stops = []; for (let t = 100; t <= 600; t += 100) if (t > from && t < to) stops.push(t);
-    stops.push(to);
-    let cur = from;
-    if (to > from) el.classList.add('run');
-    for (const e of stops) {
-      if (e > cur) await tween(xFor(e), Math.max(.35, (e - cur) / 100 * 1.15), my);
+    if (to > from) {
+      // one continuous run: slow motion at first, accelerating, growing on the fly, short skid at the end
+      const D = to - from, T = 2.2 + D / 100 * .9, C = .85, A = .79, x0 = xFor(from), x1 = xFor(to);
+      const P = k => k < C ? A * Math.pow(k / C, 3) : A + (1 - A) * (1 - Math.pow(1 - (k - C) / (1 - C), 2));
+      const V = k => k < C ? 3 * A / C * Math.pow(k / C, 2) : 2 * (1 - A) / (1 - C) * (1 - (k - C) / (1 - C));
+      el.classList.add('run'); el.style.setProperty('--leg', '.8s');
+      await new Promise(res => { const t0 = performance.now(); let lastLeg = 0;
+        const f = t => {
+          if (my !== tok) return res();
+          const k = Math.min(1, (t - t0) / (T * 1000)), pts = from + D * P(k);
+          dX = x0 + (x1 - x0) * P(k); render();
+          const v = (x1 - x0) * V(k) / T, leg = Math.max(.07, Math.min(.8, 60 / Math.max(1, v)));
+          if (t - lastLeg > 90) { el.style.setProperty('--leg', leg.toFixed(2) + 's'); lastLeg = t; }
+          const st = stageFor(Math.floor(pts));
+          if (st !== stage && k < 1) { setStage(st, true); fx(.6, 'grow'); grew = st; say('VYROSTL: ' + st.name.toUpperCase() + '!'); }
+          if (k < 1) requestAnimationFrame(f); else res();
+        };
+        requestAnimationFrame(f); });
       if (my !== tok) return;
-      cur = e;
-      const st = stageFor(e);
-      if (st !== stage) {
-        el.classList.remove('run'); setStage(st, true); fx(.6, 'grow'); grew = st;
-        say('VYROSTL: ' + st.name.toUpperCase() + '!'); await wait(1100); if (my !== tok) return;
-        if (e !== to) el.classList.add('run');
-      }
+      const st = stageFor(to); if (st !== stage) { setStage(st, true); fx(.6, 'grow'); grew = st; }
+      el.style.removeProperty('--leg');
     }
     el.classList.remove('run');
   }
-  if (gain) { say('+' + gain + (grew && grew !== STAGES[1] ? ' · ' + grew.name.toUpperCase() : '')); $('say').classList.add('big'); }
+  if (gain) { say('+' + gain + (grew && grew !== STAGES[1] ? ' · ' + grew.name.toUpperCase() : ''), 1); }
 }
 let rz = 0;
 addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { build(); const st = stage; stage = null; setStage(st || STAGES[0]); render(); }, 150); });
@@ -588,7 +595,7 @@ function answer(v){
   let more = '';
   if (q.type === 'name') more = pts >= topPts(q) ? '<p>Nejvzácnější odpověď v databázi!</p>' : QS.slice(state.i + 1).includes(q) ? '<p>Příště zkus něco vzácnějšího.</p>' : '<p>Nejvzácnější: <b>' + esc(topNames(q).join(', ')) + '</b></p>';
   else if (g < 1) more = '<p>Správně: <b>' + esc(rightText(q)) + '</b></p>';
-  $('fb').innerHTML = (pts ? '<span class="gain">+' + pts + '</span><div class="res '+cls+'">' + head + '</div>' : '<div class="res '+cls+'">' + head + ' · +0</div>') + more + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
+  $('fb').innerHTML = '<div class="res '+cls+'">' + head + '</div>' + more + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
   $('fb').hidden = false;
   updHud();
   runTo(state.score - pts, state.score, pts);
