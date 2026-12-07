@@ -102,6 +102,18 @@ h1{margin:0;font-weight:400;font-size:clamp(50px,14vw,104px);line-height:.9;lett
 .sub{color:var(--ink);font-size:20px;max-width:34ch;text-shadow:0 2px 0 #10241b}
 .big{margin-top:20px;width:min(420px,100%);padding:18px;background:var(--panel);border:0;box-shadow:inset 0 0 0 4px var(--lime);font-size:30px;letter-spacing:.14em;cursor:pointer}
 .big:hover,.big:focus-visible{background:#1f4030;outline:none;box-shadow:inset 0 0 0 4px var(--lava)}
+.pname{display:block;margin-top:22px;font-size:16px;letter-spacing:.14em;color:var(--mute)}
+.pname input{display:block;width:min(420px,100%);margin:6px auto 0;height:52px;padding:0 14px;box-sizing:border-box;background:var(--panel2);border:2px solid var(--line);color:var(--ink);font:inherit;font-size:26px;letter-spacing:.04em;text-align:center;outline:none}
+.pname input:focus{border-color:var(--lime)}
+.pname input.bad{border-color:var(--lava);animation:nope .35s}
+.pmiss{color:var(--lava);font-size:18px;margin-top:6px}
+.lb{margin:4px 0 16px}
+.lb ol{list-style:none;padding:0;margin:8px 0 0;border-top:2px solid var(--line)}
+.lb li{display:grid;grid-template-columns:40px 1fr auto;gap:10px;padding:7px 0;border-bottom:2px solid var(--line);font-size:21px;line-height:1.1}
+.lb li .r{color:var(--mute);text-align:right}.lb li .s{color:var(--lime)}
+.lb li.me{background:rgba(198,242,107,.12)}.lb li.me .n{color:var(--lime)}
+.lb li:first-child .r{color:#ffd166}
+.lbme{font-size:18px;color:var(--mute);margin-top:8px}
 .meta{font-size:16px;color:var(--mute);letter-spacing:.12em;margin-top:8px}
 .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:14px;max-width:440px;font-size:16px;color:var(--mute)}
 .legend span{display:flex;align-items:flex-end;gap:4px}
@@ -164,6 +176,10 @@ h1{margin:0;font-weight:400;font-size:clamp(50px,14vw,104px);line-height:.9;lett
   <div class="screen" id="intro">
     <h1>ŽĎÁRILLION</h1>
     <div class="tagl">TÝDENNÍ VÝPRAVA DO PRAVĚKU GJK</div>
+    <label class="pname" for="pname">TVOJE JMÉNO DO ŽEBŘÍČKU
+      <input id="pname" maxlength="20" autocomplete="nickname" placeholder="jméno nebo přezdívka" spellcheck="false">
+    </label>
+    <div class="pmiss" id="pmiss" hidden>Napiš jméno, ať tě najdeš v žebříčku.</div>
     <button class="big px" id="start">▶ VYRAZIT ◀</button>
     <div class="meta" id="daymeta"></div>
     <div class="legend" id="legend"></div>
@@ -186,6 +202,11 @@ h1{margin:0;font-weight:400;font-size:clamp(50px,14vw,104px);line-height:.9;lett
       <div class="hero" id="ehero"></div>
       <div class="total" id="etot">0</div>
       <div class="vs" id="evs"></div>
+      <div class="lb" id="lb" hidden>
+        <div class="k" id="lbk">ŽEBŘÍČEK TÝDNE</div>
+        <ol id="lbl"></ol>
+        <div class="lbme" id="lbme"></div>
+      </div>
       <div class="stado" id="estado"></div>
       <ul class="rev" id="erev"></ul>
       <div class="row">
@@ -522,7 +543,14 @@ $('daymeta').textContent = 'TÝDEN #' + day + ' · ' + QS.length + ' OTÁZEK';
 
 /* ---------- game ---------- */
 let state = null, timerId = null;
+const PKEY = 'zdarillion-name', DKEY = 'zdarillion-device';
+const device = store.get(DKEY) || (() => { const d = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join(''); store.set(DKEY, d); return d; })();
+$('pname').value = store.get(PKEY) || '';
+$('pname').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); $('start').click(); } });
 function start(){
+  const nm = $('pname').value.replace(/\s+/g, ' ').trim();
+  if (!nm) { const i = $('pname'); $('pmiss').hidden = false; i.classList.remove('bad'); void i.offsetWidth; i.classList.add('bad'); i.focus(); return; }
+  $('pmiss').hidden = true; store.set(PKEY, nm.slice(0, 20));
   state = {i:0, score:0, res:[], used:[], miss:[]};
   $('intro').hidden = true; $('end').hidden = true; $('hud').hidden = false; $('qwrap').hidden = false; $('bar').hidden = false;
   tok++; $('say').hidden = true; stage = null; dX = X0; setStage(STAGES[0]); render();
@@ -698,6 +726,18 @@ function bonusAnswer(v){
   $('go').hidden = false; $('go').textContent = 'VÝSLEDEK ▶';
   setTimeout(() => $('go').focus(), 30);
 }
+function showBoard(r){
+  if (!r || !r.top) return;
+  $('lbk').textContent = 'ŽEBŘÍČEK TÝDNE #' + day + ' · ' + r.players + (r.players === 1 ? ' HRÁČ' : r.players < 5 ? ' HRÁČI' : ' HRÁČŮ');
+  $('lbl').innerHTML = r.top.slice(0, 10).map(x => '<li class="' + (x.me ? 'me' : '') + '"><span class="r">' + x.rank + '.</span><span class="n">' + esc(x.name) + '</span><span class="s">' + fmt(x.score) + '</span></li>').join('');
+  $('lbme').textContent = r.me ? (r.me.rank > 10 ? 'Ty: ' + r.me.rank + '. místo · ' + fmt(r.me.score) + ' b.' : 'Tvůj nejlepší výsledek týdne: ' + fmt(r.me.score) + ' b.') : '';
+  $('lb').hidden = false;
+}
+function sendScore(s){
+  $('lb').hidden = true;
+  fetch('/api/score', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({device, name: store.get(PKEY) || '?', week: day, score: s})})
+    .then(r => r.ok ? r.json() : null).then(showBoard).catch(() => {});
+}
 function finish(){
   settle();
   $('qwrap').hidden = true; $('bar').hidden = true; $('say').hidden = true;
@@ -707,6 +747,7 @@ function finish(){
   $('evs').textContent = st === STAGES[0] ? 'Vejce se nevylíhlo. Příště to vyjde!' : 'Doběhl jsi do území ' + ZONES[zoneAt(xFor(s))].name + ' a vyrostl do: ' + st.name + '.' + (nx ? ' Do dalšího stupně (' + nx.name + ') chybělo ' + (nx.at - s) + ' b.' : ' Vládneš pravěku!');
   $('estado').innerHTML = STAGES.map(x => '<div class="' + (x.at <= s ? '' : 'off') + '">' + sprite(x, 2) + '<small>' + (x.at > 1 ? x.at + '+' : x.at ? '1+' : '0') + ' · ' + esc(x.name) + '</small></div>').join('');
   $('erev').innerHTML = QS.map((q,i)=>{ const r = state.res[i]; const sm = q.type === 'name' ? 'Tvoje: ' + (r.hit ? r.hit.name : '—') + (r.miss.length ? ' (vedle: ' + r.miss.join(', ') + ')' : '') : rightText(q); return '<li><span class="m'+(r.pts?'':' no')+'">+'+r.pts+'</span><span>'+esc(q.q)+'<small>'+esc(sm)+'</small></span></li>'; }).join('');
+  sendScore(s);
   const rec = store.get('zdarillion-best-week') || {}; if (!rec[day] || s > rec[day]) rec[day] = s; store.set('zdarillion-best-week', rec);
   $('ebest').textContent = 'NEJLEPŠÍ TENTO TÝDEN: ' + fmt(rec[day]) + ' · REKORD: ' + fmt(Math.max(...Object.values(rec)));
   $('end').hidden = false; $('end').scrollTop = 0;
