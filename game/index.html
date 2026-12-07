@@ -9,50 +9,59 @@
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <style>
 /* VOICE: hravá retro denní hra pro školu, krátké věty, pravěký humor.
-   IDEA: výprava do druhohor: každá odpověď vylíhne dinosaura, čím víc bodů, tím větší; sbíráš stádo.
-   PICTURE: pixelové pravěké údolí se sopkou, palmami a ptakoještěrem; uprostřed se líhne dinosaurus, dole stádo.
-   COLOUR and TYPE: obloha se mění s érou (trias, jura, křída), tmavě zelené panely pralesa, lávově oranžový akcent, limetková; VT323.
-   LAYOUT: celá obrazovka je scéna; nahoře HUD, pod ním karta otázky, uprostřed dinosaurus, dole stádo a odpověď. */
+   IDEA: výprava pravěkem: dinosaurus běží krajinou tak daleko, kolik má bodů; každých 100 bodů nové území a větší dinosaurus.
+   PICTURE: bočně rolující pixelová krajina s paralaxou (poušť, bažiny, prales, sopky, jezera, kapradí, kráter), zářící dinosaurus.
+   COLOUR and TYPE: barvy oblohy a země podle území, tmavě zelené panely, lávově oranžový akcent, limetková; VT323.
+   LAYOUT: celá obrazovka je mapa; nahoře HUD, pod ním karta otázky, dole dinosaurus na zemi a pole pro odpověď. */
 :root{--jungle:#10241b;--panel:#163024;--panel2:#0f1f17;--ink:#fff4dc;--mute:#a8bfa0;--lava:#ff7a3d;--lime:#c6f26b;--line:rgba(198,242,107,.25);
---s1:#ffe7a3;--s2:#f6a55a;--s3:#c4583f;--far:#9a5a4a;--mid:#6b4a3a;color-scheme:dark}
-body.e1{--s1:#fff0b8;--s2:#9fd6b0;--s3:#3f8f86;--far:#4f8a74;--mid:#356b52}
-body.e2{--s1:#ffd3b0;--s2:#e58aa0;--s3:#5b3a78;--far:#6e4a7e;--mid:#3e3358}
+--s1:#ffe7a3;--s2:#f6a55a;--s3:#c4583f;--glow:#c6f26b;--G:150px;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--jungle);color:var(--ink);font:22px/1.2 VT323,ui-monospace,monospace;overflow:hidden}
 button,input{font:inherit;color:inherit}
 .px{clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
 .stage{position:fixed;inset:0;overflow:hidden}
-#scene{position:absolute;inset:0;width:100%;height:100%}
-#scene stop{transition:stop-color 1.2s}
-.smoke{animation:rise 6s linear infinite;opacity:0}
-@keyframes rise{0%{transform:translate(0,0);opacity:.0}15%{opacity:.8}100%{transform:translate(-14px,-70px);opacity:0}}
+#shake,#cam{position:absolute;inset:0;will-change:transform}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+#sky stop{transition:stop-color 1.4s}
+#stars{transition:opacity 1.4s}
+.meteor{animation:met 5s linear infinite}
+@keyframes met{0%{transform:translate(0,0);opacity:0}10%{opacity:1}60%{opacity:1}100%{transform:translate(-160px,90px);opacity:0}}
 .ptero{animation:fly 40s linear infinite}
 @keyframes fly{from{transform:translateX(-420px)}to{transform:translateX(660px)}}
 .ptero .w{animation:flap .5s steps(2) infinite;transform-box:fill-box;transform-origin:center}
 @keyframes flap{50%{transform:scaleY(-1)}}
-.lavaglow{animation:glow 2.4s ease-in-out infinite alternate}
-@keyframes glow{to{opacity:.55}}
-#track{position:absolute;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 40px));bottom:168px;height:0;z-index:3;pointer-events:none}
-.rail{position:absolute;left:-6px;right:-6px;top:0;height:4px;background:#fff4dc;box-shadow:0 3px 0 #1d140f}
-.tk{position:absolute;top:0;width:2px;height:8px;background:rgba(255,244,220,.7);transform:translateX(-1px)}
-.tk.t{height:12px;width:4px;background:#fff4dc;transform:translateX(-2px)}
-.tk span{position:absolute;top:13px;left:50%;transform:translateX(-50%);font-size:17px;line-height:1;color:#fff4dc;text-shadow:0 2px 0 #1d140f}
-.fill{position:absolute;left:-6px;top:0;height:4px;width:0;background:var(--lime);box-shadow:0 0 8px rgba(198,242,107,.6)}
-#dino{position:absolute;bottom:4px;left:0;transform:translateX(-50%);z-index:3}
-#dino svg{display:block;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.lay{position:absolute;left:0;will-change:transform}
+.lay svg{display:block}
+#far{bottom:calc(var(--G) + 40px)}
+#mid{bottom:calc(var(--G) - 30px)}
+#near{bottom:0}
+#front{bottom:0;z-index:4;pointer-events:none}
+.sign{position:absolute;bottom:var(--G);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.sign b{display:block;background:#8a5a34;border:3px solid #3d2414;box-shadow:inset 0 -4px 0 #6b4326;color:#fff4dc;font-weight:400;font-size:19px;line-height:1;padding:5px 10px 5px;white-space:nowrap;text-align:center}
+.sign b small{display:block;font-size:15px;color:#ffd9a8}
+.sign i{display:block;width:8px;height:34px;background:#5a3a20;border:2px solid #3d2414;border-top:0}
+#dino{position:absolute;bottom:var(--G);left:0;transform:translateX(-50%);z-index:3}
+#dino svg{position:relative;display:block;filter:drop-shadow(0 0 2px rgba(255,250,220,.9)) drop-shadow(0 0 10px var(--glow))}
+#aura{position:absolute;left:50%;bottom:-18%;width:190%;height:150%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);opacity:.45;animation:aura 1.5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes aura{to{opacity:.8;transform:translateX(-50%) scale(1.15)}}
+#dino.hot{--glow:#ffe27a}#dino.hot #aura{opacity:.95}
+#dino::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:8px;border-radius:50%;background:rgba(0,0,0,.35);z-index:-1}
 #dino .fb{visibility:hidden}
-#dino.run .fa{animation:fa .28s steps(1) infinite}
-#dino.run .fb{animation:fb .28s steps(1) infinite}
+#dino.run .fa{animation:fa .26s steps(1) infinite}
+#dino.run .fb{animation:fb .26s steps(1) infinite}
 @keyframes fa{0%{visibility:visible}50%{visibility:hidden}}
 @keyframes fb{0%{visibility:hidden}50%{visibility:visible}}
-#dino.run svg{animation:bob .14s steps(2) infinite alternate}
+#dino.run svg{animation:bob .13s steps(2) infinite alternate}
 @keyframes bob{to{transform:translateY(-3px)}}
 #dino.grow svg{animation:grow .6s cubic-bezier(.2,1.6,.4,1)}
-@keyframes grow{0%{transform:scale(.55);filter:brightness(3)}40%{filter:brightness(2)}100%{transform:none}}
-#say{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--lava);color:#2a1006;font-size:20px;line-height:1;padding:5px 9px 3px;white-space:nowrap}
+@keyframes grow{0%{transform:scale(.55);filter:brightness(3)}40%{filter:brightness(2.2)}100%{transform:none}}
+#say{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);background:var(--lava);color:#2a1006;font-size:21px;line-height:1;padding:5px 9px 3px;white-space:nowrap;z-index:2}
 #say.show{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{0%{transform:translate(-50%,12px) scale(.4);opacity:0}100%{opacity:1}}
-.hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 10px 0;gap:8px;z-index:5;pointer-events:none}
+.pt{position:absolute;width:8px;height:8px;pointer-events:none;z-index:5}
+.dust{position:absolute;width:8px;height:8px;background:rgba(255,244,220,.6);pointer-events:none}
+#flash{position:fixed;inset:0;background:#fff6d8;opacity:0;pointer-events:none;z-index:6}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 10px 0;gap:8px;z-index:7;pointer-events:none}
 .pod{background:rgba(15,31,23,.9);padding:8px 16px 6px;min-width:100px}
 .pod .l{font-size:14px;color:var(--mute);letter-spacing:.14em}
 .pod .v{font-size:28px;line-height:1;color:var(--lime)}
@@ -64,8 +73,8 @@ button,input{font:inherit;color:inherit}
 .dots i.ok{background:var(--lime);border-color:var(--lime)}
 .dots i.half{background:#ffd166;border-color:#ffd166}
 .dots i.no{background:#3d4a3a;border-color:#3d4a3a}
-.count{font-size:14px;color:var(--ink);letter-spacing:.14em;margin-top:4px;text-shadow:0 1px 0 rgba(0,0,0,.5)}
-.screen{position:absolute;left:0;right:0;z-index:4;display:flex;justify-content:center;padding:0 12px}
+.count{font-size:14px;color:var(--ink);letter-spacing:.14em;margin-top:4px;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.screen{position:absolute;left:0;right:0;z-index:7;display:flex;justify-content:center;padding:0 12px}
 .card{width:min(560px,100%);background:rgba(15,31,23,.93);padding:18px 22px 16px}
 .k{font-size:16px;color:var(--lava);letter-spacing:.16em}
 .q{font-size:clamp(26px,6vw,34px);line-height:1.08;margin:8px 0 10px;text-wrap:balance}
@@ -76,16 +85,16 @@ button,input{font:inherit;color:inherit}
 #fb p{margin:4px 0 0;color:var(--mute);font-size:20px;line-height:1.15}
 #fb p b{color:var(--ink);font-weight:400}
 #qwrap{top:92px}
-#intro{top:0;bottom:0;align-items:center;flex-direction:column;justify-content:center;text-align:center;gap:6px;background:linear-gradient(to bottom,rgba(16,36,27,0) 30%,rgba(16,36,27,.85) 85%)}
+#intro{top:0;bottom:0;align-items:center;flex-direction:column;justify-content:center;text-align:center;gap:6px;background:linear-gradient(to bottom,rgba(16,36,27,.15),rgba(16,36,27,.15) 40%,rgba(16,36,27,.85) 85%)}
 h1{margin:0;font-weight:400;font-size:clamp(50px,14vw,104px);line-height:.9;letter-spacing:.05em;color:var(--ink);text-shadow:-3px 0 0 var(--lava),3px 0 0 var(--lime),0 5px 0 #10241b}
 .tagl{color:var(--ink);letter-spacing:.32em;font-size:22px;text-shadow:0 2px 0 #10241b}
-.sub{color:var(--ink);font-size:20px;max-width:32ch;text-shadow:0 2px 0 #10241b}
+.sub{color:var(--ink);font-size:20px;max-width:34ch;text-shadow:0 2px 0 #10241b}
 .big{margin-top:20px;width:min(420px,100%);padding:18px;background:var(--panel);border:0;box-shadow:inset 0 0 0 4px var(--lime);font-size:30px;letter-spacing:.14em;cursor:pointer}
 .big:hover,.big:focus-visible{background:#1f4030;outline:none;box-shadow:inset 0 0 0 4px var(--lava)}
 .meta{font-size:16px;color:var(--mute);letter-spacing:.12em;margin-top:8px}
-.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:14px;max-width:420px;font-size:16px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:14px;max-width:440px;font-size:16px;color:var(--mute)}
 .legend span{display:flex;align-items:flex-end;gap:4px}
-.bar{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(16,36,27,.96) 65%,rgba(16,36,27,0))}
+.bar{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;justify-content:center;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(16,36,27,.96) 65%,rgba(16,36,27,0))}
 .bar>div{display:flex;gap:8px;align-items:center;width:min(560px,100%)}
 .timer{position:relative;width:60px;height:60px;flex:none}
 .timer svg{width:60px;height:60px;transform:rotate(-90deg)}
@@ -104,12 +113,12 @@ h1{margin:0;font-weight:400;font-size:clamp(50px,14vw,104px);line-height:.9;lett
 #end{top:0;bottom:0;align-items:flex-start;overflow-y:auto;padding:84px 12px 24px;background:rgba(16,36,27,.6)}
 .total{font-size:clamp(60px,17vw,92px);line-height:.95;color:var(--lime)}
 .vs{font-size:22px;margin:4px 0 12px}
-.stado{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:14px 8px;margin:6px 0 14px}
-.stado .off{opacity:.28;filter:grayscale(1)}
 .hero{display:flex;justify-content:center;padding:6px 0 0}.hero svg{border-bottom:5px solid #5d8a3a}
+.stado{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:14px 8px;margin:6px 0 14px}
 .stado div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center}
 .stado svg{display:block;border-bottom:4px solid #5d8a3a;padding:0 6px}
 .stado small{margin-top:5px;font-size:16px;line-height:1;color:var(--mute)}
+.stado .off{opacity:.28;filter:grayscale(1)}
 .rev{list-style:none;padding:0;margin:0 0 14px;border-top:2px solid var(--line)}
 .rev li{padding:10px 0;border-bottom:2px solid var(--line);display:grid;grid-template-columns:52px 1fr;gap:10px;font-size:20px;line-height:1.12}
 .rev .m{text-align:right;color:var(--lime)}.rev .m.no{color:var(--lava)}
@@ -120,18 +129,23 @@ h1{margin:0;font-weight:400;font-size:clamp(50px,14vw,104px);line-height:.9;lett
 .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 [hidden]{display:none!important}
 .scan{position:fixed;inset:0;pointer-events:none;z-index:9;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.07) 0 1px,transparent 1px 3px)}
-@media(max-width:600px){.pod{min-width:84px;padding:6px 12px 4px}.pod .v{font-size:24px}.opt{font-size:19px}#go{padding:0 14px}}
-@media(prefers-reduced-motion:reduce){.smoke,.ptero,.ptero .w,.lavaglow,#dino.run svg,#dino.grow svg,#dino.run .fa,#dino.run .fb,#say.show{animation:none}.smoke{opacity:.5}}
+@media(max-width:600px){.pod{min-width:84px;padding:6px 12px 4px}.pod .v{font-size:24px}.opt{font-size:19px}#go{padding:0 14px}.sign b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.ptero,.ptero .w,.meteor,#aura,#dino.run svg,#dino.grow svg,#dino.run .fa,#dino.run .fb,#say.show{animation:none}}
 </style>
 </head>
 <body>
 <div class="stage">
-  <svg id="scene" viewBox="0 0 240 400" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true"></svg>
-
-  <div id="track" hidden><div class="rail"></div><div class="fill" id="fill"></div><div id="ticks"></div><div id="dino"><div id="dsvg"></div><div id="say" class="px" hidden></div></div></div>
+  <div id="shake"><div id="cam">
+    <svg id="sky" viewBox="0 0 240 400" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true"></svg>
+    <div class="lay" id="far"></div>
+    <div class="lay" id="mid"></div>
+    <div class="lay" id="near"></div>
+    <div id="dino"><div id="aura"></div><div id="dsvg"></div><div id="say" class="px" hidden></div></div>
+  </div></div>
+  <div id="flash"></div>
 
   <div class="hud" id="hud" hidden>
-    <div class="pod px"><div class="l">ÉRA</div><div class="v" id="era">TRIAS</div></div>
+    <div class="pod px"><div class="l">ÚZEMÍ</div><div class="v" id="era">POUŠŤ</div></div>
     <div class="mid"><div class="dots" id="dots"></div><div class="count" id="count">OTÁZKA 1 / 7</div></div>
     <div class="pod px r"><div class="l">BODY</div><div class="v" id="score">0</div></div>
   </div>
@@ -139,7 +153,7 @@ h1{margin:0;font-weight:400;font-size:clamp(50px,14vw,104px);line-height:.9;lett
   <div class="screen" id="intro">
     <h1>ŽĎÁRILLION</h1>
     <div class="tagl">DENNÍ VÝPRAVA DO PRAVĚKU</div>
-    <div class="sub">7 otázek o naší škole · 25 sekund na každou · čím vzácnější odpověď, tím dál doběhneš · každých 100 bodů tvůj dinosaurus vyroste</div>
+    <div class="sub">7 otázek o naší škole · čím vzácnější odpověď, tím dál tvůj dinosaurus doběhne · každých 100 bodů nové území a větší dinosaurus</div>
     <button class="big px" id="start">▶ VYRAZIT ◀</button>
     <div class="meta" id="daymeta"></div>
     <div class="legend" id="legend"></div>
@@ -190,8 +204,9 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const fmt = n => n.toLocaleString('cs-CZ');
 const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296}}
 
-/* ---------- dinosaurs: pixel silhouettes, outline + shading added in code ---------- */
+/* ---------- dinosaurs: pixel silhouettes, outline + shading + running legs added in code ---------- */
 const REX = ['..............bbbbbb..','.............bbbbbbbbb','.............bbebbbbbb','.............bbbbbbbbb','.............bbbbwwwww','............bbbbbbbbb.','...........bbbbb......','b.......bbbbbbbbbb....','bbb...bbbbbbbbbbbbb...','.bbbbbbbbbbbbllll.b...','...bbbbbbbbbllll......','......bbbbbbbbbb......','.......bbb...bbb......','.......bb.....bb......','......bbb....bbb......'];
 const STAGES = [
   {at:0, sc:4, name:'Vejce', c:{b:'#f3e6c4',s:'#9bc26b'}, px:[
@@ -245,38 +260,220 @@ function sprite(d, scale, run){
 }
 const small = d => sprite(d, Math.max(1.4, Math.min(3, 30 / Math.max(...d.px.map(r => r.length)))));
 
-/* ---------- scene ---------- */
-function scene(){
-  let s = '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s3)"/><stop offset=".55" style="stop-color:var(--s2)"/><stop offset="1" style="stop-color:var(--s1)"/></linearGradient></defs>';
-  s += '<rect x="-720" width="1680" height="400" fill="url(#sky)"/>';
-  s += '<circle cx="182" cy="226" r="22" fill="#fff4dc" opacity=".85"/>';
-  for (let k = -3; k <= 3; k++) s += '<polygon transform="translate('+k*240+' 0)" points="0,300 30,262 52,280 84,240 120,276 150,250 186,284 214,258 240,276 240,320 0,320" style="fill:var(--far)" opacity=".75"/>';
-  // volcano
-  s += '<polygon points="8,330 54,236 74,236 122,330" fill="#3a2630"/><rect x="54" y="236" width="20" height="4" fill="#ff7a3d"/><polygon class="lavaglow" points="60,240 68,240 74,276 66,300 62,270" fill="#ff7a3d"/>';
-  for (let i = 0; i < 4; i++) s += '<rect class="smoke" x="'+(60+i*3)+'" y="226" width="'+(8+i*2)+'" height="'+(8+i*2)+'" fill="#e9dcc8" style="animation-delay:-'+(i*1.5)+'s"/>';
-  for (let k = -3; k <= 3; k++) s += '<polygon transform="translate('+k*240+' 0)" points="0,320 40,296 90,312 140,292 190,310 240,294 240,340 0,340" style="fill:var(--mid)"/>';
-  // palms
-  [[-150,280],[-60,296],[26,282],[160,300],[208,276],[300,290],[390,280]].forEach(([x,y]) => {
-    s += '<rect x="'+x+'" y="'+y+'" width="4" height="'+(340-y)+'" fill="#4a3424"/>';
-    s += '<polygon points="'+(x+2)+','+y+' '+(x-18)+','+(y+10)+' '+(x-10)+','+(y+4)+'" fill="#2f6b3a"/><polygon points="'+(x+2)+','+y+' '+(x+22)+','+(y+10)+' '+(x+12)+','+(y+3)+'" fill="#2f6b3a"/><polygon points="'+(x+2)+','+(y-2)+' '+(x-8)+','+(y-12)+' '+(x+14)+','+(y-10)+'" fill="#3e8a48"/>';
-  });
-  s += '<rect x="-720" y="338" width="1680" height="62" fill="#3d2a1e"/><rect x="-720" y="336" width="1680" height="4" fill="#5d8a3a"/>';
-  for (let x = -720; x < 960; x += 9) s += '<rect x="'+x+'" y="'+(344 + (x*7)%40)+'" width="3" height="2" fill="#5a3f2c"/>';
-  // ferns in front
-  [[-120,1],[4,1],[110,1],[226,-1],[350,-1]].forEach(([x,f]) => { for (let i = 0; i < 4; i++) s += '<polygon points="'+x+',340 '+(x+f*(6+i*5))+','+(318+i*3)+' '+(x+f*(3+i*2))+',340" fill="'+(i%2?'#2f6b3a':'#3e8a48')+'"/>'; });
-  // pterosaurs
+
+/* ---------- the map: 7 zones of 100 points, side-scrolling with parallax ---------- */
+const ZONES = [
+  {name:'Rudá poušť', short:'POUŠŤ', sky:['#ffe7a3','#f6a55a','#c4583f'], far:'#a85a45', mid:'#c27348', top:'#e0a95e', dirt:'#9c5f36', speck:'#7d4a2a', k:'desert'},
+  {name:'Bažiny', short:'BAŽINY', sky:['#e6efc0','#9cc39a','#4d7a6a'], far:'#5d7a64', mid:'#4b6b3f', top:'#6b7a35', dirt:'#3f3a24', speck:'#2d2a1a', k:'swamp'},
+  {name:'Prales', short:'PRALES', sky:['#fff0b8','#9fd6b0','#3f8f86'], far:'#3f7a6a', mid:'#2f6b3a', top:'#5d9a3a', dirt:'#4a3424', speck:'#3a281a', k:'jungle'},
+  {name:'Sopečné pole', short:'SOPKY', sky:['#ffc28a','#e0603a','#5a1f2a'], far:'#3a2630', mid:'#4a2f33', top:'#5a4040', dirt:'#2a1c1c', speck:'#ff7a3d', k:'volcano'},
+  {name:'Jezera jury', short:'JEZERA', sky:['#e8f6ff','#9cc8ef','#3f6fb0'], far:'#4f6f9a', mid:'#3f7a5a', top:'#6aa84a', dirt:'#4a3a28', speck:'#3a2c1c', k:'lakes'},
+  {name:'Kapradinový les', short:'KAPRADÍ', sky:['#ffd3b0','#e58aa0','#5b3a78'], far:'#4a3e6e', mid:'#2e4a3a', top:'#3f6b3a', dirt:'#2a2620', speck:'#1c1a16', k:'ferns'},
+  {name:'Kráter křídy', short:'KRÁTER', sky:['#ffb38a','#7a3a6a','#120c24'], far:'#2e2a40', mid:'#3a3550', top:'#6a6478', dirt:'#2a2634', speck:'#c6f26b', k:'crater'}
+];
+const X0 = 90, K = 12, ZW = 100 * K, NH = 270, MH = 260, FH = 230, PF = .2, PM = .5;
+let G = 150, LEN = 0, W = innerWidth, H = innerHeight;
+const zoneAt = x => Math.max(0, Math.min(6, Math.floor((x - X0) / ZW)));
+const worldFor = (lx, f) => (lx - .38 * W) / f + .38 * W;
+const q4 = v => Math.round(v / 4) * 4;
+const R = (x, y, w, h, c) => '<rect x="'+q4(x)+'" y="'+q4(y)+'" width="'+q4(w)+'" height="'+q4(h)+'" fill="'+c+'"/>';
+
+function sky(){
+  let s = '<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s3)"/><stop offset=".55" style="stop-color:var(--s2)"/><stop offset="1" style="stop-color:var(--s1)"/></linearGradient></defs>';
+  s += '<rect x="-720" width="1680" height="400" fill="url(#sg)"/>';
+  const r = rng(3); let st = '';
+  for (let i = 0; i < 120; i++) st += '<rect x="'+Math.round(-600 + r()*1440)+'" y="'+Math.round(r()*230)+'" width="1" height="1" fill="#fff4dc" opacity="'+(.4+r()*.6).toFixed(2)+'"/>';
+  s += '<g id="stars" opacity="0">' + st + '<g class="meteor"><rect x="200" y="40" width="6" height="2" fill="#fff4dc"/><rect x="206" y="38" width="10" height="2" fill="#ffd166"/><rect x="216" y="36" width="12" height="2" fill="#ff7a3d" opacity=".7"/></g></g>';
+  s += '<circle cx="182" cy="200" r="22" fill="#fff4dc" opacity=".85"/>';
+  const CL = ['....xxxx......','..xxxxxxxx.xx.','.xxxxxxxxxxxxx','xxxxxxxxxxxxxx'];
+  [[-120,90,2],[20,120,3],[120,70,2],[230,110,3],[330,80,2]].forEach(([x,y,k]) => CL.forEach((row,j) => [...row].forEach((c,i) => { if (c === 'x') s += '<rect x="'+(x+i*k)+'" y="'+(y+j*k)+'" width="'+k+'" height="'+k+'" fill="#fff" opacity=".85"/>'; })));
   s += '<g class="ptero"><g transform="translate(0 150)"><polygon points="0,4 10,2 14,4 10,6" fill="#2a1d24"/><polygon class="w" points="5,4 9,-4 11,4" fill="#2a1d24"/></g></g>';
-  s += '<g class="ptero" style="animation-duration:34s;animation-delay:-12s"><g transform="translate(0 120) scale(.7)"><polygon points="0,4 10,2 14,4 10,6" fill="#2a1d24"/><polygon class="w" points="5,4 9,-4 11,4" fill="#2a1d24"/></g></g>';
-  $('scene').innerHTML = s;
+  s += '<g class="ptero" style="animation-duration:52s;animation-delay:-20s"><g transform="translate(0 120) scale(.7)"><polygon points="0,4 10,2 14,4 10,6" fill="#2a1d24"/><polygon class="w" points="5,4 9,-4 11,4" fill="#2a1d24"/></g></g>';
+  $('sky').innerHTML = s;
 }
-scene();
-function fit(){ const w = Math.max(200, 400 * innerWidth / innerHeight); $('scene').setAttribute('viewBox', (120 - w / 2).toFixed(1) + ' 0 ' + w.toFixed(1) + ' 400'); }
-fit(); addEventListener('resize', fit);
+function fitSky(){ const w = Math.max(200, 400 * W / H); $('sky').setAttribute('viewBox', (120 - w / 2).toFixed(1) + ' 0 ' + w.toFixed(1) + ' 400'); }
+
+/* props: each draws upward from ground line y (bottom) at x */
+const P = {
+  cycad:(x,y,c)=>R(x,y-28,8,28,'#6b4a2a')+R(x-16,y-36,16,4,c)+R(x+8,y-36,16,4,c)+R(x-12,y-44,12,4,c)+R(x+8,y-44,12,4,c)+R(x-4,y-48,16,8,c),
+  rock:(x,y,c)=>R(x,y-12,28,12,c)+R(x+4,y-20,16,8,c)+R(x+8,y-20,8,4,'rgba(255,255,255,.18)'),
+  bones:(x,y)=>R(x,y-4,24,4,'#efe4c8')+R(x+4,y-12,4,8,'#efe4c8')+R(x+12,y-12,4,8,'#efe4c8')+R(x+20,y-8,8,8,'#efe4c8')+R(x+24,y-8,4,4,'#1d140f'),
+  reeds:(x,y)=>{let s='';for(let i=0;i<5;i++){const h=24+((i*13)%20);s+=R(x+i*6,y-h,4,h,'#5d7a35')+R(x+i*6,y-h-8,4,8,'#7a4a2a');}return s;},
+  pool:(x,y,w)=>R(x,y,w,8,'#3f7f86')+R(x+8,y,w-24,4,'#7fc4c8'),
+  deadtree:(x,y)=>R(x,y-60,8,60,'#3a3226')+R(x-16,y-48,16,4,'#3a3226')+R(x+8,y-40,16,4,'#3a3226')+R(x-16,y-56,4,8,'#3a3226'),
+  palm:(x,y,h)=>{let s='';for(let i=0;i<h;i+=8)s+=R(x+(i%16?0:4),y-i-8,8,8,i%16?'#6b4a2a':'#5a3a20');s+=R(x-28,y-h-4,28,8,'#2f7a3a')+R(x+8,y-h-4,28,8,'#2f7a3a')+R(x-36,y-h+4,12,8,'#2f7a3a')+R(x+32,y-h+4,12,8,'#2f7a3a')+R(x-12,y-h-12,32,8,'#3e9a48');return s;},
+  fern:(x,y,c)=>R(x-4,y-8,12,8,c)+R(x-16,y-20,12,8,c)+R(x+12,y-20,12,8,c)+R(x-24,y-32,8,8,c)+R(x+24,y-32,8,8,c)+R(x,y-28,4,20,c),
+  bush:(x,y,c)=>R(x,y-16,40,16,c)+R(x+8,y-24,24,8,c)+R(x+12,y-20,4,4,'#ff5d8f')+R(x+28,y-12,4,4,'#ffd166'),
+  lavarock:(x,y)=>R(x,y-16,32,16,'#2a1c1c')+R(x+8,y-24,16,8,'#2a1c1c')+R(x+12,y-16,4,16,'#ff7a3d')+R(x+20,y-8,8,4,'#ffb35a'),
+  smoke:(x,y)=>R(x,y-40,8,8,'rgba(233,220,200,.5)')+R(x+6,y-56,12,12,'rgba(233,220,200,.35)')+R(x-2,y-76,16,12,'rgba(233,220,200,.2)'),
+  conifer:(x,y,h)=>R(x+12,y-12,8,12,'#5a3a20')+R(x,y-h*.4-12,32,h*.4,'#2f5f4a')+R(x+4,y-h*.7-12,24,h*.3,'#2f5f4a')+R(x+8,y-h-12,16,h*.3,'#3f7a5a'),
+  flowers:(x,y)=>R(x,y-8,4,8,'#3f7a3a')+R(x,y-12,4,4,'#ff5d8f')+R(x+12,y-8,4,8,'#3f7a3a')+R(x+12,y-12,4,4,'#ffd166')+R(x+24,y-8,4,8,'#3f7a3a')+R(x+24,y-12,4,4,'#fff4dc'),
+  treefern:(x,y,h)=>R(x,y-h,8,h,'#3a2a1a')+R(x-32,y-h-4,32,8,'#2f6b3a')+R(x+8,y-h-4,32,8,'#2f6b3a')+R(x-40,y-h+4,12,8,'#2f6b3a')+R(x+36,y-h+4,12,8,'#2f6b3a')+R(x-8,y-h-16,24,12,'#3e8a48'),
+  crystal:(x,y)=>'<polygon points="'+x+','+y+' '+(x+8)+','+(y-36)+' '+(x+16)+','+y+'" fill="#7ce0ff"/><polygon points="'+(x+12)+','+y+' '+(x+22)+','+(y-24)+' '+(x+30)+','+y+'" fill="#c88cff"/>'+R(x+8,y-28,4,8,'rgba(255,255,255,.7)'),
+  spire:(x,y,h,c)=>R(x,y-h,20,h,c)+R(x+4,y-h-12,12,12,c)+R(x+8,y-h-20,4,8,c),
+  mesa:(x,y,h,c)=>R(x,y-h,80,h,c)+R(x+8,y-h-8,64,8,c)+R(x+8,y-h+8,64,4,'rgba(0,0,0,.15)')+R(x+8,y-h+24,64,4,'rgba(0,0,0,.12)'),
+  volcano:(x,y,h,c)=>'<polygon points="'+x+','+y+' '+(x+70)+','+(y-h)+' '+(x+100)+','+(y-h)+' '+(x+170)+','+y+'" fill="'+c+'"/>'+R(x+70,y-h,32,8,'#ff7a3d')+'<polygon points="'+(x+78)+','+(y-h+8)+' '+(x+92)+','+(y-h+8)+' '+(x+100)+','+(y-h*.45)+' '+(x+86)+','+(y-h*.3)+'" fill="#ff7a3d" opacity=".9"/>'+R(x+76,y-h-24,16,16,'rgba(233,220,200,.45)')+R(x+86,y-h-44,20,16,'rgba(233,220,200,.3)')
+};
+function build(){
+  W = innerWidth; H = innerHeight; G = H < 700 ? 132 : 150;
+  document.documentElement.style.setProperty('--G', G + 'px');
+  LEN = Math.ceil(X0 + 7 * ZW + W * 1.2);
+  // far mountains
+  const fl = Math.ceil(LEN * PF + W), r1 = rng(11); let f = '';
+  for (let x = 0; x < fl; x += 8) {
+    const z = zoneAt(worldFor(x, PF)), Z = ZONES[z];
+    let h = 70 + 34 * Math.sin(x / 90 + z) + 22 * Math.sin(x / 37);
+    if (Z.k === 'desert') h = Math.round(h / 28) * 28; else if (Z.k === 'swamp' || Z.k === 'lakes') h *= .7; else if (Z.k === 'volcano' || Z.k === 'crater') h += 30 * Math.abs(Math.sin(x / 23));
+    f += R(x, FH - h, 8, h, Z.far);
+  }
+  for (let x = 120; x < fl; x += 260 + r1() * 200) { const z = zoneAt(worldFor(x, PF)); if (ZONES[z].k === 'volcano') f += P.volcano(x, FH, 120 + r1() * 40, shade(ZONES[z].far, .8)); }
+  $('far').innerHTML = '<svg width="'+fl+'" height="'+FH+'" shape-rendering="crispEdges">'+f+'</svg>';
+  // mid hills + big props
+  const ml = Math.ceil(LEN * PM + W), r2 = rng(21); let m = '';
+  for (let x = 0; x < ml; x += 8) {
+    const z = zoneAt(worldFor(x, PM)); const h = 44 + 18 * Math.sin(x / 70 + z * 2) + 8 * Math.sin(x / 19);
+    m += R(x, MH - h, 8, h, ZONES[z].mid);
+  }
+  for (let x = 40; x < ml; x += 90 + r2() * 110) {
+    const Z = ZONES[zoneAt(worldFor(x, PM))], y = MH - 30, dk = shade(Z.mid, .75);
+    if (Z.k === 'desert') m += r2() < .5 ? P.mesa(x, y + 8, 60 + r2() * 40, shade(Z.mid, .85)) : P.cycad(x, y, '#5d8a3a');
+    else if (Z.k === 'swamp') m += P.deadtree(x, y);
+    else if (Z.k === 'jungle') m += P.palm(x, y, 70 + r2() * 50);
+    else if (Z.k === 'volcano') m += r2() < .4 ? P.volcano(x, y + 10, 70 + r2() * 30, dk) : P.smoke(x, y) + P.lavarock(x, y);
+    else if (Z.k === 'lakes') m += P.conifer(x, y, 70 + r2() * 50);
+    else if (Z.k === 'ferns') m += P.treefern(x, y, 60 + r2() * 50);
+    else m += r2() < .5 ? P.spire(x, y, 40 + r2() * 60, dk) : P.crystal(x, y);
+  }
+  $('mid').innerHTML = '<svg width="'+ml+'" height="'+MH+'" shape-rendering="crispEdges">'+m+'</svg>';
+  // near ground, props, signs
+  const gy = NH - G, r3 = rng(31); let n = '';
+  for (let z = -1; z <= 7; z++) {
+    const Z = ZONES[Math.max(0, Math.min(6, z))], a = z < 0 ? 0 : X0 + z * ZW, b = z < 0 ? X0 : z === 7 ? LEN : X0 + (z + 1) * ZW;
+    if (z === 7 && a >= LEN) break;
+    n += R(a, gy, b - a + 4, NH - gy, Z.dirt) + R(a, gy, b - a + 4, 12, Z.top) + R(a, gy + 12, b - a + 4, 4, shade(Z.top, .8));
+  }
+  for (let x = 0; x < LEN; x += 14 + r3() * 18) { const Z = ZONES[zoneAt(x)]; n += R(x, gy + 24 + r3() * (NH - gy - 30), 8, 4, Z.speck); }
+  for (let x = 30; x < LEN; x += 60 + r3() * 90) {
+    const Z = ZONES[zoneAt(x)], t = r3();
+    if (Z.k === 'desert') n += t < .4 ? P.rock(x, gy, '#b0784a') : t < .7 ? P.cycad(x, gy, '#6b9a3a') : P.bones(x, gy);
+    else if (Z.k === 'swamp') n += t < .5 ? P.pool(x, gy, 48 + r3() * 48) : P.reeds(x, gy);
+    else if (Z.k === 'jungle') n += t < .5 ? P.fern(x, gy, '#3e8a48') : P.bush(x, gy, '#2f6b3a');
+    else if (Z.k === 'volcano') n += t < .6 ? P.lavarock(x, gy) : P.bones(x, gy);
+    else if (Z.k === 'lakes') n += t < .4 ? P.pool(x, gy, 60 + r3() * 60) : P.flowers(x, gy);
+    else if (Z.k === 'ferns') n += P.fern(x, gy, t < .5 ? '#2f6b3a' : '#4f9a4a');
+    else n += t < .5 ? P.crystal(x, gy) : P.rock(x, gy, '#4a4458');
+  }
+  let signs = '<div class="sign" style="left:'+(X0 + 150)+'px"><b>'+esc(ZONES[0].name.toUpperCase())+'<small>start</small></b><i></i></div>';
+  for (let z = 1; z < 7; z++) signs += '<div class="sign" style="left:'+(X0 + z * ZW)+'px"><b>'+esc(ZONES[z].name.toUpperCase())+'<small>'+z * 100+' b.</small></b><i></i></div>';
+  signs += '<div class="sign" style="left:'+(X0 + 7 * ZW)+'px"><b>CÍL<small>700 b.</small></b><i></i></div>';
+  $('near').innerHTML = '<svg width="'+LEN+'" height="'+NH+'" shape-rendering="crispEdges">'+n+'</svg>' + signs;
+  fitSky();
+}
+
+/* ---------- camera + runner ---------- */
+let dX = X0, camX = 0, zone = -1, stage = null, sw = 0, sh = 0, tok = 0;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function setZone(z){
+  if (z === zone) return; zone = z; const Z = ZONES[z], rs = document.documentElement.style;
+  rs.setProperty('--s1', Z.sky[0]); const sg = document.querySelectorAll('#sg stop'); [2, 1, 0].forEach((c, i) => sg[i].style.stopColor = Z.sky[c]);
+  $('stars').setAttribute('opacity', z === 6 ? 1 : z === 5 ? .35 : 0);
+  $('era').textContent = Z.short;
+}
+function render(){
+  camX = Math.max(0, dX - W * .38);
+  $('far').style.transform = 'translate3d(' + (-camX * PF) + 'px,0,0)';
+  $('mid').style.transform = 'translate3d(' + (-camX * PM) + 'px,0,0)';
+  $('near').style.transform = 'translate3d(' + (-camX) + 'px,0,0)';
+  $('dino').style.left = (dX - camX) + 'px';
+  setZone(zoneAt(dX));
+}
+function setStage(st, anim){
+  const el = $('dino'), w = Math.max(...st.px.map(r => r.length)) + 2, h = st.px.length + 2;
+  const cb = $('qwrap').hidden ? 140 : document.querySelector('#qwrap .card').getBoundingClientRect().bottom;
+  const room = H - G - cb - 56, fit = Math.min(1.45, W / 440);
+  const sc = Math.max(2, Math.min(Math.round(st.sc * fit * 1.15), Math.floor(room / h)));
+  stage = st; sw = w * sc; sh = h * sc; $('dsvg').innerHTML = sprite(st, sc, true);
+  if (anim) { el.classList.remove('grow'); void el.offsetWidth; el.classList.add('grow'); }
+}
+const xFor = pts => X0 + pts * K;
+function say(t){
+  const s = $('say'); s.textContent = t; s.hidden = false; s.classList.remove('show'); s.style.marginLeft = '0px';
+  const r = s.getBoundingClientRect(); let dx = 0;
+  if (r.left < 8) dx = 8 - r.left; else if (r.right > W - 8) dx = W - 8 - r.right;
+  s.style.marginLeft = dx + 'px'; void s.offsetWidth; s.classList.add('show');
+}
+function tween(x1, dur, my){
+  const x0 = dX;
+  if (!dur) { dX = x1; render(); return Promise.resolve(); }
+  return new Promise(res => { const t0 = performance.now();
+    const f = t => { if (my !== tok) return res(); const k = Math.min(1, (t - t0) / (dur * 1000)); dX = x0 + (x1 - x0) * k; render(); if (k < 1) requestAnimationFrame(f); else res(); };
+    requestAnimationFrame(f); });
+}
+/* effects: zoom on the dinosaur + shake + flash + sparks, all scaled by quality q (0..1) */
+function fx(q, kind){
+  if (calm.matches) return;
+  const cam = $('cam'), ox = dX - camX, oy = H - G - sh / 2;
+  if (q > 0) {
+    const s = 1 + (kind === 'grow' ? .22 : .12 + .5 * q);
+    cam.style.transformOrigin = ox + 'px ' + oy + 'px';
+    cam.animate([{transform:'scale(1)'},{transform:'scale('+s+')',offset:.3},{transform:'scale('+s+')',offset:.62},{transform:'scale(1)'}],{duration:kind === 'grow' ? 1000 : 1350,easing:'ease-in-out'});
+    $('flash').animate([{opacity:Math.min(.75, .12 + .55 * q)},{opacity:0}],{duration:450,easing:'ease-out'});
+  }
+  const a = q > 0 ? 3 + 16 * q : 5, n = 12, fr = [];
+  for (let i = 0; i <= n; i++) { const d = a * (1 - i / n); fr.push({transform:'translate(' + ((i % 2 ? 1 : -1) * d * (.6 + Math.random() * .4)).toFixed(1) + 'px,' + ((Math.random() - .5) * d).toFixed(1) + 'px)'}); }
+  $('shake').animate(fr, {duration: 380 + 320 * q, easing:'linear'});
+  const cnt = q > 0 ? Math.round(8 + 34 * q) : 10, cols = q > 0 ? ['#c6f26b','#ffd166','#ff7a3d','#fff4dc'] : ['#8a7a6a','#b0a090'];
+  for (let i = 0; i < cnt; i++) {
+    const p = document.createElement('div'); p.className = 'pt'; p.style.background = cols[i % cols.length];
+    p.style.left = ox + 'px'; p.style.top = oy + 'px'; $('cam').appendChild(p);
+    const ang = q > 0 ? Math.random() * Math.PI * 2 : Math.PI + Math.random() * Math.PI, dist = (q > 0 ? 60 + 160 * q : 40) * (.5 + Math.random());
+    p.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+Math.cos(ang)*dist+'px,'+(Math.sin(ang)*dist + (q > 0 ? 0 : 30))+'px) scale(.3)',opacity:0}],{duration:700 + Math.random()*500,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish = () => p.remove();
+  }
+  if (q >= .6) { const el = $('dino'); el.classList.add('hot'); setTimeout(() => el.classList.remove('hot'), 1800); }
+}
+function settle(){
+  if (!state) return;
+  tok++; $('dino').classList.remove('run');
+  const st = stageFor(state.score); if (st !== stage) setStage(st);
+  dX = xFor(state.score); render();
+}
+async function runTo(from, to, gain){
+  const my = ++tok, el = $('dino'); $('say').hidden = true;
+  fx(gain / 100);
+  if (gain >= 100) say('ROAAAR!'); else if (!gain) say('…');
+  let grew = null;
+  if (calm.matches) { const st = stageFor(to); if (st !== stage) { setStage(st); grew = st; } await tween(xFor(to), 0, my); }
+  else {
+    await wait(gain ? 800 : 500); if (my !== tok) return;
+    if (gain && stage === STAGES[0]) { setStage(STAGES[1], true); fx(.4, 'grow'); grew = STAGES[1]; say('VYLÍHL SE!'); await wait(800); if (my !== tok) return; }
+    const stops = []; for (let t = 100; t <= 600; t += 100) if (t > from && t < to) stops.push(t);
+    stops.push(to);
+    let cur = from;
+    if (to > from) el.classList.add('run');
+    for (const e of stops) {
+      if (e > cur) await tween(xFor(e), Math.max(.35, (e - cur) / 100 * 1.15), my);
+      if (my !== tok) return;
+      cur = e;
+      const st = stageFor(e);
+      if (st !== stage) {
+        el.classList.remove('run'); setStage(st, true); fx(.6, 'grow'); grew = st;
+        say('VYROSTL: ' + st.name.toUpperCase() + '!'); await wait(1100); if (my !== tok) return;
+        if (e !== to) el.classList.add('run');
+      }
+    }
+    el.classList.remove('run');
+  }
+  if (gain) say('+' + gain + (grew && grew !== STAGES[1] ? ' · ' + grew.name.toUpperCase() : ''));
+}
+let rz = 0;
+addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { build(); const st = stage; stage = null; setStage(st || STAGES[0]); render(); }, 150); });
+
+sky(); build(); setStage(STAGES[0]); render();
 $('legend').innerHTML = STAGES.map(d => '<span>' + small(d) + (d.at > 1 ? d.at + '+' : d.at ? '1+' : '0') + '</span>').join('');
 
 /* ---------- day + question pick ---------- */
 const now = new Date(), day = Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate()) - new Date(2026,11,1)) / 864e5) + 1;
-function rng(seed){return()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296}}
 const POOL = (window.QUESTIONS || []).slice();
 function pick(){
   if (POOL.length <= N) return POOL.slice(0, N);
@@ -286,20 +483,17 @@ function pick(){
 }
 const QS = pick();
 $('daymeta').textContent = 'VÝPRAVA #' + day + ' · ' + QS.length + ' OTÁZEK';
-const ERAS = [[0,'TRIAS',''],[200,'JURA','e1'],[450,'KŘÍDA','e2']];
 
 /* ---------- game ---------- */
 let state = null, timerId = null;
 function start(){
   state = {i:0, score:0, res:[], used:[]};
   $('intro').hidden = true; $('end').hidden = true; $('hud').hidden = false; $('qwrap').hidden = false; $('bar').hidden = false;
-  $('track').hidden = false; $('say').hidden = true; ticks(); stage = null; setStage(STAGES[0]); moveTo(0, 0);
+  tok++; $('say').hidden = true; stage = null; dX = X0; setStage(STAGES[0]); render();
   ask();
 }
 function updHud(){
   $('score').textContent = fmt(state.score);
-  const era = ERAS.filter(e => state.score >= e[0]).pop();
-  $('era').textContent = era[1]; document.body.className = era[2];
   $('dots').innerHTML = QS.map((q,i)=>'<i class="'+(state.res[i]?state.res[i].cls:(i===state.i?'now':''))+'"></i>').join('');
   $('count').textContent = 'OTÁZKA ' + Math.min(state.i+1, QS.length) + ' / ' + QS.length;
 }
@@ -353,71 +547,9 @@ function lookup(q, v){
   const near = e.filter(x => x.k.length >= 5 && lev(x.k, k) <= 1);
   return near.length && near.every(x => x.name === near[0].name) ? near[0] : null;
 }
-const topNames = q => { const t = Math.max(...Object.keys(q.tiers).map(Number)); return q.tiers[t].map(l => String(l).split('|')[0].trim()); };
-function rightText(q){ return q.type === 'name' ? 'Za ' + Math.max(...Object.keys(q.tiers).map(Number)) + ' b.: ' + topNames(q).join(', ') : q.type === 'choice' ? q.options[q.answer] : q.type === 'text' ? q.answers[0] : fmt(q.answer) + (q.unit ? ' ' + q.unit : ''); }
-/* ---------- the runner: total score on a 0–700 track, grows every 100 ---------- */
-const MAXP = () => Math.max(100, QS.length * 100);
-function ticks(){
-  const M = MAXP(); let h = '';
-  for (let v = 0; v <= M; v += 50) { const m = v % 100 === 0; h += '<div class="tk' + (m ? ' t' : '') + '" style="left:' + (v / M * 100) + '%">' + (m ? '<span>' + v + '</span>' : '') + '</div>'; }
-  $('ticks').innerHTML = h;
-}
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const wait = ms => new Promise(r => setTimeout(r, ms));
-let stage = null, tok = 0, sw = 0, shownAt = 0;
-function setStage(st, anim){
-  const el = $('dino'), W = $('track').clientWidth, w = Math.max(...st.px.map(r => r.length)) + 2, h = st.px.length + 2;
-  const cb = $('qwrap').hidden ? 120 : document.querySelector('#qwrap .card').getBoundingClientRect().bottom;
-  const room = innerHeight - 172 - cb - 44, fit = Math.min(1, W / 440);
-  const sc = Math.max(2, Math.min(Math.round(st.sc * fit), Math.floor(room / h)));
-  stage = st; sw = w * sc; $('dsvg').innerHTML = sprite(st, sc, true);
-  if (anim) { el.classList.remove('grow'); void el.offsetWidth; el.classList.add('grow'); }
-}
-function moveTo(v, dur){
-  const el = $('dino'), W = $('track').clientWidth, x = v / MAXP() * W;
-  const left = Math.max(sw / 2 - 16, Math.min(W - sw / 2 + 16, x));
-  el.style.transition = dur ? 'left ' + dur + 's linear' : 'none';
-  $('fill').style.transition = dur ? 'width ' + dur + 's linear' : 'none';
-  el.style.left = left + 'px'; $('fill').style.width = (x + 6) + 'px'; shownAt = v;
-  return wait(dur * 1000);
-}
-function say(t){
-  const s = $('say'); s.textContent = t; s.hidden = false; s.classList.remove('show'); s.style.marginLeft = '0px';
-  const r = s.getBoundingClientRect(); let dx = 0;
-  if (r.left < 8) dx = 8 - r.left; else if (r.right > innerWidth - 8) dx = innerWidth - 8 - r.right;
-  s.style.marginLeft = dx + 'px'; void s.offsetWidth; s.classList.add('show');
-}
-function settle(){
-  if (!state) return;
-  tok++; $('dino').classList.remove('run');
-  const st = stageFor(state.score); if (st !== stage) setStage(st);
-  moveTo(state.score, 0);
-}
-async function runTo(from, to, gain){
-  const my = ++tok, el = $('dino'); $('say').hidden = true;
-  let grew = null;
-  if (calm.matches || to === from) { const st = stageFor(to); if (st !== stage) { setStage(st); grew = st; } moveTo(to, 0); }
-  else {
-    let cur = from;
-    if (stage === STAGES[0]) { setStage(STAGES[1], true); grew = STAGES[1]; say('VYLÍHL SE!'); await wait(650); if (my !== tok) return; }
-    const stops = []; for (let t = 100; t <= 600; t += 100) if (t > from && t < to) stops.push(t);
-    stops.push(to);
-    el.classList.add('run');
-    for (const e of stops) {
-      await moveTo(e, Math.max(.3, (e - cur) / 100 * .75)); if (my !== tok) return;
-      cur = e;
-      const st = stageFor(e);
-      if (st !== stage) {
-        el.classList.remove('run'); setStage(st, true); moveTo(e, 0); grew = st;
-        say('VYROSTL: ' + st.name.toUpperCase() + '!'); await wait(900); if (my !== tok) return;
-        if (e !== to) el.classList.add('run');
-      }
-    }
-    el.classList.remove('run');
-  }
-  say('+' + gain + (grew && grew !== STAGES[1] ? ' · ' + grew.name.toUpperCase() : ''));
-}
-addEventListener('resize', () => { if (state && !$('track').hidden) { const st = stage || stageFor(state.score); stage = null; setStage(st); ticks(); moveTo(shownAt, 0); } });
+const topPts = q => Math.max(...Object.keys(q.tiers).map(Number));
+const topNames = q => q.tiers[topPts(q)].map(l => String(l).split('|')[0].trim());
+function rightText(q){ return q.type === 'name' ? 'Za ' + topPts(q) + ' b.: ' + topNames(q).join(', ') : q.type === 'choice' ? q.options[q.answer] : q.type === 'text' ? q.answers[0] : fmt(q.answer) + (q.unit ? ' ' + q.unit : ''); }
 function answer(v){
   if (!state || state.done) return;
   state.done = true; clearInterval(timerId);
@@ -431,10 +563,13 @@ function answer(v){
   if (q.type === 'choice') document.querySelectorAll('.opt').forEach(b => { b.disabled = true; const i = +b.dataset.i; if (i === q.answer) b.classList.add('ok'); else if (String(i) === String(v)) b.classList.add('no'); });
   else $('ans').disabled = true;
   const head = v === null ? '⏱ Čas vypršel' : q.type === 'name' ? (hit ? '✓ ' + esc(hit.name) : dup ? '✗ ' + esc(found.name) + ' už dnes padla' : '✗ Tohle v databázi nemáme') : g >= 1 ? '✓ Správně' : g > 0 ? '≈ Těsně vedle' : '✗ Vedle';
-  if (q.type === 'name') $('fb').innerHTML = '<div class="res '+cls+'">' + head + ' · +' + pts + '</div>' + (pts >= Math.max(...Object.keys(q.tiers).map(Number)) ? '<p>Nejvzácnější odpověď v databázi!</p>' : QS.slice(state.i + 1).includes(q) ? '<p>Příště zkus vzácnější místnost.</p>' : '<p>Nejvzácnější: <b>' + esc(topNames(q).join(', ')) + '</b></p>') + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
-  else $('fb').innerHTML = '<div class="res '+cls+'">' + head + ' · +' + pts + '</div>' + (g < 1 ? '<p>Správně: <b>' + esc(rightText(q)) + '</b></p>' : '') + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
+  let more = '';
+  if (q.type === 'name') more = pts >= topPts(q) ? '<p>Nejvzácnější odpověď v databázi!</p>' : QS.slice(state.i + 1).includes(q) ? '<p>Příště zkus vzácnější místnost.</p>' : '<p>Nejvzácnější: <b>' + esc(topNames(q).join(', ')) + '</b></p>';
+  else if (g < 1) more = '<p>Správně: <b>' + esc(rightText(q)) + '</b></p>';
+  $('fb').innerHTML = '<div class="res '+cls+'">' + head + ' · +' + pts + '</div>' + more + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
   $('fb').hidden = false;
-  runTo(state.score - pts, state.score, pts); updHud();
+  updHud();
+  runTo(state.score - pts, state.score, pts);
   $('go').hidden = false; $('go').textContent = state.i === QS.length - 1 ? 'VÝSLEDEK ▶' : 'DÁL ▶';
   setTimeout(() => $('go').focus(), 30);
 }
@@ -444,12 +579,12 @@ function next(){
   ask();
 }
 function finish(){
-  $('qwrap').hidden = true; $('bar').hidden = true; $('track').hidden = true;
-  tok++;
+  settle();
+  $('qwrap').hidden = true; $('bar').hidden = true; $('say').hidden = true;
   const s = state.score, st = stageFor(s), nx = STAGES.find(x => x.at > s && x.at > 1);
   $('etot').textContent = fmt(s) + ' b.';
-  $('ehero').innerHTML = sprite(st, Math.max(3, Math.min(st.sc, Math.floor(Math.min(innerWidth - 80, 300) / (Math.max(...st.px.map(r => r.length)) + 2)))));
-  $('evs').textContent = st === STAGES[0] ? 'Vejce se nevylíhlo. Zítra to vyjde!' : 'Vyrostl jsi do: ' + st.name + '.' + (nx ? ' Do dalšího stupně (' + nx.name + ') chybělo ' + (nx.at - s) + ' b.' : ' Vládneš pravěku!');
+  $('ehero').innerHTML = sprite(st, Math.max(3, Math.min(st.sc, Math.floor(Math.min(W - 80, 300) / (Math.max(...st.px.map(r => r.length)) + 2)))));
+  $('evs').textContent = st === STAGES[0] ? 'Vejce se nevylíhlo. Zítra to vyjde!' : 'Doběhl jsi do území ' + ZONES[zoneAt(xFor(s))].name + ' a vyrostl do: ' + st.name + '.' + (nx ? ' Do dalšího stupně (' + nx.name + ') chybělo ' + (nx.at - s) + ' b.' : ' Vládneš pravěku!');
   $('estado').innerHTML = STAGES.map(x => '<div class="' + (x.at <= s ? '' : 'off') + '">' + sprite(x, 2) + '<small>' + (x.at > 1 ? x.at + '+' : x.at ? '1+' : '0') + ' · ' + esc(x.name) + '</small></div>').join('');
   $('erev').innerHTML = QS.map((q,i)=>{ const r = state.res[i]; const sm = q.type === 'name' ? 'Tvoje: ' + (r.hit ? r.hit.name : (r.given || '—')) + ' · ' + rightText(q) : rightText(q); return '<li><span class="m'+(r.pts?'':' no')+'">+'+r.pts+'</span><span>'+esc(q.q)+'<small>'+esc(sm)+'</small></span></li>'; }).join('');
   const rec = store.get('zdarillion-best') || {}; if (!rec[day] || s > rec[day]) rec[day] = s; store.set('zdarillion-best', rec);
