@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Žďárillion · hodnocení učitelů</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE: pracovní nástroj k pravěké hře, stručné popisky.
+   IDEA: hodnoticí arch: každý učitel jeden řádek, body jako na stupnici ve hře, dinosaurus podle bodů.
+   PICTURE: lišta postupu s počtem ohodnocených nahoře, pod ní řádky se stupnicí tlačítek.
+   COLOUR and TYPE: tmavě zelená pralesa, limetková pro vybrané, lávová pro „ven“; VT323.
+   LAYOUT: jeden sloupec do 760px, sticky lišta s postupem a exportem, skupiny podle kabinetů. */
+:root{--bg:#10241b;--panel:#163024;--panel2:#0f1f17;--ink:#fff4dc;--mute:#a8bfa0;--lava:#ff7a3d;--lime:#c6f26b;--line:rgba(198,242,107,.2);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.2 VT323,ui-monospace,monospace}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:16px 12px 80px}
+h1{margin:6px 0 2px;font-weight:400;font-size:44px;line-height:1;text-shadow:-2px 0 0 var(--lava),2px 0 0 var(--lime)}
+.lead{color:var(--mute);margin:4px 0 12px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:2px solid var(--line)}
+.prog{display:flex;align-items:center;gap:10px}
+.meter{flex:1;height:14px;background:var(--panel2);border:2px solid var(--line)}
+.meter i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tb{min-height:44px;padding:0 14px;background:var(--panel2);border:2px solid var(--line);cursor:pointer}
+.tb.on{border-color:var(--lime);color:var(--lime)}
+.tb.p{background:var(--lava);border-color:var(--lava);color:#2a1006}
+.tb:focus-visible,.sc button:focus-visible,.nick:focus{outline:3px solid #fff;outline-offset:1px}
+h2{font-weight:400;font-size:26px;color:var(--lava);margin:22px 0 6px;display:flex;justify-content:space-between;gap:8px}
+h2 small{font-size:18px;color:var(--mute)}
+.t{padding:10px 0;border-bottom:2px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.t.out .nm{text-decoration:line-through;color:var(--mute)}
+.nm{font-size:24px;line-height:1}
+.nm small{display:block;font-size:16px;color:var(--mute);margin-top:2px}
+.sc{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.sc button{min-width:44px;height:40px;padding:0 6px;background:var(--panel2);border:2px solid var(--line);cursor:pointer;font-size:20px}
+.sc button:hover{border-color:var(--lime)}
+.sc button.on{background:var(--lime);border-color:var(--lime);color:#14200f}
+.sc button.x.on{background:var(--lava);border-color:var(--lava);color:#2a1006}
+.nick{grid-column:1/-1;height:38px;padding:0 10px;background:var(--panel2);border:1px solid var(--line);font-size:18px;outline:none}
+.nick::placeholder{color:#6f8a6a}
+#out{width:100%;min-height:180px;margin-top:10px;background:var(--panel2);color:var(--ink);border:2px solid var(--line);padding:10px;font:17px/1.25 VT323,monospace}
+.note{font-size:16px;color:var(--mute);margin-top:6px}
+[hidden]{display:none!important}
+@media(max-width:600px){.t{grid-template-columns:1fr}.sc{justify-content:flex-start}.sc button{min-width:40px;flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>HODNOCENÍ UČITELŮ</h1>
+  <div class="lead">Druhá otázka Žďárillionu: „Jmenuj učitele“. Čím méně známý, tím víc bodů. „Ven“ = nebude ve hře.</div>
+  <div class="top">
+    <div class="prog"><div class="meter"><i id="bar"></i></div><span id="cnt">0 / 78</span></div>
+    <div class="tools">
+      <button class="tb" id="only">JEN NEOHODNOCENÍ</button>
+      <button class="tb p" id="exp">HOTOVO · VYGENEROVAT TEXT</button>
+    </div>
+  </div>
+  <div id="list"></div>
+  <div id="expbox" hidden>
+    <h2>Text pro Clauda</h2>
+    <div class="row tools"><button class="tb p" id="copy">KOPÍROVAT</button></div>
+    <textarea id="out" readonly></textarea>
+    <div class="note">Zkopíruj a pošli do chatu. Hodnocení se ukládá i v tomhle prohlížeči.</div>
+  </div>
+</div>
+<script>
+{
+const T = [{"j": "Markéta", "p": "Becková", "g": "Čj", "s": "Čj, Hst", "v": 30}, {"j": "Michaela", "p": "Bečková", "g": "Čj", "s": "Čj, TPs, JaS", "v": 15}, {"j": "Tomáš", "p": "Harcuba", "g": "Čj", "s": "Čj", "v": 60}, {"j": "Olga", "p": "Hrubá", "g": "Čj", "s": "Lat", "v": 30}, {"j": "Robert", "p": "Müller", "g": "Čj", "s": "Hst", "v": 15}, {"j": "Blanka", "p": "Pešoutová", "g": "Čj", "s": "Čj, HSt, ÚDJ, JaS, knihovna", "v": 10}, {"j": "Mariana", "p": "Prouzová", "g": "Čj", "s": "Čj", "v": 30}, {"j": "Blanka", "p": "Činátlová", "g": "Čj", "s": "Čj, KA", "v": 10}, {"j": "Jana", "p": "Fantová", "g": "Cj 1", "s": "Nj", "v": 10}, {"j": "Radim", "p": "Friedel", "g": "Cj 1", "s": "Aj, Fj", "v": 60}, {"j": "Marek", "p": "Hovorka", "g": "Cj 1", "s": "Aj", "v": 10}, {"j": "Iva", "p": "Hájková", "g": "Cj 1", "s": "Aj, Tv", "v": 30}, {"j": "Helena", "p": "Koubková", "g": "Cj 1", "s": "Aj, Nj", "v": 10}, {"j": "Kateřina", "p": "Pastrňáková", "g": "Cj 1", "s": "Aj", "v": 15}, {"j": "Nghia", "p": "Phung", "g": "Cj 1", "s": "CAE", "v": 100}, {"j": "Emily", "p": "Průcha", "g": "Cj 1", "s": "Aj", "v": 85}, {"j": "Alena", "p": "Skarnitzlová", "g": "Cj 1", "s": "Aj, FCEK", "v": 15}, {"j": "Michaela", "p": "Beránková", "g": "Cj 2", "s": "Nj", "v": null}, {"j": "Adéla", "p": "Brožová", "g": "Cj 2", "s": "Fj, CFF, Špa", "v": null}, {"j": "Lucie", "p": "Jeníčková", "g": "Cj 2", "s": "Fj, Tv", "v": null}, {"j": "Alena", "p": "Kingham", "g": "Cj 2", "s": "Nj, Čj", "v": null}, {"j": "Dana", "p": "Rakovcová", "g": "Cj 2", "s": "Nj, Z", "v": null}, {"j": "Filip", "p": "Beran", "g": "Ma", "s": "M, DG", "v": null}, {"j": "Ludmila", "p": "Knappová", "g": "Ma", "s": "M, MaM", "v": null}, {"j": "Jan", "p": "Matoušek", "g": "Ma", "s": "M, MaM, Inf, ApEk", "v": null}, {"j": "Milan", "p": "Ondič", "g": "Ma", "s": "M, Aj", "v": null}, {"j": "Peter", "p": "Višňovský", "g": "Ma", "s": "M, SM, UVM, Alg", "v": null}, {"j": "Lydia", "p": "Ceháková", "g": "Fy", "s": "Fy, Lab", "v": null}, {"j": "Kateřina", "p": "Herynková", "g": "Fy", "s": "F, Lab, Inf", "v": null}, {"j": "Michal", "p": "Janík", "g": "Fy", "s": "UVM", "v": null}, {"j": "Sylva", "p": "Jarošová", "g": "Fy", "s": "F, Lab, Inf, SFy", "v": null}, {"j": "Martin", "p": "Kapoun", "g": "Fy", "s": "F, Lab, F20, SMF", "v": null}, {"j": "Kristýna", "p": "Krejčiříková", "g": "Fy", "s": "M, DG", "v": null}, {"j": "Anna", "p": "Otrubová", "g": "Fy", "s": "M, DG, MaM", "v": null}, {"j": "Jan", "p": "Růžička", "g": "Fy", "s": "F", "v": null}, {"j": "Štěpán", "p": "Tichý", "g": "Fy", "s": "Psy", "v": null}, {"j": "Anna", "p": "Čumlivská", "g": "Fy", "s": "Vv, Ev", "v": null}, {"j": "Jakub", "p": "Šebek", "g": "Fy", "s": "UVM", "v": null}, {"j": "Radek", "p": "Šmíd", "g": "Fy", "s": "M, Inf", "v": null}, {"j": "Aneta", "p": "Fuksová", "g": "Che", "s": "Ch, Př, Lab", "v": null}, {"j": "Marie", "p": "Gregorová", "g": "Che", "s": "Ch, Lab", "v": null}, {"j": "Hana", "p": "Korbeliusová", "g": "Che", "s": "Ch", "v": null}, {"j": "Hana", "p": "Schorná", "g": "Che", "s": "Lab, PřC, Ch", "v": null}, {"j": "Štěpán", "p": "Chytrý", "g": "Bi", "s": "BiČ", "v": null}, {"j": "Jana", "p": "Hlávková", "g": "Bi", "s": "Aj, Vv, DU", "v": null}, {"j": "František", "p": "Kučera", "g": "Bi", "s": "Bi, Lab, Přv, Přp, PřC, Včel", "v": null}, {"j": "Veronika", "p": "Sirovátková", "g": "Bi", "s": "Aj, Hv", "v": null}, {"j": "Jan", "p": "Turnovský", "g": "Bi", "s": "Bi, Lab, SBi", "v": null}, {"j": "Pavel", "p": "Vávra", "g": "Bi", "s": "Bi", "v": null}, {"j": "Martina", "p": "Broncová", "g": "Sv", "s": "Pol", "v": null}, {"j": "Jan", "p": "Bárta", "g": "Sv", "s": "D", "v": null}, {"j": "Jan", "p": "Kolář", "g": "Sv", "s": "Hst", "v": null}, {"j": "Štěpán", "p": "Molt", "g": "Sv", "s": "Děj, Hst", "v": null}, {"j": "Eva", "p": "Neumannová", "g": "Sv", "s": "Čj, ÚDJ, DS", "v": null}, {"j": "Miroslav", "p": "Pešek", "g": "Sv", "s": "Děj, DPM, GPC, MPr", "v": null}, {"j": "Petr", "p": "Soulek", "g": "Sv", "s": "Z, Tv, RGs, SEk", "v": null}, {"j": "Petr", "p": "Zemánek", "g": "Sv", "s": "D, Vla", "v": null}, {"j": "Ondřej", "p": "Černý", "g": "Sv", "s": "FyNř", "v": null}, {"j": "Václav", "p": "Akrman", "g": "Tv", "s": "Tv", "v": null}, {"j": "Helena", "p": "Kalousová", "g": "Tv", "s": "Tv", "v": null}, {"j": "Dana", "p": "Němečková", "g": "Tv", "s": "Tv, Bi, Lab, Přp", "v": null}, {"j": "Jan", "p": "Pulec", "g": "Tv", "s": "Tv, Z, SH", "v": null}, {"j": "Jakub", "p": "Velenský", "g": "Tv", "s": "Tv", "v": null}, {"j": "Martin", "p": "Bouma", "g": "Est", "s": "Orchestr, HUS", "v": null}, {"j": "Magdalena", "p": "Capková", "g": "Est", "s": "Vv, Ev, Gra, OSV", "v": null}, {"j": "Karla", "p": "Chmelíková", "g": "Est", "s": "VV, Ev", "v": null}, {"j": "Roman", "p": "Michálek", "g": "Est", "s": "Hv, Ev, Sbor, Voc", "v": null}, {"j": "Adam", "p": "Kozák", "g": "Inf", "s": "Inf", "v": null}, {"j": "Igor", "p": "Vujovič", "g": "Inf", "s": "Inf, Prg", "v": null}, {"j": "Milena", "p": "Bustová", "g": "Vedení a kanceláře", "s": "M, Z, Přv", "v": null}, {"j": "Marcela", "p": "Grabmüllerová", "g": "Vedení a kanceláře", "s": "zástupce ředitele, GDPR, Nj, Tv", "v": null}, {"j": "Daniela", "p": "Hozdová", "g": "Vedení a kanceláře", "s": "Knihovna", "v": null}, {"j": "Eva", "p": "Kaslová", "g": "Vedení a kanceláře", "s": "účetní + ekonom", "v": null}, {"j": "Monika", "p": "Příplatová", "g": "Vedení a kanceláře", "s": "hospodářka", "v": null}, {"j": "Barbora", "p": "Semerádová", "g": "Vedení a kanceláře", "s": "školní psycholožka, výchovná poradkyně, Vla, Psy", "v": null}, {"j": "Martin", "p": "Wohanka", "g": "Vedení a kanceláře", "s": "Správce IT", "v": null}, {"j": "Vladimír", "p": "Šmahaj", "g": "Vedení a kanceláře", "s": "zástupce ředitele, Ch, Lab, SCh", "v": null}, {"j": "Karel", "p": "Žďárek", "g": "Vedení a kanceláře", "s": "ředitel, Aj", "v": null}];
+const PTS = [10, 15, 30, 60, 85, 100];
+const KEY = 'zdarillion-ucitele';
+const id = t => t.p + '|' + t.j;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+T.forEach(t => { if (!st[id(t)]) st[id(t)] = {v: t.v ?? null, n: ''}; });
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+let only = false;
+function draw(){
+  const groups = [...new Set(T.map(t => t.g))];
+  $l.innerHTML = groups.map(g => {
+    const ts = T.filter(t => t.g === g), done = ts.filter(t => st[id(t)].v !== null).length;
+    const rows = ts.filter(t => !only || st[id(t)].v === null).map(t => {
+      const s = st[id(t)], k = esc(id(t));
+      return '<div class="t' + (s.v === 0 ? ' out' : '') + '" data-k="' + k + '"><div class="nm">' + esc(t.j + ' ' + t.p) + '<small>' + esc(t.s) + '</small></div><div class="sc">' +
+        PTS.map(p => '<button data-v="' + p + '" class="' + (s.v === p ? 'on' : '') + '">' + p + '</button>').join('') +
+        '<button data-v="0" class="x' + (s.v === 0 ? ' on' : '') + '">ven</button></div>' +
+        '<input class="nick" value="' + esc(s.n) + '" placeholder="přezdívky, jiné zápisy (odděl čárkou)" aria-label="Přezdívky pro ' + esc(t.j + ' ' + t.p) + '"></div>';
+    }).join('');
+    return rows ? '<h2>' + esc(g) + '<small>' + done + ' / ' + ts.length + '</small></h2>' + rows : '';
+  }).join('') || '<p class="lead">Všichni jsou ohodnocení. Klikni na HOTOVO.</p>';
+  prog();
+}
+function prog(){
+  const n = T.filter(t => st[id(t)].v !== null).length;
+  $('cnt').textContent = n + ' / ' + T.length; $('bar').style.width = (n / T.length * 100) + '%';
+}
+function $(x){ return document.getElementById(x); }
+const $l = $('list');
+$l.addEventListener('click', e => {
+  const b = e.target.closest('.sc button'); if (!b) return;
+  const row = b.closest('.t'), k = row.dataset.k, v = +b.dataset.v;
+  st[k].v = st[k].v === v ? null : v; save();
+  row.querySelectorAll('.sc button').forEach(x => x.classList.toggle('on', +x.dataset.v === st[k].v));
+  row.classList.toggle('out', st[k].v === 0);
+  const h = row.previousElementSibling && [...$l.querySelectorAll('h2')].filter(x => x.compareDocumentPosition(row) & 4).pop();
+  if (h) { const g = T.find(t => id(t) === k).g, ts = T.filter(t => t.g === g); h.querySelector('small').textContent = ts.filter(t => st[id(t)].v !== null).length + ' / ' + ts.length; }
+  prog();
+});
+$l.addEventListener('input', e => { if (!e.target.classList.contains('nick')) return; st[e.target.closest('.t').dataset.k].n = e.target.value; save(); });
+$('only').onclick = () => { only = !only; $('only').classList.toggle('on', only); draw(); };
+$('exp').onclick = () => {
+  const by = {}; T.forEach(t => { const s = st[id(t)]; const key = s.v === null ? 'neohodnoceno' : s.v === 0 ? 'ven' : s.v; (by[key] = by[key] || []).push(t.j + ' ' + t.p + (s.n.trim() ? ' (' + s.n.trim() + ')' : '')); });
+  const order = [...PTS.slice().reverse(), 'ven', 'neohodnoceno'];
+  $('out').value = 'HODNOCENÍ UČITELŮ\n' + order.filter(k => by[k]).map(k => (typeof k === 'number' ? k + ' b.' : k.toUpperCase()) + ': ' + by[k].join(', ')).join('\n');
+  $('expbox').hidden = false; $('expbox').scrollIntoView({behavior:'smooth'});
+};
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('out').value); $('copy').textContent = 'ZKOPÍROVÁNO ✓'; }
+  catch (e) { $('out').select(); $('copy').textContent = 'OZNAČENO, ZKOPÍRUJ RUČNĚ'; }
+  setTimeout(() => $('copy').textContent = 'KOPÍROVAT', 2000);
+};
+draw();
+}
+</script>
+</body>
+</html>
