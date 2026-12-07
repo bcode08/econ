@@ -486,8 +486,8 @@ addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { bui
 sky(); build(); setStage(STAGES[0]); render();
 $('legend').innerHTML = STAGES.map(d => '<span>' + small(d) + (d.at > 1 ? d.at + '+' : d.at ? '1+' : '0') + '</span>').join('');
 
-/* ---------- day + question pick ---------- */
-const now = new Date(), day = Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate()) - new Date(2026,11,1)) / 864e5) + 1;
+/* ---------- week + question pick: one expedition per week, Monday to Sunday ---------- */
+const now = new Date(), day = Math.floor(Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate()) - new Date(2026,10,30)) / 864e5) / 7) + 1;
 const POOL = (window.QUESTIONS || []).slice();
 function pick(){
   if (POOL.length <= N) return POOL.slice(0, N);
@@ -496,7 +496,7 @@ function pick(){
   return a.slice(0, N);
 }
 const QS = pick();
-$('daymeta').textContent = 'VÝPRAVA #' + day + ' · ' + QS.length + ' OTÁZEK';
+$('daymeta').textContent = 'TÝDEN #' + day + ' · ' + QS.length + ' OTÁZEK';
 
 /* ---------- game ---------- */
 let state = null, timerId = null;
@@ -568,7 +568,7 @@ function aiPrompt(q, v){
   return 'Jsi rozhodčí české kvízové hry ve stylu Krillion. Hráč dostal otázku a napsal jednu odpověď.\n'
     + 'Otázka: „' + q.q + '“\n' + (q.ai && q.ai !== true ? 'Kontext: ' + q.ai + '\n' : '')
     + 'Odpověď hráče: „' + v + '“\n'
-    + (used.length ? 'Tyto odpovědi už hráč dnes použil (stejná věc jinými slovy se nepočítá): ' + used.join(', ') + '\n' : '')
+    + (used.length ? 'Tyto odpovědi už hráč v této hře použil (stejná věc jinými slovy se nepočítá): ' + used.join(', ') + '\n' : '')
     + (cal ? 'Pro kalibraci – takhle jsou obodované známé odpovědi:\n' + cal + '\n' : '')
     + 'Rozhodni:\n1) valid: je odpověď věcně správná odpověď na otázku? Toleruj překlepy, chybějící diakritiku, zkratky a přezdívky. Vtipy, nesmysly a vymyšlené věci = false.\n'
     + '2) dup: je to stejná věc jako některá už použitá odpověď?\n'
@@ -621,12 +621,12 @@ async function answer(v, ai){
     if (!state || state.i !== my || state.done) return;
     if (err) return missed(v, '„' + esc(v) + '“ v databázi nemáme' + (err.code === 'rate_limited' ? ' (AI je přetížená)' : ''));
     if (!r.valid) return missed(v, '„' + esc(v) + '“ neplatí' + (r.why ? ' – ' + esc(r.why) : ''));
-    if (r.dup) return missed(v, esc(r.name) + ' už dnes padla');
+    if (r.dup) return missed(v, esc(r.name) + ' už padla');
     return answer(v, {name: r.name, pts: r.pts, why: r.why, ai: true});
   }
   const uk = found ? q.q + '|' + found.name : '';
   const dup = !!found && state.used.includes(uk), hit = dup ? null : found;
-  if (q.type === 'name' && v !== null && !hit) return missed(v, dup ? esc(found.name) + ' už dnes padla' : '„' + esc(v) + '“ v databázi nemáme');   // keep the round going while time lasts
+  if (q.type === 'name' && v !== null && !hit) return missed(v, dup ? esc(found.name) + ' už padla' : '„' + esc(v) + '“ v databázi nemáme');   // keep the round going while time lasts
   state.done = true; clearInterval(timerId); $('miss').hidden = true;
   if (hit) state.used.push(uk);
   const g = q.type === 'name' ? (hit ? 1 : 0) : grade(q, v);
@@ -636,7 +636,7 @@ async function answer(v, ai){
   state.score += pts;
   if (q.type === 'choice') document.querySelectorAll('.opt').forEach(b => { b.disabled = true; const i = +b.dataset.i; if (i === q.answer) b.classList.add('ok'); else if (String(i) === String(v)) b.classList.add('no'); });
   else $('ans').disabled = true;
-  const head = v === null ? '⏱ Čas vypršel' : q.type === 'name' ? (hit ? '✓ ' + esc(hit.name) : dup ? '✗ ' + esc(found.name) + ' už dnes padla' : '✗ Tohle v databázi nemáme') : g >= 1 ? '✓ Správně' : g > 0 ? '≈ Těsně vedle' : '✗ Vedle';
+  const head = v === null ? '⏱ Čas vypršel' : q.type === 'name' ? (hit ? '✓ ' + esc(hit.name) : dup ? '✗ ' + esc(found.name) + ' už padla' : '✗ Tohle v databázi nemáme') : g >= 1 ? '✓ Správně' : g > 0 ? '≈ Těsně vedle' : '✗ Vedle';
   let more = '';
   if (q.type === 'name' && hit && hit.ai) more = '<p>🦖 Hodnotila AI' + (hit.why ? ': ' + esc(hit.why) : '') + '</p>';
   else if (q.type === 'name') more = pts >= topPts(q) ? '<p>Nejvzácnější odpověď v databázi!</p>' : QS.slice(state.i + 1).includes(q) ? '<p>Příště zkus něco vzácnějšího.</p>' : '<p>Nejvzácnější: <b>' + esc(topNames(q).slice(0, 4).join(', ') + (topNames(q).length > 4 ? '…' : '')) + '</b></p>';
@@ -662,8 +662,8 @@ function finish(){
   $('evs').textContent = st === STAGES[0] ? 'Vejce se nevylíhlo. Příště to vyjde!' : 'Doběhl jsi do území ' + ZONES[zoneAt(xFor(s))].name + ' a vyrostl do: ' + st.name + '.' + (nx ? ' Do dalšího stupně (' + nx.name + ') chybělo ' + (nx.at - s) + ' b.' : ' Vládneš pravěku!');
   $('estado').innerHTML = STAGES.map(x => '<div class="' + (x.at <= s ? '' : 'off') + '">' + sprite(x, 2) + '<small>' + (x.at > 1 ? x.at + '+' : x.at ? '1+' : '0') + ' · ' + esc(x.name) + '</small></div>').join('');
   $('erev').innerHTML = QS.map((q,i)=>{ const r = state.res[i]; const sm = q.type === 'name' ? 'Tvoje: ' + (r.hit ? r.hit.name : '—') + (r.miss.length ? ' (vedle: ' + r.miss.join(', ') + ')' : '') + ' · ' + rightText(q) : rightText(q); return '<li><span class="m'+(r.pts?'':' no')+'">+'+r.pts+'</span><span>'+esc(q.q)+'<small>'+esc(sm)+'</small></span></li>'; }).join('');
-  const rec = store.get('zdarillion-best') || {}; if (!rec[day] || s > rec[day]) rec[day] = s; store.set('zdarillion-best', rec);
-  $('ebest').textContent = 'DNEŠNÍ NEJLEPŠÍ: ' + fmt(rec[day]) + ' · REKORD: ' + fmt(Math.max(...Object.values(rec)));
+  const rec = store.get('zdarillion-best-week') || {}; if (!rec[day] || s > rec[day]) rec[day] = s; store.set('zdarillion-best-week', rec);
+  $('ebest').textContent = 'NEJLEPŠÍ TENTO TÝDEN: ' + fmt(rec[day]) + ' · REKORD: ' + fmt(Math.max(...Object.values(rec)));
   $('end').hidden = false; $('end').scrollTop = 0;
 }
 $('start').onclick = start;
@@ -679,7 +679,7 @@ addEventListener('keydown', e => {
 });
 $('copy').onclick = async () => {
   const em = p => p >= 100 ? '🦖' : p >= 85 ? '🟥' : p >= 60 ? '🟧' : p >= 30 ? '🟨' : p > 0 ? '🟩' : '⬛';
-  const txt = 'ŽĎÁRILLION #' + day + ' · ' + fmt(state.score) + ' b. · ' + stageFor(state.score).name + '\n' + state.res.map(r => em(r.pts)).join('');
+  const txt = 'ŽĎÁRILLION · týden #' + day + ' · ' + fmt(state.score) + ' b. · ' + stageFor(state.score).name + '\n' + state.res.map(r => em(r.pts)).join('');
   try { await navigator.clipboard.writeText(txt); $('copy').textContent = 'ZKOPÍROVÁNO ✓'; }
   catch (e) { $('copy').textContent = 'NEŠLO ZKOPÍROVAT'; }
   setTimeout(() => $('copy').textContent = 'KOPÍROVAT VÝSLEDEK', 1800);
