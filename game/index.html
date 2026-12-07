@@ -81,6 +81,13 @@ button,input{font:inherit;color:inherit}
 .hint{font-size:16px;color:var(--mute)}
 #fb{margin-top:10px}
 #fb .res{font-size:26px}
+.gain{display:block;font-size:clamp(64px,16vw,96px);line-height:.9;color:var(--lime);text-shadow:-3px 0 0 var(--lava),0 4px 0 #0b1a12;animation:gpop .55s cubic-bezier(.2,1.7,.4,1)}
+@keyframes gpop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+#miss{margin-top:10px;font-size:22px;color:var(--lava)}
+#miss small{display:block;font-size:17px;color:var(--mute);margin-top:2px}
+#ans.bad{border-color:var(--lava);animation:nope .35s}
+@keyframes nope{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+#say.big{font-size:40px;padding:8px 14px 5px}
 #fb .res.ok{color:var(--lime)}#fb .res.half{color:#ffd166}#fb .res.no{color:var(--lava)}
 #fb p{margin:4px 0 0;color:var(--mute);font-size:20px;line-height:1.15}
 #fb p b{color:var(--ink);font-weight:400}
@@ -165,6 +172,7 @@ h1{margin:0;font-weight:400;font-size:clamp(50px,14vw,104px);line-height:.9;lett
       <div class="q" id="qt"></div>
       <div class="hint" id="qh"></div>
       <div class="opts" id="opts"></div>
+      <div id="miss" hidden></div>
       <div id="fb" hidden></div>
     </div>
   </div>
@@ -398,7 +406,7 @@ function setStage(st, anim){
 }
 const xFor = pts => X0 + pts * K;
 function say(t){
-  const s = $('say'); s.textContent = t; s.hidden = false; s.classList.remove('show'); s.style.marginLeft = '0px';
+  const s = $('say'); s.classList.remove('big'); s.textContent = t; s.hidden = false; s.classList.remove('show'); s.style.marginLeft = '0px';
   const r = s.getBoundingClientRect(); let dx = 0;
   if (r.left < 8) dx = 8 - r.left; else if (r.right > W - 8) dx = W - 8 - r.right;
   s.style.marginLeft = dx + 'px'; void s.offsetWidth; s.classList.add('show');
@@ -464,7 +472,7 @@ async function runTo(from, to, gain){
     }
     el.classList.remove('run');
   }
-  if (gain) say('+' + gain + (grew && grew !== STAGES[1] ? ' · ' + grew.name.toUpperCase() : ''));
+  if (gain) { say('+' + gain + (grew && grew !== STAGES[1] ? ' · ' + grew.name.toUpperCase() : '')); $('say').classList.add('big'); }
 }
 let rz = 0;
 addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { build(); const st = stage; stage = null; setStage(st || STAGES[0]); render(); }, 150); });
@@ -487,7 +495,7 @@ $('daymeta').textContent = 'VÝPRAVA #' + day + ' · ' + QS.length + ' OTÁZEK';
 /* ---------- game ---------- */
 let state = null, timerId = null;
 function start(){
-  state = {i:0, score:0, res:[], used:[]};
+  state = {i:0, score:0, res:[], used:[], miss:[]};
   $('intro').hidden = true; $('end').hidden = true; $('hud').hidden = false; $('qwrap').hidden = false; $('bar').hidden = false;
   tok++; $('say').hidden = true; stage = null; dX = X0; setStage(STAGES[0]); render();
   ask();
@@ -503,7 +511,7 @@ function ask(){
   $('qk').textContent = 'OTÁZKA ' + (state.i+1) + ' / ' + QS.length;
   $('qt').textContent = q.q;
   $('qh').textContent = q.type === 'name' ? '▶ napiš jednu odpověď · čím vzácnější, tím dál doběhneš' : q.type === 'choice' ? '▶ vyber jednu možnost (klávesy 1–4)' : q.type === 'number' ? '▶ odhadni číslo' + (q.unit ? ' (' + q.unit + ')' : '') + ', čím blíž, tím víc bodů' : '▶ napiš jednu odpověď';
-  $('fb').hidden = true;
+  $('fb').hidden = true; $('miss').hidden = true;
   const o = $('opts'), ans = $('ans');
   if (q.type === 'choice') {
     o.hidden = false; ans.hidden = true; $('go').hidden = true;
@@ -558,13 +566,21 @@ const topNames = q => q.tiers[topPts(q)].map(l => String(l).split('|')[0].trim()
 function rightText(q){ return q.type === 'name' ? 'Za ' + topPts(q) + ' b.: ' + topNames(q).join(', ') : q.type === 'choice' ? q.options[q.answer] : q.type === 'text' ? q.answers[0] : fmt(q.answer) + (q.unit ? ' ' + q.unit : ''); }
 function answer(v){
   if (!state || state.done) return;
-  state.done = true; clearInterval(timerId);
   const q = QS[state.i], found = q.type === 'name' ? lookup(q, v) : null, uk = found ? q.q + '|' + found.name : '';
-  const dup = !!found && state.used.includes(uk), hit = dup ? null : found; if (hit) state.used.push(uk);
+  const dup = !!found && state.used.includes(uk), hit = dup ? null : found;
+  if (q.type === 'name' && v !== null && !hit) {   // wrong guess: keep the round going while time lasts
+    (state.miss[state.i] = state.miss[state.i] || []).push(v);
+    $('miss').innerHTML = '✗ ' + (dup ? esc(found.name) + ' už dnes padla' : '„' + esc(v) + '“ v databázi nemáme') + '<small>Zkus jinou odpověď, čas běží.</small>';
+    $('miss').hidden = false; fx(0);
+    const a = $('ans'); a.value = ''; a.classList.remove('bad'); void a.offsetWidth; a.classList.add('bad'); a.focus();
+    return;
+  }
+  state.done = true; clearInterval(timerId); $('miss').hidden = true;
+  if (hit) state.used.push(uk);
   const g = q.type === 'name' ? (hit ? 1 : 0) : grade(q, v);
   const pts = q.type === 'name' ? (hit ? hit.pts : 0) : Math.round(g * (50 + 50 * Math.max(0, state.left) / SECS));
   const cls = g >= 1 ? 'ok' : g > 0 ? 'half' : 'no';
-  state.res[state.i] = {cls, pts, given: v, hit};
+  state.res[state.i] = {cls, pts, given: v, hit, miss: state.miss[state.i] || []};
   state.score += pts;
   if (q.type === 'choice') document.querySelectorAll('.opt').forEach(b => { b.disabled = true; const i = +b.dataset.i; if (i === q.answer) b.classList.add('ok'); else if (String(i) === String(v)) b.classList.add('no'); });
   else $('ans').disabled = true;
@@ -572,7 +588,7 @@ function answer(v){
   let more = '';
   if (q.type === 'name') more = pts >= topPts(q) ? '<p>Nejvzácnější odpověď v databázi!</p>' : QS.slice(state.i + 1).includes(q) ? '<p>Příště zkus něco vzácnějšího.</p>' : '<p>Nejvzácnější: <b>' + esc(topNames(q).join(', ')) + '</b></p>';
   else if (g < 1) more = '<p>Správně: <b>' + esc(rightText(q)) + '</b></p>';
-  $('fb').innerHTML = '<div class="res '+cls+'">' + head + ' · +' + pts + '</div>' + more + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
+  $('fb').innerHTML = (pts ? '<span class="gain">+' + pts + '</span><div class="res '+cls+'">' + head + '</div>' : '<div class="res '+cls+'">' + head + ' · +0</div>') + more + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
   $('fb').hidden = false;
   updHud();
   runTo(state.score - pts, state.score, pts);
@@ -592,7 +608,7 @@ function finish(){
   $('ehero').innerHTML = sprite(st, Math.max(3, Math.min(st.sc, Math.floor(Math.min(W - 80, 300) / (Math.max(...st.px.map(r => r.length)) + 2)))));
   $('evs').textContent = st === STAGES[0] ? 'Vejce se nevylíhlo. Zítra to vyjde!' : 'Doběhl jsi do území ' + ZONES[zoneAt(xFor(s))].name + ' a vyrostl do: ' + st.name + '.' + (nx ? ' Do dalšího stupně (' + nx.name + ') chybělo ' + (nx.at - s) + ' b.' : ' Vládneš pravěku!');
   $('estado').innerHTML = STAGES.map(x => '<div class="' + (x.at <= s ? '' : 'off') + '">' + sprite(x, 2) + '<small>' + (x.at > 1 ? x.at + '+' : x.at ? '1+' : '0') + ' · ' + esc(x.name) + '</small></div>').join('');
-  $('erev').innerHTML = QS.map((q,i)=>{ const r = state.res[i]; const sm = q.type === 'name' ? 'Tvoje: ' + (r.hit ? r.hit.name : (r.given || '—')) + ' · ' + rightText(q) : rightText(q); return '<li><span class="m'+(r.pts?'':' no')+'">+'+r.pts+'</span><span>'+esc(q.q)+'<small>'+esc(sm)+'</small></span></li>'; }).join('');
+  $('erev').innerHTML = QS.map((q,i)=>{ const r = state.res[i]; const sm = q.type === 'name' ? 'Tvoje: ' + (r.hit ? r.hit.name : '—') + (r.miss.length ? ' (vedle: ' + r.miss.join(', ') + ')' : '') + ' · ' + rightText(q) : rightText(q); return '<li><span class="m'+(r.pts?'':' no')+'">+'+r.pts+'</span><span>'+esc(q.q)+'<small>'+esc(sm)+'</small></span></li>'; }).join('');
   const rec = store.get('zdarillion-best') || {}; if (!rec[day] || s > rec[day]) rec[day] = s; store.set('zdarillion-best', rec);
   $('ebest').textContent = 'DNEŠNÍ NEJLEPŠÍ: ' + fmt(rec[day]) + ' · REKORD: ' + fmt(Math.max(...Object.values(rec)));
   $('end').hidden = false; $('end').scrollTop = 0;
@@ -600,7 +616,7 @@ function finish(){
 $('start').onclick = start;
 $('again').onclick = start;
 $('opts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b && !b.disabled) answer(b.dataset.i); });
-$('go').onclick = () => { if (state.done) next(); else answer($('ans').value.trim() || null); };
+$('go').onclick = () => { if (state.done) return next(); const v = $('ans').value.trim(); if (v) answer(v); else { const a = $('ans'); a.classList.remove('bad'); void a.offsetWidth; a.classList.add('bad'); a.focus(); } };
 $('ans').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); $('go').click(); } });
 addEventListener('keydown', e => {
   if (!state || $('qwrap').hidden) return;
