@@ -1,7 +1,16 @@
-# Cloudflare Pages: static game in game/, the AI judge in functions/api/judge.js
+# Cloudflare Pages: static game in game/, functions in functions/api/
 name = "zdarillion"
 pages_build_output_dir = "game"
 compatibility_date = "2026-11-01"
 
+# AI judge (functions/api/judge.js)
 [ai]
 binding = "AI"
+
+# Bonus answers (functions/api/collect.js).
+# 1) Create a KV namespace in Cloudflare (Storage & Databases → KV → Create, e.g. "zdarillion-answers").
+# 2) Remove the # from the three lines below and put the namespace ID in place of the placeholder.
+# Until then the game works, the bonus answers are just not saved.
+# [[kv_namespaces]]
+# binding = "ANSWERS"
+# id = "SEM_VLOZ_ID_KV_NAMESPACE"

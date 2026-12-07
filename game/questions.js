@@ -947,5 +947,13 @@ const KPCK = {
     }
   };
 
+// BONUS na konci hry: nepočítá se do bodů. Odpovědi se sbírají (Cloudflare KV) jako podklad
+// pro bodovanou otázku příští týden. Pro nový bonus změň id (a otázku).
+window.BONUS = {
+    id: "velensky",
+    q: "Co tě jako první napadne, když se řekne Velenský?",
+    secs: 8
+  };
+
 // Pořadí otázek ve hře.
 window.QUESTIONS = [MISTNOSTI, UCITELE, KNIHY, PLATZ, KPCK];
