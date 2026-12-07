@@ -184,15 +184,15 @@ const DINOS = [
     '...bb...','..bbbb..','.bbbsbb.','.bbbbbb.','bbsbbbbb','bbbbbsbb','bbbbbbbb','bsbbbbbb','.bbbbbb.','..bbbb..']},
   {min:1, name:'Kompsognátus', em:'🦎', c:{b:'#8cc152',l:'#d9ef9a'}, px:[
     '..........bbb.','.........bbebb','.........bbbbb','........bbb...','b.....bbbbb...','.bb..bbbbbb...','..bbbbllbbb...','....bbbbbb....','.....b..b.....','....bb..bb....']},
-  {min:50, name:'Velociraptor', em:'🟨', c:{b:'#d08442',l:'#f2c58e',s:'#3fa7a0',w:'#fff4dc'}, px:[
+  {min:15, name:'Velociraptor', em:'🟨', c:{b:'#d08442',l:'#f2c58e',s:'#3fa7a0',w:'#fff4dc'}, px:[
     '..............bbbb.','.............bbebbb','.............bbbbww','............bbbb...','...........bbbb....','bbb.....bbbbbbb....','.bbbbbbbbbbbbbbss..','...bbbbbbllllbb.s..','.......bbbbbbb.....','.......bb...bb.....','......bb.....bb....','.....bbw....bbw....']},
-  {min:65, name:'Stegosaurus', em:'🟩', c:{b:'#5f9a4e',l:'#b6d98a',s:'#e8693a',w:'#fff4dc'}, px:[
+  {min:30, name:'Stegosaurus', em:'🟩', c:{b:'#5f9a4e',l:'#b6d98a',s:'#e8693a',w:'#fff4dc'}, px:[
     '..........s...s.........','.......s.sss.sss.s......','......sssbbbbbbbsss.....','.....ssbbbbbbbbbbbbs....','....sbbbbbbbbbbbbbbbb...','w..bbbbbbbbbbbbbbbbbbb..','.wbbbbbbbbbbbbbbbbbbbbbb','..bbb..bbbbbbbbbbbbbbebb','........llllllllll...bb.','........bbb....bbb......','........bbb....bbb......','........bbb....bbb......']},
-  {min:80, name:'Triceratops', em:'🟦', c:{b:'#6f86b0',l:'#b9c7e0',s:'#d0563f',w:'#fff4dc'}, px:[
+  {min:60, name:'Triceratops', em:'🟦', c:{b:'#6f86b0',l:'#b9c7e0',s:'#d0563f',w:'#fff4dc'}, px:[
     '..............sss......','.............sssss.....','............ssssss..ww.','.......bbbbbsssssbbww..','....bbbbbbbbbsssbbebb..','..bbbbbbbbbbbbbsbbbbbbw','bbbbbbbbbbbbbbbbbbbbbw.','...bbbbbbbbbbbbbbbbb...','......lllllllllll......','......bbb.....bbb......','......bbb.....bbb......','......bbb.....bbb......']},
-  {min:90, name:'Brachiosaurus', em:'🦕', c:{b:'#5fb0a6',l:'#bfe6dc'}, px:[
+  {min:85, name:'Brachiosaurus', em:'🦕', c:{b:'#5fb0a6',l:'#bfe6dc'}, px:[
     '..............bbb.','.............bbbeb','.............bbbbb','.............bbb..','.............bbb..','............bbb...','............bbb...','...........bbb....','...........bbb....','..........bbbb....','......bbbbbbbbb...','...bbbbbbbbbbbbb..','.bbbbbbbbbbbbbbbb.','bbb.bbbbbbbbbbbbb.','b....lllllllllll..','.....bbb....bbb...','.....bbb....bbb...','.....bbb....bbb...','.....bbb....bbb...']},
-  {min:98, name:'Tyrannosaurus rex', em:'🦖', c:{b:'#4f7a3a',l:'#a7c77a',w:'#fff4dc'}, px:[
+  {min:100, name:'Tyrannosaurus rex', em:'🦖', c:{b:'#4f7a3a',l:'#a7c77a',w:'#fff4dc'}, px:[
     '..............bbbbbb..','.............bbbbbbbbb','.............bbebbbbbb','.............bbbbbbbbb','.............bbbbwwwww','............bbbbbbbbb.','...........bbbbb......','b.......bbbbbbbbbb....','bbb...bbbbbbbbbbbbb...','.bbbbbbbbbbbbllll.b...','...bbbbbbbbbllll......','......bbbbbbbbbb......','.......bbb...bbb......','.......bb.....bb......','......bbb....bbb......']}
 ];
 const dinoFor = p => DINOS.filter(d => p >= d.min).pop();
@@ -276,7 +276,7 @@ function ask(){
   $('dino').hidden = true;
   $('qk').textContent = 'OTÁZKA ' + (state.i+1) + ' / ' + QS.length;
   $('qt').textContent = q.q;
-  $('qh').textContent = q.type === 'choice' ? '▶ vyber jednu možnost (klávesy 1–4)' : q.type === 'number' ? '▶ odhadni číslo' + (q.unit ? ' (' + q.unit + ')' : '') + ', čím blíž, tím víc bodů' : '▶ napiš jednu odpověď';
+  $('qh').textContent = q.type === 'name' ? '▶ napiš jednu odpověď · čím vzácnější, tím větší dinosaurus' : q.type === 'choice' ? '▶ vyber jednu možnost (klávesy 1–4)' : q.type === 'number' ? '▶ odhadni číslo' + (q.unit ? ' (' + q.unit + ')' : '') + ', čím blíž, tím víc bodů' : '▶ napiš jednu odpověď';
   $('fb').hidden = true;
   const o = $('opts'), ans = $('ans');
   if (q.type === 'choice') {
@@ -307,7 +307,22 @@ function grade(q, v){
   if (e <= t) return 1;
   return Math.max(0, 1 - (e - t) / (3 * Math.max(t, Math.abs(q.answer) * .02, 1)));
 }
-function rightText(q){ return q.type === 'choice' ? q.options[q.answer] : q.type === 'text' ? q.answers[0] : fmt(q.answer) + (q.unit ? ' ' + q.unit : ''); }
+/* 'name' questions: answers live in tiers {points: ["Název|přezdívka|…"]} */
+const key = s => norm(s).replace(/ /g, '');
+function lev(a, b){ const d = Array.from({length: a.length + 1}, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) { d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); if (i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) d[i][j] = Math.min(d[i][j], d[i-2][j-2] + 1); } return d[a.length][b.length]; }
+function entries(q){ if (q._e) return q._e; q._e = [];
+  Object.keys(q.tiers).forEach(p => q.tiers[p].forEach(line => { const al = String(line).split('|').map(x => x.trim()).filter(Boolean); al.forEach(a => q._e.push({k: key(a), name: al[0], pts: +p})); }));
+  return q._e; }
+function lookup(q, v){
+  if (!v) return null; const k = key(v), e = entries(q);
+  const hit = e.find(x => x.k === k); if (hit) return hit;
+  if (k.length < 5) return null;
+  const near = e.filter(x => x.k.length >= 5 && lev(x.k, k) <= 1);
+  return near.length && near.every(x => x.name === near[0].name) ? near[0] : null;
+}
+const topNames = q => { const t = Math.max(...Object.keys(q.tiers).map(Number)); return q.tiers[t].map(l => String(l).split('|')[0].trim()); };
+function rightText(q){ return q.type === 'name' ? 'Za ' + Math.max(...Object.keys(q.tiers).map(Number)) + ' b.: ' + topNames(q).join(', ') : q.type === 'choice' ? q.options[q.answer] : q.type === 'text' ? q.answers[0] : fmt(q.answer) + (q.unit ? ' ' + q.unit : ''); }
 function showDino(pts){
   const d = dinoFor(pts), el = $('dino');
   const w = Math.max(...d.px.map(r => r.length)) + 2, cb = document.querySelector('#qwrap .card').getBoundingClientRect().bottom, room = innerHeight - parseFloat(getComputedStyle(el).bottom) - 44 - cb - 8,
@@ -319,16 +334,17 @@ function showDino(pts){
 function answer(v){
   if (!state || state.done) return;
   state.done = true; clearInterval(timerId);
-  const q = QS[state.i], g = grade(q, v);
-  const pts = Math.round(g * (50 + 50 * Math.max(0, state.left) / SECS));
+  const q = QS[state.i], hit = q.type === 'name' ? lookup(q, v) : null, g = q.type === 'name' ? (hit ? 1 : 0) : grade(q, v);
+  const pts = q.type === 'name' ? (hit ? hit.pts : 0) : Math.round(g * (50 + 50 * Math.max(0, state.left) / SECS));
   const cls = g >= 1 ? 'ok' : g > 0 ? 'half' : 'no';
-  state.res[state.i] = {cls, pts};
+  state.res[state.i] = {cls, pts, given: v, hit};
   state.score += pts;
   if (q.type === 'choice') document.querySelectorAll('.opt').forEach(b => { b.disabled = true; const i = +b.dataset.i; if (i === q.answer) b.classList.add('ok'); else if (String(i) === String(v)) b.classList.add('no'); });
   else $('ans').disabled = true;
   const d = dinoFor(pts);
-  const head = v === null ? '⏱ Čas vypršel' : g >= 1 ? '✓ Správně' : g > 0 ? '≈ Těsně vedle' : '✗ Vedle';
-  $('fb').innerHTML = '<div class="res '+cls+'">' + head + ' · ' + esc(d.name) + (pts ? ' +' + pts : '') + '</div>' + (g < 1 ? '<p>Správně: <b>' + esc(rightText(q)) + '</b></p>' : '') + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
+  const head = v === null ? '⏱ Čas vypršel' : q.type === 'name' ? (hit ? '✓ ' + esc(hit.name) : '✗ Tohle v databázi nemáme') : g >= 1 ? '✓ Správně' : g > 0 ? '≈ Těsně vedle' : '✗ Vedle';
+  if (q.type === 'name') $('fb').innerHTML = '<div class="res '+cls+'">' + head + ' · ' + esc(d.name) + (pts ? ' +' + pts : '') + '</div>' + (pts < Math.max(...Object.keys(q.tiers).map(Number)) ? '<p>Nejvzácnější: <b>' + esc(topNames(q).join(', ')) + '</b></p>' : '<p>Nejvzácnější odpověď v databázi!</p>') + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
+  else $('fb').innerHTML = '<div class="res '+cls+'">' + head + ' · ' + esc(d.name) + (pts ? ' +' + pts : '') + '</div>' + (g < 1 ? '<p>Správně: <b>' + esc(rightText(q)) + '</b></p>' : '') + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
   $('fb').hidden = false;
   showDino(pts); updHud();
   $('go').hidden = false; $('go').textContent = state.i === QS.length - 1 ? 'STÁDO ▶' : 'DÁL ▶';
@@ -342,11 +358,11 @@ function next(){
 function finish(){
   $('qwrap').hidden = true; $('bar').hidden = true; $('dino').hidden = true; $('herd').hidden = true;
   const s = state.score, best = state.res.reduce((a, r) => r.pts > a ? r.pts : a, 0), bd = dinoFor(best);
-  const rex = state.res.filter(r => r.pts >= 98).length;
+  const rex = state.res.filter(r => r.pts >= 100).length;
   $('etot').textContent = fmt(s) + ' b.';
   $('evs').textContent = rex ? 'Ve stádu máš ' + rex + '× tyrannosaura. Král pravěku!' : best ? 'Největší úlovek: ' + bd.name + '. Zítra to bude T‑rex!' : 'Jen samá vejce. Zítra se určitě něco vylíhne!';
   $('estado').innerHTML = state.res.map(r => { const d = dinoFor(r.pts); return '<div>' + sprite(d, 3) + '<small>' + esc(d.name) + '</small></div>'; }).join('');
-  $('erev').innerHTML = QS.map((q,i)=>{ const r = state.res[i]; return '<li><span class="m'+(r.pts?'':' no')+'">+'+r.pts+'</span><span>'+esc(q.q)+'<small>'+esc(rightText(q))+'</small></span></li>'; }).join('');
+  $('erev').innerHTML = QS.map((q,i)=>{ const r = state.res[i]; const sm = q.type === 'name' ? 'Tvoje: ' + (r.hit ? r.hit.name : (r.given || '—')) + ' · ' + rightText(q) : rightText(q); return '<li><span class="m'+(r.pts?'':' no')+'">+'+r.pts+'</span><span>'+esc(q.q)+'<small>'+esc(sm)+'</small></span></li>'; }).join('');
   const rec = store.get('zdarillion-best') || {}; if (!rec[day] || s > rec[day]) rec[day] = s; store.set('zdarillion-best', rec);
   $('ebest').textContent = 'DNEŠNÍ NEJLEPŠÍ: ' + fmt(rec[day]) + ' · REKORD: ' + fmt(Math.max(...Object.values(rec)));
   $('end').hidden = false; $('end').scrollTop = 0;
