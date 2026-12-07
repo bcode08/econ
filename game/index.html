@@ -178,7 +178,7 @@ h1{margin:0;font-weight:400;font-size:clamp(50px,14vw,104px);line-height:.9;lett
 
   <div class="screen" id="end" hidden>
     <div class="card px">
-      <div class="k">TVŮJ DNEŠNÍ DINOSAURUS</div>
+      <div class="k">TVŮJ DINOSAURUS</div>
       <div class="hero" id="ehero"></div>
       <div class="total" id="etot">0</div>
       <div class="vs" id="evs"></div>
@@ -205,7 +205,7 @@ h1{margin:0;font-weight:400;font-size:clamp(50px,14vw,104px);line-height:.9;lett
 <script src="questions.js"></script>
 <script>
 {
-const SECS = 25, N = 7;
+const SECS = 25, N = 5;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
@@ -512,7 +512,7 @@ function updHud(){
   $('count').textContent = 'OTÁZKA ' + Math.min(state.i+1, QS.length) + ' / ' + QS.length;
 }
 function ask(){
-  const q = QS[state.i]; state.done = false; state.left = SECS;
+  const q = QS[state.i]; state.done = false; state.judging = false; state.left = SECS;
   settle(); $('say').hidden = true;
   $('qk').textContent = 'OTÁZKA ' + (state.i+1) + ' / ' + QS.length;
   $('qt').textContent = q.q;
@@ -528,7 +528,7 @@ function ask(){
     ans.placeholder = q.type === 'number' ? 'tvůj odhad…' : 'napiš odpověď…';
     setTimeout(() => ans.focus(), 50);
   }
-  updHud(); tick(); clearInterval(timerId); timerId = setInterval(() => { state.left -= .1; tick(); if (state.left <= 0) answer(null); }, 100);
+  updHud(); tick(); clearInterval(timerId); timerId = setInterval(() => { if (state.judging) return; state.left -= .1; tick(); if (state.left <= 0) answer(null); }, 100);
 }
 function tick(){
   const l = Math.max(0, state.left);
@@ -565,6 +565,23 @@ function byPattern(q, v){
   return m.length ? m.reduce((a, b) => b.len > a.len || (b.len === a.len && b.pts < a.pts) ? b : a) : null;
 }
 
+/* ---------- AI judge (Cloudflare Workers AI via /api/judge) for answers not in the list ---------- */
+const AI_KEY = 'zdarillion-ai';
+async function aiJudge(q, v){
+  const ck = q.q + '|' + key(v), cache = store.get(AI_KEY) || {};
+  if (cache[ck]) return cache[ck];
+  const cal = hasList(q) ? Object.keys(q.tiers).map(Number).filter(Boolean).sort((a,b)=>a-b).map(p => p + ': ' + q.tiers[p].slice(0, 5).map(l => String(l).split('|')[0]).join(', ')).join('\n') : '';
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
+  try {
+    const res = await fetch('/api/judge', {method: 'POST', headers: {'content-type': 'application/json'}, signal: ctl.signal,
+      body: JSON.stringify({q: q.q, context: q.ai === true ? '' : q.ai, answer: v, calibration: cal})});
+    if (!res.ok) throw new Error('http ' + res.status);
+    const r = await res.json(), P = [10, 15, 30, 60, 85, 100], n = +r.points || 10;
+    const out = {valid: !!r.valid, name: String(r.name || v).slice(0, 80), pts: P.reduce((a, b) => Math.abs(b - n) < Math.abs(a - n) ? b : a), why: String(r.why || '').slice(0, 160)};
+    cache[ck] = out; store.set(AI_KEY, cache);
+    return out;
+  } finally { clearTimeout(to); }
+}
 /* exact with diacritics first (Becková ≠ Bečková), then without; if still ambiguous, the lower value counts */
 function lookup(q, v){
   if (!v || !hasList(q)) return null; const k = key(v), kd = keyD(v), e = entries(q);
@@ -586,11 +603,21 @@ function missed(v, text){
   $('miss').hidden = false; fx(0);
   const a = $('ans'); a.disabled = false; a.value = ''; a.classList.remove('bad'); void a.offsetWidth; a.classList.add('bad'); a.focus();
 }
-function answer(v){
-  if (!state || state.done) return;
-  const q = QS[state.i], found = q.type === 'name' ? lookup(q, v) : null;
+async function answer(v, ai){
+  if (!state || state.done || state.judging) return;
+  const q = QS[state.i], found = q.type === 'name' ? (ai || lookup(q, v)) : null;
+  if (q.type === 'name' && v !== null && !found && q.ai) {   // not in the list: the AI judges it, clock paused
+    const my = state.i; state.judging = true;
+    $('miss').innerHTML = '🦖 AI posuzuje „' + esc(v) + '“…<small>Čas stojí.</small>'; $('miss').hidden = false; $('ans').disabled = true;
+    let r = null; try { r = await aiJudge(q, v); } catch (e) {}
+    state.judging = false;
+    if (!state || state.i !== my || state.done) return;
+    if (!r) return missed(v, 'AI teď neodpovídá, „' + esc(v) + '“ nejde posoudit');
+    if (!r.valid) return missed(v, '„' + esc(v) + '“ neplatí' + (r.why ? ' – ' + esc(r.why) : ''));
+    return answer(v, {name: r.name, pts: r.pts, why: r.why, ai: true});
+  }
   if (q.type === 'name' && found && !found.pts && v !== null) return missed(v, '„' + esc(v) + '“ neuznáváme' + (found.name ? ' – ' + esc(found.name) : ''));
-  const uk = found ? q.q + '|' + found.name : '';
+  const uk = found ? q.q + '|' + key(found.name) : '';
   const dup = !!found && state.used.includes(uk), hit = dup ? null : found;
   if (q.type === 'name' && v !== null && !hit) return missed(v, dup ? esc(found.name) + ' už padla' : '„' + esc(v) + '“ v databázi nemáme');   // keep the round going while time lasts
   state.done = true; clearInterval(timerId); $('miss').hidden = true;
@@ -604,7 +631,8 @@ function answer(v){
   else $('ans').disabled = true;
   const head = v === null ? '⏱ Čas vypršel' : q.type === 'name' ? (hit ? '✓ ' + esc(hit.name) : dup ? '✗ ' + esc(found.name) + ' už padla' : '✗ Tohle v databázi nemáme') : g >= 1 ? '✓ Správně' : g > 0 ? '≈ Těsně vedle' : '✗ Vedle';
   let more = '';
-  if (q.type === 'name') more = pts >= topPts(q) ? '<p>Nejvzácnější odpověď v databázi!</p>' : QS.slice(state.i + 1).includes(q) ? '<p>Příště zkus něco vzácnějšího.</p>' : '<p>Nejvzácnější: <b>' + esc(topNames(q).slice(0, 4).join(', ') + (topNames(q).length > 4 ? '…' : '')) + '</b></p>';
+  if (q.type === 'name' && hit && hit.ai) more = '<p>🦖 Hodnotila AI' + (hit.why ? ': ' + esc(hit.why) : '') + '</p>';
+  else if (q.type === 'name') more = pts >= topPts(q) ? '<p>Nejvzácnější odpověď v databázi!</p>' : QS.slice(state.i + 1).includes(q) ? '<p>Příště zkus něco vzácnějšího.</p>' : '<p>Nejvzácnější: <b>' + esc(topNames(q).slice(0, 4).join(', ') + (topNames(q).length > 4 ? '…' : '')) + '</b></p>';
   else if (g < 1) more = '<p>Správně: <b>' + esc(rightText(q)) + '</b></p>';
   $('fb').innerHTML = '<div class="res '+cls+'">' + head + '</div>' + more + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '');
   $('fb').hidden = false;

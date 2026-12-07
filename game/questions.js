@@ -1,7 +1,7 @@
 /*
   OTÁZKY PRO HRU „ŽĎÁRILLION“
   ---------------------------
-  Každý den hra vybere 7 otázek z tohoto seznamu (když jich je víc než 7, střídají se podle data).
+  Každý týden hra vybere 5 otázek z tohoto seznamu (když jich je víc než 5, střídají se podle týdne).
 
   HLAVNÍ TYP: „Jmenuj…“ (jako Krillion: čím vzácnější odpověď, tím víc bodů)
      {
@@ -20,6 +20,10 @@
      - Co v databázi není = 0 bodů (vejce).
 
   Dinosaurus roste podle celkového skóre: každých 100 bodů větší.
+
+  HODNOCENÍ PŘES AI (Cloudflare Workers AI, funkce /api/judge): přidej k otázce  ai: "co uznat a jak bodovat"
+     - odpověď ze seznamu dostane body ze seznamu, cokoli jiného posoudí AI (platí/neplatí + 10–100 b.)
+     - během posuzování čas stojí; hodnocení se ukládá, stejná odpověď dostane stejné body
 
   KLÍČOVÁ SLOVA (pro odpovědi celou větou, např. důvody absence):
      - alias začínající ~ = odpověď musí obsahovat to slovo kdekoli: "Je u zubaře|~zubar|~dentist"
@@ -687,6 +691,7 @@ const KNIHY = {
 const PLATZ = {
     type: "name",
     q: "Proč chybí Martin Platz ve škole?",
+    ai: "Martin Platz je student gymnázia v Praze. Hodnoť důvody absence: uznej jakýkoli myslitelný důvod, proč student chybí ve škole (i vtipný, pokud dává smysl jako důvod). Body podle toho, jak běžná je to výmluva/důvod u studentů: běžné absence (nemoc, doktor, zaspal) málo, neobvyklé a originální hodně. Nesmysl, nadávka nebo odpověď, která není důvod absence = neplatí.",
     tiers: {
       0: [
         "Samotné „je v Německu“ nestačí|~nemeck|~nemc|~berlin|~mnichov"
@@ -929,5 +934,18 @@ const DINOSAURI = {
     }
   };
 
+// KPCK – studentská organizace, která pořádá akce s alkoholem, hrami a zábavou (pokec v parku,
+// Halloween party, koncerty…). Kromě jedné odpovědi hodnotí vše AI.
+const KPCK = {
+    type: "name",
+    q: "Jeden item, co bys vzal na KPCK",
+    ai: "KPCK je pražská studentská organizace, která pořádá neformální akce pro středoškoláky: společenský pokec v parku, Halloween party, koncerty a podobně – s alkoholem, hrami a zábavou. Hráč jmenuje jednu věc, kterou by si na takovou akci vzal. Uznej jakoukoli konkrétní věc, kterou by si tam člověk reálně mohl přinést (pití, jídlo, hry, hudba, oblečení, deka, kostým…). Body podle toho, jak běžná volba to je: pivo, víno, chipsy, reproduktor málo; originální, ale smysluplné věci hodně. Nesmysl, nadávka nebo něco, co není věc = neplatí.",
+    tiers: {
+      100: [
+        "Majáles kelímek|kelímek z Majálesu|majálesový kelímek|~majales+kelim|~majales+hrnek|~majales+kalis"
+      ]
+    }
+  };
+
 // Pořadí otázek ve hře.
-window.QUESTIONS = [MISTNOSTI, UCITELE, KNIHY, PLATZ, UCITELE, KNIHY, DINOSAURI];
+window.QUESTIONS = [MISTNOSTI, UCITELE, KNIHY, PLATZ, KPCK];
