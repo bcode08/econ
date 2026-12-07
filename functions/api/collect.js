@@ -1,5 +1,6 @@
 // Cloudflare Pages Function: /api/collect
-// POST {id, week, answer}  -> stores one bonus answer in KV (binding "ANSWERS", see wrangler.toml)
+// POST {id, week, device, answer} -> stores one bonus answer in KV (binding "ANSWERS", see wrangler.toml);
+//      one answer per device and question id: the first one is kept, later ones are ignored
 // GET  ?id=velensky&key=…  -> all answers grouped and counted (needs env var EXPORT_KEY)
 //      add &format=text for a plain list
 
@@ -11,9 +12,10 @@ const ID = /^[a-z0-9-]{1,40}$/;
 export async function onRequestPost({request, env}){
   if (!env.ANSWERS) return json({error: 'KV binding "ANSWERS" is not configured'}, 500);
   let b; try { b = await request.json(); } catch (e) { return json({error: 'bad json'}, 400); }
-  const id = cut(b.id, 40), answer = cut(b.answer, 80).trim(), week = Number(b.week) || 0;
-  if (!ID.test(id) || !answer) return json({error: 'bad input'}, 400);
-  const k = id + ':' + Date.now().toString(36) + ':' + Math.random().toString(36).slice(2, 8);
+  const id = cut(b.id, 40), answer = cut(b.answer, 80).trim(), week = Number(b.week) || 0, device = cut(b.device, 40);
+  if (!ID.test(id) || !answer || !/^[a-z0-9]{8,40}$/.test(device)) return json({error: 'bad input'}, 400);
+  const k = id + ':' + device;
+  if (await env.ANSWERS.get(k) !== null) return json({ok: true, already: true});
   // the answer also lives in the key's metadata, so the export can read everything with list() alone
   await env.ANSWERS.put(k, answer, {metadata: {a: answer, w: week}});
   return json({ok: true});

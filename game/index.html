@@ -719,7 +719,7 @@ function bonusAnswer(v){
   if (state.done) return;
   state.done = true; clearInterval(timerId); $('ans').disabled = true;
   const rec = store.get(BKEY) || {}; rec[B.id + '#' + day] = v || '—'; store.set(BKEY, rec);
-  if (v) fetch('/api/collect', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({id: B.id, week: day, answer: v})}).catch(() => {});
+  if (v) fetch('/api/collect', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({id: B.id, week: day, device, answer: v})}).catch(() => {});
   $('fb').innerHTML = v ? '<div class="res ok">✓ Díky!</div><p>„' + esc(v) + '“ – z odpovědí všech hráčů bude příští týden nová otázka.</p>'
                         : '<div class="res no">⏱ Nic tě nenapadlo?</div><p>Nevadí, příští týden z toho bude otázka.</p>';
   $('fb').hidden = false;
