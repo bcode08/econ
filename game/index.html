@@ -750,7 +750,7 @@ function showBoard(r){
 }
 function sendScore(s){
   $('lb').hidden = true;
-  fetch('/api/score', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({device, name: store.get(PKEY) || '?', week: day, score: s})})
+  fetch('/api/score', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({device, name: store.get(PKEY) || '?', week: day, score: s, answers: QS.map((q, i) => { const r = state.res[i] || {}; return {q: q.q, a: r.given == null ? '' : String(r.given), n: r.hit ? r.hit.name : '', p: r.pts || 0, ai: r.hit && r.hit.ai ? 1 : 0, x: r.miss || []}; })})})
     .then(r => r.ok ? r.json() : null).then(showBoard).catch(() => {});
 }
 function finish(){
