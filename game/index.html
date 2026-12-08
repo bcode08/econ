@@ -108,6 +108,7 @@ h1{margin:0;font-weight:400;font-size:clamp(50px,14vw,104px);line-height:.9;lett
 .pname input.bad{border-color:var(--lava);animation:nope .35s}
 .pmiss{color:var(--lava);font-size:18px;margin-top:6px}
 .lb{margin:4px 0 16px}
+#intro .lb{width:min(440px,92vw);text-align:left;margin-top:14px}
 .lb ol{list-style:none;padding:0;margin:8px 0 0;border-top:2px solid var(--line)}
 .lb li{display:grid;grid-template-columns:40px 1fr auto;gap:10px;padding:7px 0;border-bottom:2px solid var(--line);font-size:21px;line-height:1.1}
 .lb li .r{color:var(--mute);text-align:right}.lb li .s{color:var(--lime)}
@@ -211,7 +212,6 @@ h1{margin:0;font-weight:400;font-size:clamp(50px,14vw,104px);line-height:.9;lett
       <ul class="rev" id="erev"></ul>
       <div class="row">
         <button class="btn p" id="copy">KOPÍROVAT VÝSLEDEK</button>
-        <button class="btn" id="again">ZNOVU DO PRAVĚKU</button>
       </div>
       <div class="meta" id="ebest"></div>
     </div>
@@ -547,10 +547,25 @@ const PKEY = 'zdarillion-name', DKEY = 'zdarillion-device';
 const device = store.get(DKEY) || (() => { const d = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join(''); store.set(DKEY, d); return d; })();
 $('pname').value = store.get(PKEY) || '';
 $('pname').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); $('start').click(); } });
+const PLKEY = 'zdarillion-played';   // {week: score}, -1 = started but not finished
+{ // players from before this rule: their week's result moves over from the old best-score key
+  const old = store.get('zdarillion-best-week') || {}, pl = store.get(PLKEY) || {};
+  if (old[day] !== undefined && pl[day] === undefined) { pl[day] = old[day]; store.set(PLKEY, pl); }
+}
+const playedWeek = () => (store.get(PLKEY) || {})[day] !== undefined;
+function showPlayed(){
+  const v = (store.get(PLKEY) || {})[day];
+  $('pname').closest('label').hidden = true; $('pmiss').hidden = true; $('start').hidden = true;
+  $('daymeta').textContent = v >= 0 ? 'TENTO TÝDEN UŽ MÁŠ ODEHRÁNO: ' + fmt(v) + ' B. · DALŠÍ VÝPRAVA OD PONDĚLÍ' : 'TVOJE VÝPRAVA TENTO TÝDEN SKONČILA PŘEDČASNĚ · DALŠÍ OD PONDĚLÍ';
+  $('intro').insertBefore($('lb'), $('legend'));
+  fetch('/api/score?week=' + day + '&device=' + device).then(r => r.ok ? r.json() : null).then(showBoard).catch(() => {});
+}
 function start(){
   const nm = $('pname').value.replace(/\s+/g, ' ').trim();
   if (!nm) { const i = $('pname'); $('pmiss').hidden = false; i.classList.remove('bad'); void i.offsetWidth; i.classList.add('bad'); i.focus(); return; }
   $('pmiss').hidden = true; store.set(PKEY, nm.slice(0, 20));
+  if (playedWeek()) return;
+  const pl = store.get(PLKEY) || {}; pl[day] = -1; store.set(PLKEY, pl);   // marked at the start, so a reload mid-game doesn't give a second try
   state = {i:0, score:0, res:[], used:[], miss:[]};
   $('intro').hidden = true; $('end').hidden = true; $('hud').hidden = false; $('qwrap').hidden = false; $('bar').hidden = false;
   tok++; $('say').hidden = true; stage = null; dX = X0; setStage(STAGES[0]); render();
@@ -730,7 +745,7 @@ function showBoard(r){
   if (!r || !r.top) return;
   $('lbk').textContent = 'ŽEBŘÍČEK TÝDNE #' + day + ' · ' + r.players + (r.players === 1 ? ' HRÁČ' : r.players < 5 ? ' HRÁČI' : ' HRÁČŮ');
   $('lbl').innerHTML = r.top.slice(0, 10).map(x => '<li class="' + (x.me ? 'me' : '') + '"><span class="r">' + x.rank + '.</span><span class="n">' + esc(x.name) + '</span><span class="s">' + fmt(x.score) + '</span></li>').join('');
-  $('lbme').textContent = r.me ? (r.me.rank > 10 ? 'Ty: ' + r.me.rank + '. místo · ' + fmt(r.me.score) + ' b.' : 'Tvůj nejlepší výsledek týdne: ' + fmt(r.me.score) + ' b.') : '';
+  $('lbme').textContent = r.me ? (r.me.rank > 10 ? 'Ty: ' + r.me.rank + '. místo · ' + fmt(r.me.score) + ' b.' : 'Tvůj výsledek týdne: ' + fmt(r.me.score) + ' b.') : '';
   $('lb').hidden = false;
 }
 function sendScore(s){
@@ -748,12 +763,12 @@ function finish(){
   $('estado').innerHTML = STAGES.map(x => '<div class="' + (x.at <= s ? '' : 'off') + '">' + sprite(x, 2) + '<small>' + (x.at > 1 ? x.at + '+' : x.at ? '1+' : '0') + ' · ' + esc(x.name) + '</small></div>').join('');
   $('erev').innerHTML = QS.map((q,i)=>{ const r = state.res[i]; const sm = q.type === 'name' ? 'Tvoje: ' + (r.hit ? r.hit.name : '—') + (r.miss.length ? ' (vedle: ' + r.miss.join(', ') + ')' : '') : rightText(q); return '<li><span class="m'+(r.pts?'':' no')+'">+'+r.pts+'</span><span>'+esc(q.q)+'<small>'+esc(sm)+'</small></span></li>'; }).join('');
   sendScore(s);
-  const rec = store.get('zdarillion-best-week') || {}; if (!rec[day] || s > rec[day]) rec[day] = s; store.set('zdarillion-best-week', rec);
-  $('ebest').textContent = 'NEJLEPŠÍ TENTO TÝDEN: ' + fmt(rec[day]) + ' · REKORD: ' + fmt(Math.max(...Object.values(rec)));
+  const pl = store.get(PLKEY) || {}; pl[day] = s; store.set(PLKEY, pl);
+  const best = Math.max(...Object.values(pl));
+  $('ebest').textContent = 'DALŠÍ VÝPRAVA OD PONDĚLÍ' + (best > s ? ' · TVŮJ REKORD: ' + fmt(best) : '');
   $('end').hidden = false; $('end').scrollTop = 0;
 }
 $('start').onclick = start;
-$('again').onclick = start;
 $('opts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b && !b.disabled) answer(b.dataset.i); });
 $('go').onclick = () => { if (state.done) return next(); const v = $('ans').value.trim(); if (v) (state.bonus ? bonusAnswer : answer)(v); else { const a = $('ans'); a.classList.remove('bad'); void a.offsetWidth; a.classList.add('bad'); a.focus(); } };
 $('ans').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); $('go').click(); } });
@@ -770,6 +785,7 @@ $('copy').onclick = async () => {
   catch (e) { $('copy').textContent = 'NEŠLO ZKOPÍROVAT'; }
   setTimeout(() => $('copy').textContent = 'KOPÍROVAT VÝSLEDEK', 1800);
 };
+if (QS.length && playedWeek()) showPlayed();
 if (!QS.length) { $('start').disabled = true; $('daymeta').textContent = 'V questions.js zatím nejsou žádné otázky.'; }
 }
 </script>

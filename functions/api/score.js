@@ -1,6 +1,6 @@
 // Cloudflare function: /api/score – weekly leaderboard in KV (binding "ANSWERS").
-// One KV key per week ("lb:<week>") holds every player's best score, so showing the board costs one read.
-// POST {device, name, week, score} -> saves the player's best for the week, returns the board
+// One KV key per week ("lb:<week>") holds every player's score, so showing the board costs one read.
+// POST {device, name, week, score} -> saves the player's score for the week (first one only), returns the board
 // GET  ?week=N                     -> returns the board
 
 const MAX_SCORE = 500;
@@ -30,8 +30,8 @@ export async function onRequestPost({request, env}){
   if (!/^[a-z0-9]{8,40}$/.test(device) || !name || !(week > 0 && week < 10000)) return json({error: 'bad input'}, 400);
   if (!(score >= 0 && score <= MAX_SCORE) || score % 5) return json({error: 'bad score'}, 400);
   const data = await load(env, week), cur = data.e[device];
-  if (!cur || score > cur.s || cur.n !== name) {
-    data.e[device] = {n: name, s: cur ? Math.max(cur.s, score) : score, t: cur && cur.s >= score ? cur.t : Date.now()};
+  if (!cur) {   // one game a week: only the first score counts, later ones are ignored
+    data.e[device] = {n: name, s: score, t: Date.now()};
     try { await env.ANSWERS.put('lb:' + week, JSON.stringify(data)); }
     catch (e) { await new Promise(r => setTimeout(r, 1100)); await env.ANSWERS.put('lb:' + week, JSON.stringify(data)); }   // KV allows ~1 write/s per key
   }
