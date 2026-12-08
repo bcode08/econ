@@ -1,6 +1,6 @@
 // Cloudflare Pages Function: POST /api/judge
 // Rates a quiz answer that is not in the question's list, using Workers AI (binding "AI", see wrangler.toml).
-// Results are cached per question + answer in KV ("ANSWERS", key "j2:…", bump the prefix when the scoring rules change), so every player gets the same points
+// Results are cached per question + answer in KV ("ANSWERS", key "j3:…", bump the prefix when the scoring rules change), so every player gets the same points
 // and each distinct answer costs the AI only once.
 
 const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
@@ -32,8 +32,8 @@ function prompt(q, context, answer, calibration){
       'Answers that mean the same thing must get the same name (e.g. "pivko", "pivo", "plechovka piva" -> "Pivo").\n' +
       '3) points: exactly one of 10, 15, 30, 60, 85. Be stingy: most answers get 10–30. ' +
       'Points reward answers that FIT the question well and are still uncommon – not randomness. ' +
-      'A random or absurd answer with little connection to the question (a statue, an iron, a golf club, a world war) gets 10 or 15, ' +
-      'however original it is. 10 = obvious or random; 15–30 = common or only loosely fitting; ' +
+      'A random or absurd answer that does not really fit the question (a statue, an iron, a golf club, a world war) is still valid but always gets exactly 15, ' +
+      'however original it is. 10 = the most obvious answers; 15 = common, or not fitting; 30 = fitting and fairly common; ' +
       '60 = clearly fitting and only some people would think of it; 85 = rare, only for a clever, well-fitting answer. ' +
       'Never give 100 (that is reserved for answers hand-picked by the quiz author).\n' +
       '4) why: one short sentence in Czech for the player, friendly and a bit funny.\n' +
@@ -72,7 +72,7 @@ export async function onRequestPost({request, env, waitUntil}){
   if (!env.AI) return json({error: 'Workers AI binding "AI" is not configured'}, 500);
 
   const kv = env.ANSWERS, na = norm(answer);
-  const ck = 'j2:' + (await hash(norm(q))) + ':' + cut(na, 400);
+  const ck = 'j3:' + (await hash(norm(q))) + ':' + cut(na, 400);
   if (kv && na) { const hit = await kv.get(ck, {type: 'json'}).catch(() => null); if (hit) return json(hit); }
 
   const ask = model => env.AI.run(model, {

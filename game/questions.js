@@ -692,7 +692,7 @@ const KNIHY = {
 const PLATZ = {
     type: "name",
     q: "Proč chybí Martin Platz ve škole?",
-    ai: "Martin Platz je student gymnázia v Praze. Hodnoť důvody absence: uznej jakýkoli myslitelný důvod, proč student chybí ve škole (i vtipný, pokud dává smysl jako důvod). Body podle toho, jak běžná je to výmluva/důvod u studentů: běžné absence (nemoc, doktor, zaspal) 10–15, méně časté reálné důvody 30, neobvyklé, ale uvěřitelné důvody 60. Přehnané, absurdní nebo náhodné důvody (válka, katastrofa, kastrace) jen 10–15, i když jsou originální. Nesmysl, nadávka nebo odpověď, která není důvod absence = neplatí.",
+    ai: "Martin Platz je student gymnázia v Praze. Hodnoť důvody absence: uznej jakýkoli myslitelný důvod, proč student chybí ve škole (i vtipný, pokud dává smysl jako důvod). Body podle toho, jak běžná je to výmluva/důvod u studentů: běžné absence (nemoc, doktor, zaspal) 10–15, méně časté reálné důvody 30, neobvyklé, ale uvěřitelné důvody 60. Přehnané, absurdní nebo náhodné důvody, které se nehodí (válka, katastrofa, kastrace), uznej, ale vždy za 15, i když jsou originální. Nesmysl, nadávka nebo odpověď, která není důvod absence = neplatí.",
     tiers: {
       0: [
         "Samotné „je v Německu“ nestačí|~nemeck|~nemc|~berlin|~mnichov"
@@ -940,7 +940,7 @@ const DINOSAURI = {
 const KPCK = {
     type: "name",
     q: "Jeden item, co bys vzal na KPCK",
-    ai: "KPCK je pražská studentská organizace, která pořádá neformální akce pro středoškoláky: společenský pokec v parku, Halloween party, koncerty a podobně – s alkoholem, hrami a zábavou. Hráč jmenuje jednu věc, kterou by si na takovou akci vzal. Uznej jakoukoli konkrétní věc, kterou by si tam člověk reálně mohl přinést (pití, jídlo, hry, hudba, oblečení, deka, kostým…). Body podle toho, jak běžná volba to je: pivo, víno, chipsy, reproduktor 10–15; běžné věci na párty v parku 15–30; originální věc, která se na takovou akci opravdu hodí, 60. Náhodné předměty, které tam nedávají smysl (žehlička, socha, golfová hůl, pes), jen 10, i když jsou originální. Nesmysl, nadávka nebo něco, co není věc = neplatí.",
+    ai: "KPCK je pražská studentská organizace, která pořádá neformální akce pro středoškoláky: společenský pokec v parku, Halloween party, koncerty a podobně – s alkoholem, hrami a zábavou. Hráč jmenuje jednu věc, kterou by si na takovou akci vzal. Uznej jakoukoli konkrétní věc, kterou by si tam člověk reálně mohl přinést (pití, jídlo, hry, hudba, oblečení, deka, kostým…). Body podle toho, jak běžná volba to je: pivo, víno, chipsy, reproduktor 10–15; běžné věci na párty v parku 15–30; originální věc, která se na takovou akci opravdu hodí, 60. Náhodné předměty, které se tam nehodí (žehlička, socha, golfová hůl, pes), uznej, ale vždy za 15, i když jsou originální. Nesmysl, nadávka nebo něco, co není věc = neplatí.",
     tiers: {
       100: [
         "Majáles kelímek|kelímek z Majálesu|majálesový kelímek|~majales+kelim|~majales+hrnek|~majales+kalis"
