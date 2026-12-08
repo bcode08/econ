@@ -1,11 +1,11 @@
 // Cloudflare Pages Function: POST /api/judge
 // Rates a quiz answer that is not in the question's list, using Workers AI (binding "AI", see wrangler.toml).
-// Results are cached per question + answer in KV ("ANSWERS", key "j:…"), so every player gets the same points
+// Results are cached per question + answer in KV ("ANSWERS", key "j2:…", bump the prefix when the scoring rules change), so every player gets the same points
 // and each distinct answer costs the AI only once.
 
 const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const BACKUP = '@cf/meta/llama-3.1-8b-instruct-fast';   // ~10× cheaper, used when the big model fails (e.g. the daily free limit is near)
-const POINTS = [10, 15, 30, 60, 85, 100];
+const POINTS = [10, 15, 30, 60, 85];   // 100 only from the hand-picked lists in questions.js
 const cut = (s, n) => String(s || '').slice(0, n);
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 const json = (body, status = 200) => new Response(JSON.stringify(body), {status, headers: {'content-type': 'application/json; charset=utf-8'}});
@@ -30,8 +30,12 @@ function prompt(q, context, answer, calibration){
       'Nonsense, insults, gibberish or answers unrelated to the question are NOT valid.\n' +
       '2) name: a short, correctly spelled canonical Czech name of the answer (2–6 words, capitalised first letter). ' +
       'Answers that mean the same thing must get the same name (e.g. "pivko", "pivo", "plechovka piva" -> "Pivo").\n' +
-      '3) points: how rare the answer is among students: exactly one of 10, 15, 30, 60, 85, 100. ' +
-      '10 = the first thing almost everyone says; 15–30 = common; 60 = only some people think of it; 85 = unusual but fitting; 100 = brilliant, almost nobody would say it.\n' +
+      '3) points: exactly one of 10, 15, 30, 60, 85. Be stingy: most answers get 10–30. ' +
+      'Points reward answers that FIT the question well and are still uncommon – not randomness. ' +
+      'A random or absurd answer with little connection to the question (a statue, an iron, a golf club, a world war) gets 10 or 15, ' +
+      'however original it is. 10 = obvious or random; 15–30 = common or only loosely fitting; ' +
+      '60 = clearly fitting and only some people would think of it; 85 = rare, only for a clever, well-fitting answer. ' +
+      'Never give 100 (that is reserved for answers hand-picked by the quiz author).\n' +
       '4) why: one short sentence in Czech for the player, friendly and a bit funny.\n' +
       'Reply with JSON only: {"valid":true,"name":"…","points":10,"why":"…"}'},
     {role: 'user', content:
@@ -68,7 +72,7 @@ export async function onRequestPost({request, env, waitUntil}){
   if (!env.AI) return json({error: 'Workers AI binding "AI" is not configured'}, 500);
 
   const kv = env.ANSWERS, na = norm(answer);
-  const ck = 'j:' + (await hash(norm(q))) + ':' + cut(na, 400);
+  const ck = 'j2:' + (await hash(norm(q))) + ':' + cut(na, 400);
   if (kv && na) { const hit = await kv.get(ck, {type: 'json'}).catch(() => null); if (hit) return json(hit); }
 
   const ask = model => env.AI.run(model, {
