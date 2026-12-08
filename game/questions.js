@@ -42,7 +42,7 @@ const MISTNOSTI = {
     tiers: {
       10: [
         "Chodba|chodby",
-        "Jídelna|školní jídelna|jidelna",
+        "Jídelna|školní jídelna|jidelna|Primirest",
         "Sborovna",
         "Křesílka|kresilka|křeslíčka",
         "Šatny|šatna",
@@ -69,7 +69,7 @@ const MISTNOSTI = {
         "Kabinet cizích jazyků|kabinet jazyků",
         "Kabinet biologie|kabinet bio",
         "Aula",
-        "H1.1", "H1.2", "H1.3", "H2.1", "H2.2", "H3.1",
+        "H1.1", "H1.2", "H1.3", "H2.1", "H2.2", "H2.3", "H3.1", "H3.3",
         "Ředitelna|ředitelství|kancelář ředitele|ředitel"
       ],
       60: [
@@ -91,7 +91,8 @@ const MISTNOSTI = {
         "Zástupci ředitele|zástupce ředitele|kancelář zástupců|zástupkyně",
         "Hospodářka|kancelář hospodářky",
         "Kuchyňka",
-        "Lezecká stěna|horolezecká stěna|lezečka"
+        "Lezecká stěna|horolezecká stěna|lezečka|stěna",
+        "Zkušebna"
       ],
       100: [
         "Posilovna|posilka",
